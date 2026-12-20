@@ -14,10 +14,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Checkout SHA-256 repository
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "${{ github.server_url }}/${{ github.repository }}.git"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' '${{ secrets.GITHUB_TOKEN }}' | base64 -w0)" \
+            fetch --tags --depth=1 origin "${{ github.ref }}"
+          git checkout FETCH_HEAD
 
       - name: Install build dependencies
         run: |
@@ -28,12 +31,9 @@ jobs:
         run: |
           python3 -m py_compile src/*.py
 
-      - name: Build translations and desktop entry
-        run: |
-          make all
-
       - name: Build .deb package
-        run: make deb
+        run: |
+          make deb
 
       - name: Build source archive
         run: |
@@ -42,9 +42,12 @@ jobs:
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          generate_release_notes: true
-          files: |
-            splittracks_*.deb
-            splittracks-*.tar.gz
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "$TAG" \
+            splittracks_*.deb \
+            splittracks-*.tar.gz \
+            --title "$TAG" \
+            --generate-notes
