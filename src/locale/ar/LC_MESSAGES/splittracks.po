@@ -1,0 +1,487 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: splittracks 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:52+0500\n"
+"PO-Revision-Date: 2026-12-20 18:30+0500\n"
+"Last-Translator: SplitTracks\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/splittracks.py:148
+msgid "OK"
+msgstr "موافق"
+
+#: src/splittracks.py:167
+msgid "Splitting Tracks"
+msgstr "تقسيم المقاطع الصوتية"
+
+#: src/splittracks.py:183
+msgid "Preparing..."
+msgstr "جارٍ التحضير..."
+
+#: src/splittracks.py:198 src/splittracks.py:1632
+msgid "_Cancel"
+msgstr "_إلغاء"
+
+#: src/splittracks.py:236
+msgid "Cancelling after current track..."
+msgstr "جارٍ الإلغاء بعد المقطع الحالي..."
+
+#: src/splittracks.py:598
+msgid "Select F_older"
+msgstr "اختر _مجلداً"
+
+#: src/splittracks.py:603
+msgid "Select working folder (Alt+O / Ctrl+O)"
+msgstr "اختر مجلد العمل (Alt+O / Ctrl+O)"
+
+#: src/splittracks.py:611
+msgid "Refresh file list (F5 / Alt+R / Ctrl+R)"
+msgstr "تحديث قائمة الملفات (F5 / Alt+R / Ctrl+R)"
+
+#: src/splittracks.py:621
+msgid "No working folder selected"
+msgstr "لم يتم اختيار مجلد عمل"
+
+#: src/splittracks.py:623
+msgid "Working folder path (press Enter to open)"
+msgstr "مسار مجلد العمل (اضغط Enter للفتح)"
+
+#: src/splittracks.py:643
+msgid "Exit"
+msgstr "خروج"
+
+#: src/splittracks.py:644
+msgid "Exit application (Ctrl+Q / Ctrl+W)"
+msgstr "الخروج من التطبيق (Ctrl+Q / Ctrl+W)"
+
+#: src/splittracks.py:648
+msgid "_About"
+msgstr "_حول"
+
+#: src/splittracks.py:649
+msgid "About SplitTracks (Alt+A)"
+msgstr "حول SplitTracks (Alt+A)"
+
+#: src/splittracks.py:666
+msgid "Files in Directory:"
+msgstr "الملفات في المجلد:"
+
+#: src/splittracks.py:680
+#, fuzzy
+msgid ""
+"Double-click or press Enter to play track via ffplay (Tab to switch lists)"
+msgstr ""
+"انقر نقراً مزدوجاً أو اضغط Enter لمعاينة 10 ثوانٍ عبر ffplay (Tab للتبديل بين "
+"القوائم)"
+
+#: src/splittracks.py:696
+msgid "Select / deselect all ready tracks"
+msgstr "تحديد / إلغاء تحديد جميع الملفات الجاهزة"
+
+#: src/splittracks.py:702
+msgid "Tracks"
+msgstr "المقاطع"
+
+#: src/splittracks.py:706
+msgid "Media"
+msgstr "الوسائط"
+
+#: src/splittracks.py:731
+msgid "_New .tracks from Clipboard"
+msgstr "ملف .tracks _جديد من الحافظة"
+
+#: src/splittracks.py:733
+msgid "Parse timestamps from copied YouTube description (Alt+N)"
+msgstr "استخراج الطوابع الزمنية من وصف يوتيوب المنسوخ (Alt+N)"
+
+#: src/splittracks.py:739
+msgid "_Clear"
+msgstr "_مسح"
+
+#: src/splittracks.py:741
+msgid "Delete the tracklist file for the selected media (Alt+C)"
+msgstr "حذف ملف قائمة المقاطع للوسائط المحددة (Alt+C)"
+
+#: src/splittracks.py:754
+msgid "Tracklist & ID3 Tags:"
+msgstr "قائمة المقاطع ووسوم ID3:"
+
+#: src/splittracks.py:761
+msgid "Ar_tist:"
+msgstr "ال_فنان:"
+
+#: src/splittracks.py:765
+msgid "Default Artist ID3 tag (Alt+T, Esc to return to lists)"
+msgstr "وسم ID3 الافتراضي للفنان (Alt+T، وEsc للعودة إلى القوائم)"
+
+#: src/splittracks.py:773
+msgid "A_lbum:"
+msgstr "الأ_لبوم:"
+
+#: src/splittracks.py:777
+msgid "Album ID3 tag and output subfolder name (Alt+L, Esc to return to lists)"
+msgstr ""
+"وسم ID3 للألبوم واسم المجلد الفرعي للإخراج (Alt+L، وEsc للعودة إلى القوائم)"
+
+#: src/splittracks.py:786
+msgid "Fade _In (sec):"
+msgstr "تدرج ال_دخول (ثانية):"
+
+#: src/splittracks.py:791
+msgid "Fade-in duration in seconds (Alt+I, digits or +/-, Esc to return)"
+msgstr "مدة تدرج الدخول بالثواني (Alt+I، أرقام أو +/-، Esc للعودة)"
+
+#: src/splittracks.py:798
+msgid "Fade O_ut (sec):"
+msgstr "تدرج ال_خروج (ثانية):"
+
+#: src/splittracks.py:803
+msgid "Fade-out duration in seconds (Alt+U, digits or +/-, Esc to return)"
+msgstr "مدة تدرج الخروج بالثواني (Alt+U، أرقام أو +/-، Esc للعودة)"
+
+#: src/splittracks.py:819
+msgid ""
+"Double-click or press Enter to preview 10 sec via ffplay (Tab to switch "
+"lists)"
+msgstr ""
+"انقر نقراً مزدوجاً أو اضغط Enter لمعاينة 10 ثوانٍ عبر ffplay (Tab للتبديل بين "
+"القوائم)"
+
+#: src/splittracks.py:826
+msgid "#"
+msgstr "#"
+
+#: src/splittracks.py:826
+msgid "Start"
+msgstr "البداية"
+
+#: src/splittracks.py:826
+msgid "End"
+msgstr "النهاية"
+
+#: src/splittracks.py:826
+msgid "Artist"
+msgstr "الفنان"
+
+#: src/splittracks.py:826
+msgid "Title"
+msgstr "العنوان"
+
+#: src/splittracks.py:843
+msgid "Stop Preview"
+msgstr "إيقاف المعاينة"
+
+#: src/splittracks.py:844
+msgid "Stop audio preview (Esc)"
+msgstr "إيقاف المعاينة الصوتية (Esc)"
+
+#: src/splittracks.py:857 src/splittracks.py:907
+msgid "_Split Tracks..."
+msgstr "_تقسيم المقاطع..."
+
+#: src/splittracks.py:858
+msgid "Extract and tag MP3 tracks (Alt+S)"
+msgstr "استخراج مقاطع MP3 وكتابة وسومها (Alt+S)"
+
+#: src/splittracks.py:903
+#, python-brace-format
+msgid "_Split Selected ({count})..."
+msgstr "_تقسيم المحدد ({count})..."
+
+#: src/splittracks.py:917
+msgid "Built:"
+msgstr "تاريخ البناء:"
+
+#: src/splittracks.py:918
+#, fuzzy
+msgid "Split media mixes into tagged MP3 tracks"
+msgstr "تقسيم ملفات الوسائط الطويلة إلى مقاطع MP3 موسومة"
+
+#: src/splittracks.py:937
+#, fuzzy
+msgid ""
+"Requires a matching '<media_name>.tracks' file next to the media file (or "
+"created from clipboard)."
+msgstr ""
+"تقسيم ملفات الوسائط الطويلة إلى مقاطع MP3 موسومة.\n"
+"\n"
+"يتطلب وجود ملف مطابق باسم '<media_name>.tracks' بجانب ملف الوسائط (أو إنشاؤه "
+"من الحافظة).\n"
+"\n"
+"مثال على التنسيق:\n"
+"00:00:00 00:05:12 عنوان المقطع\n"
+"00:05:12 00:10:45 الفنان - عنوان المقطع"
+
+#: src/splittracks.py:945
+msgid "Format example:"
+msgstr ""
+
+#: src/splittracks.py:965
+msgid "Select Working Folder"
+msgstr "اختر مجلد العمل"
+
+#: src/splittracks.py:970 src/splittracks.py:1435
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: src/splittracks.py:972
+msgid "Open"
+msgstr "فتح"
+
+#: src/splittracks.py:1157
+msgid "Clipboard Empty"
+msgstr "الحافظة فارغة"
+
+#: src/splittracks.py:1158
+msgid "Copy the tracklist from the YouTube description first."
+msgstr "انسخ قائمة المقاطع من وصف يوتيوب أولاً."
+
+#: src/splittracks.py:1166
+msgid "Overwrite Tracklist?"
+msgstr "هل تريد استبدال قائمة المقاطع؟"
+
+#: src/splittracks.py:1168
+#, python-brace-format
+msgid ""
+"A tracklist file already exists for:\n"
+"\n"
+"'{name}'\n"
+"\n"
+"Do you want to overwrite it with clipboard data?"
+msgstr ""
+"يوجد ملف قائمة مقاطع بالفعل للملف:\n"
+"\n"
+"'{name}'\n"
+"\n"
+"هل تريد استبداله ببيانات الحافظة؟"
+
+#: src/splittracks.py:1170
+msgid "_Overwrite"
+msgstr "_استبدال"
+
+#: src/splittracks.py:1179
+msgid "No Timestamps Found"
+msgstr "لم يتم العثور على طوابع زمنية"
+
+#: src/splittracks.py:1180
+msgid "Could not detect any track timestamps in the clipboard text."
+msgstr "تعذر اكتشاف أي طوابع زمنية للمقاطع في نص الحافظة."
+
+#: src/splittracks.py:1190
+msgid "Media Duration Unknown"
+msgstr "مدة الوسائط غير معروفة"
+
+#: src/splittracks.py:1192
+msgid ""
+"Could not detect exact media duration via 'ffprobe'.\n"
+"\n"
+"The last track was given a default 5-minute length. Install 'ffmpeg' for "
+"accurate end timestamps."
+msgstr ""
+"تعذر تحديد المدة الدقيقة للوسائط عبر 'ffprobe'.\n"
+"\n"
+"تم إعطاء المقطع الأخير مدة افتراضية قدرها 5 دقائق. ثبّت 'ffmpeg' للحصول على "
+"أوقات نهاية دقيقة."
+
+#: src/splittracks.py:1203
+msgid "Delete Tracklist File?"
+msgstr "هل تريد حذف ملف قائمة المقاطع؟"
+
+#: src/splittracks.py:1205
+#, python-brace-format
+msgid ""
+"You are about to delete the tracklist file:\n"
+"\n"
+"'{file}'\n"
+"\n"
+"The source media file will NOT be touched.\n"
+"\n"
+"Continue?"
+msgstr ""
+"أنت على وشك حذف ملف قائمة المقاطع:\n"
+"\n"
+"'{file}'\n"
+"\n"
+"لن يتم المساس بملف الوسائط الأصلي.\n"
+"\n"
+"هل تريد المتابعة؟"
+
+#: src/splittracks.py:1207
+msgid "_Delete"
+msgstr "_حذف"
+
+#: src/splittracks.py:1215 src/splittracks.py:1602 src/splittracks.py:1708
+msgid "Error"
+msgstr "خطأ"
+
+#: src/splittracks.py:1282 src/splittracks.py:1343 src/splittracks.py:1359
+msgid "Preview Error"
+msgstr "خطأ في المعاينة"
+
+#: src/splittracks.py:1333 src/splittracks.py:1368
+#, fuzzy, python-brace-format
+msgid "Playing ({cur}/{tot}): {name}"
+msgstr "جارٍ التشغيل ({cur}/{tot} ث): {name}"
+
+#: src/splittracks.py:1430
+msgid "Select Root Output Folder"
+msgstr "اختر مجلد الإخراج الرئيسي"
+
+#: src/splittracks.py:1437
+msgid "Save Here"
+msgstr "حفظ هنا"
+
+#: src/splittracks.py:1472
+msgid "Output Folders Already Exist"
+msgstr "مجلدات الإخراج موجودة بالفعل"
+
+#: src/splittracks.py:1474
+#, python-brace-format
+msgid ""
+"The following output directories already exist:\n"
+"\n"
+"{paths}\n"
+"\n"
+"Existing MP3 files inside may be overwritten.\n"
+"\n"
+"Continue?"
+msgstr ""
+"مجلدات الإخراج التالية موجودة بالفعل:\n"
+"\n"
+"{paths}\n"
+"\n"
+"قد يتم استبدال ملفات MP3 الموجودة بداخلها.\n"
+"\n"
+"هل تريد المتابعة؟"
+
+#: src/splittracks.py:1477
+msgid "_Continue"
+msgstr "_متابعة"
+
+#: src/splittracks.py:1564
+msgid "Conversion Cancelled"
+msgstr "تم إلغاء التحويل"
+
+#: src/splittracks.py:1566
+#, python-brace-format
+msgid ""
+"Splitting was cancelled.\n"
+"\n"
+"Extracted {done} of {total} tracks in:\n"
+"\n"
+"{path}"
+msgstr ""
+"تم إلغاء التقسيم.\n"
+"\n"
+"تم استخراج {done} من أصل {total} مقاطع في:\n"
+"\n"
+"{path}"
+
+#: src/splittracks.py:1573
+msgid "Completed with Errors"
+msgstr "اكتمل مع وجود أخطاء"
+
+#: src/splittracks.py:1575
+#, python-brace-format
+msgid ""
+"Extracted {done} of {total} tracks to:\n"
+"{path}\n"
+"\n"
+"Failed tracks: {failed}\n"
+"First error: {err}"
+msgstr ""
+"تم استخراج {done} من أصل {total} مقاطع إلى:\n"
+"{path}\n"
+"\n"
+"المقاطع الفاشلة: {failed}\n"
+"الخطأ الأول: {err}"
+
+#: src/splittracks.py:1588
+msgid "Conversion Complete"
+msgstr "اكتمل التحويل"
+
+#: src/splittracks.py:1589
+#, python-brace-format
+msgid ""
+"Successfully extracted {total} tracks to:\n"
+"\n"
+"{path}"
+msgstr ""
+"تم استخراج {total} مقاطع بنجاح إلى:\n"
+"\n"
+"{path}"
+
+#: src/splittracks.py:1603
+msgid "Warning"
+msgstr "تحذير"
+
+#: src/splittracks.py:1604 src/splittracks.py:1627
+msgid "Confirmation"
+msgstr "تأكيد"
+
+#: src/splittracks.py:1605
+msgid "Information"
+msgstr "معلومات"
+
+#: src/splittracks.py:1613
+msgid "_OK"
+msgstr "_موافق"
+
+#: src/splittracks.py:1623
+msgid "_Yes"
+msgstr "_نعم"
+
+#: src/splittracks.py:1666
+msgid "Open File Location"
+msgstr "فتح موقع الملف"
+
+#: src/st_settings.py:12
+msgid "Small"
+msgstr "صغير"
+
+#: src/st_settings.py:13
+msgid "Normal"
+msgstr "عادي"
+
+#: src/st_settings.py:14
+msgid "Large"
+msgstr "كبير"
+
+#: src/st_settings.py:15
+msgid "Huge"
+msgstr "ضخم"
+
+#: src/st_settings.py:27
+msgid "Settings (Alt+P)"
+msgstr "الإعدادات (Alt+P)"
+
+#: src/st_settings.py:31
+msgid "_Settings"
+msgstr "الإ_عدادات"
+
+#: src/st_settings.py:42
+msgid "Media Icon Size"
+msgstr "حجم أيقونات الوسائط"
+
+#: src/st_settings.py:58
+msgid "Language"
+msgstr "اللغة"
+
+#: src/st_settings.py:66
+msgid "System Default"
+msgstr "افتراضي النظام"
+
+#: src/splittracks.desktop.in:3
+#, fuzzy
+msgid "SplitTracks"
+msgstr "تقسيم المقاطع الصوتية"
+
+#: src/splittracks.desktop.in:4
+#, fuzzy
+msgid "Split MP4 mixes into tagged MP3 tracks"
+msgstr "تقسيم ملفات الوسائط الطويلة إلى مقاطع MP3 موسومة"

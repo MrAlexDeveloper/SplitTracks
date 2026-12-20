@@ -1,0 +1,80 @@
+# === ru (src/locale/ru/LC_MESSAGES/splittracks.po) ===
+msgid "Split media mixes into tagged MP3 tracks"
+msgstr "Нарезка длинных медиамиксов на отдельные MP3-треки с ID3-тегами"
+
+msgid "Requires a matching '<media_name>.tracks' file next to the media file (or created from clipboard)."
+msgstr "Для работы требуется одноимённый файл '<имя_медиафайла>.tracks' рядом с медиафайлом (можно создать из буфера обмена)."
+
+msgid "Format example:"
+msgstr "Пример формата:"
+
+# === ar (src/locale/ar/LC_MESSAGES/splittracks.po) ===
+msgid "Split media mixes into tagged MP3 tracks"
+msgstr "تقسيم ملفات الوسائط الطويلة إلى مقاطع MP3 موسومة"
+
+msgid "Requires a matching '<media_name>.tracks' file next to the media file (or created from clipboard)."
+msgstr "يتطلب وجود ملف مطابق باسم '<media_name>.tracks' بجانب ملف الوسائط (أو إنشاؤه من الحافظة)."
+
+msgid "Format example:"
+msgstr "مثال على التنسيق:"
+
+# === da (src/locale/da/LC_MESSAGES/splittracks.po) ===
+msgid "Split media mixes into tagged MP3 tracks"
+msgstr "Opdel mediemix i taggede MP3-numre"
+
+msgid "Requires a matching '<media_name>.tracks' file next to the media file (or created from clipboard)."
+msgstr "Kræver en tilhørende '<media_name>.tracks'-fil ved siden af mediefilen (eller oprettet fra udklipsholderen)."
+
+msgid "Format example:"
+msgstr "Eksempel på format:"
+
+# === de (src/locale/de/LC_MESSAGES/splittracks.po) ===
+msgid "Split media mixes into tagged MP3 tracks"
+msgstr "Medien-Mixe in getaggte MP3-Titel aufteilen"
+
+msgid "Requires a matching '<media_name>.tracks' file next to the media file (or created from clipboard)."
+msgstr "Erfordert eine gleichnamige Datei '<media_name>.tracks' neben der Mediendatei (oder aus der Zwischenablage erstellt)."
+
+msgid "Format example:"
+msgstr "Formatbeispiel:"
+
+# === es (src/locale/es/LC_MESSAGES/splittracks.po) ===
+msgid "Split media mixes into tagged MP3 tracks"
+msgstr "Dividir mezclas multimedia en pistas MP3 etiquetadas"
+
+msgid "Requires a matching '<media_name>.tracks' file next to the media file (or created from clipboard)."
+msgstr "Requiere un archivo coincidente '<media_name>.tracks' junto al archivo multimedia (o creado desde el portapapeles)."
+
+msgid "Format example:"
+msgstr "Ejemplo de formato:"
+
+# === it (src/locale/it/LC_MESSAGES/splittracks.po) ===
+msgid "Split media mixes into tagged MP3 tracks"
+msgstr "Dividi mix multimediali in tracce MP3 con tag"
+
+msgid "Requires a matching '<media_name>.tracks' file next to the media file (or created from clipboard)."
+msgstr "Richiede un file corrispondente '<media_name>.tracks' accanto al file multimediale (o creato dagli appunti)."
+
+msgid "Format example:"
+msgstr "Esempio di formato:"
+
+# === vi (src/locale/vi/LC_MESSAGES/splittracks.po) ===
+msgid "Split media mixes into tagged MP3 tracks"
+msgstr "Tách bản phối đa phương tiện thành các bài MP3 có gắn thẻ"
+
+msgid "Requires a matching '<media_name>.tracks' file next to the media file (or created from clipboard)."
+msgstr "Yêu cầu tệp '<media_name>.tracks' tương ứng nằm cạnh tệp đa phương tiện (hoặc tạo từ khay nhớ tạm)."
+
+msgid "Format example:"
+msgstr "Ví dụ định dạng:"
+
+# === zh_CN (src/locale/zh_CN/LC_MESSAGES/splittracks.po) ===
+msgid "Split media mixes into tagged MP3 tracks"
+msgstr "将长混音媒体文件分割为带标签的 MP3 音轨"
+
+msgid "Requires a matching '<media_name>.tracks' file next to the media file (or created from clipboard)."
+msgstr "需要在媒体文件旁放置同名的 '<media_name>.tracks' 文件（或从剪贴板创建）。"
+
+msgid "Format example:"
+msgstr "格式示例："
+

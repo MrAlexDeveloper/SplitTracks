@@ -1,7 +1,14 @@
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
+
 *$py.class
+*.py[cod]
+src/st_build.py
+src/splittracks.desktop
+src/splittracks.pot
+src/locale/splittracks.pot
+src/locale/*/LC_MESSAGES/*.mo
 
 # C extensions
 *.so

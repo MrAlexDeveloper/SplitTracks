@@ -1,0 +1,480 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: splittracks 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:52+0500\n"
+"PO-Revision-Date: 2026-12-20 18:30+0500\n"
+"Last-Translator: SplitTracks\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/splittracks.py:148
+msgid "OK"
+msgstr "确定"
+
+#: src/splittracks.py:167
+msgid "Splitting Tracks"
+msgstr "正在分割音轨"
+
+#: src/splittracks.py:183
+msgid "Preparing..."
+msgstr "正在准备..."
+
+#: src/splittracks.py:198 src/splittracks.py:1632
+msgid "_Cancel"
+msgstr "取消(_C)"
+
+#: src/splittracks.py:236
+msgid "Cancelling after current track..."
+msgstr "将在当前音轨完成后取消..."
+
+#: src/splittracks.py:598
+msgid "Select F_older"
+msgstr "选择文件夹(_O)"
+
+#: src/splittracks.py:603
+msgid "Select working folder (Alt+O / Ctrl+O)"
+msgstr "选择工作文件夹 (Alt+O / Ctrl+O)"
+
+#: src/splittracks.py:611
+msgid "Refresh file list (F5 / Alt+R / Ctrl+R)"
+msgstr "刷新文件列表 (F5 / Alt+R / Ctrl+R)"
+
+#: src/splittracks.py:621
+msgid "No working folder selected"
+msgstr "未选择工作文件夹"
+
+#: src/splittracks.py:623
+msgid "Working folder path (press Enter to open)"
+msgstr "工作文件夹路径（按 Enter 打开）"
+
+#: src/splittracks.py:643
+msgid "Exit"
+msgstr "退出"
+
+#: src/splittracks.py:644
+msgid "Exit application (Ctrl+Q / Ctrl+W)"
+msgstr "退出应用程序 (Ctrl+Q / Ctrl+W)"
+
+#: src/splittracks.py:648
+msgid "_About"
+msgstr "关于(_A)"
+
+#: src/splittracks.py:649
+msgid "About SplitTracks (Alt+A)"
+msgstr "关于 SplitTracks (Alt+A)"
+
+#: src/splittracks.py:666
+msgid "Files in Directory:"
+msgstr "目录中的文件："
+
+#: src/splittracks.py:680
+#, fuzzy
+msgid ""
+"Double-click or press Enter to play track via ffplay (Tab to switch lists)"
+msgstr "双击或按 Enter 通过 ffplay 试听 10 秒 (按 Tab 切换列表)"
+
+#: src/splittracks.py:696
+msgid "Select / deselect all ready tracks"
+msgstr "全选 / 取消全选所有就绪音轨"
+
+#: src/splittracks.py:702
+msgid "Tracks"
+msgstr "音轨"
+
+#: src/splittracks.py:706
+msgid "Media"
+msgstr "媒体"
+
+#: src/splittracks.py:731
+msgid "_New .tracks from Clipboard"
+msgstr "从剪贴板新建 .tracks(_N)"
+
+#: src/splittracks.py:733
+msgid "Parse timestamps from copied YouTube description (Alt+N)"
+msgstr "从复制的 YouTube 简介中解析时间戳 (Alt+N)"
+
+#: src/splittracks.py:739
+msgid "_Clear"
+msgstr "清除(_C)"
+
+#: src/splittracks.py:741
+msgid "Delete the tracklist file for the selected media (Alt+C)"
+msgstr "删除所选媒体的音轨列表文件 (Alt+C)"
+
+#: src/splittracks.py:754
+msgid "Tracklist & ID3 Tags:"
+msgstr "音轨列表与 ID3 标签："
+
+#: src/splittracks.py:761
+msgid "Ar_tist:"
+msgstr "艺术家(_T)："
+
+#: src/splittracks.py:765
+msgid "Default Artist ID3 tag (Alt+T, Esc to return to lists)"
+msgstr "默认艺术家 ID3 标签 (Alt+T，按 Esc 返回列表)"
+
+#: src/splittracks.py:773
+msgid "A_lbum:"
+msgstr "专辑(_L)："
+
+#: src/splittracks.py:777
+msgid "Album ID3 tag and output subfolder name (Alt+L, Esc to return to lists)"
+msgstr "专辑 ID3 标签和输出子文件夹名称 (Alt+L，按 Esc 返回列表)"
+
+#: src/splittracks.py:786
+msgid "Fade _In (sec):"
+msgstr "淡入 (秒)(_I)："
+
+#: src/splittracks.py:791
+msgid "Fade-in duration in seconds (Alt+I, digits or +/-, Esc to return)"
+msgstr "淡入持续时间（秒）(Alt+I，输入数字或 +/-，按 Esc 返回)"
+
+#: src/splittracks.py:798
+msgid "Fade O_ut (sec):"
+msgstr "淡出 (秒)(_U)："
+
+#: src/splittracks.py:803
+msgid "Fade-out duration in seconds (Alt+U, digits or +/-, Esc to return)"
+msgstr "淡出持续时间（秒）(Alt+U，输入数字或 +/-，按 Esc 返回)"
+
+#: src/splittracks.py:819
+msgid ""
+"Double-click or press Enter to preview 10 sec via ffplay (Tab to switch "
+"lists)"
+msgstr "双击或按 Enter 通过 ffplay 试听 10 秒 (按 Tab 切换列表)"
+
+#: src/splittracks.py:826
+msgid "#"
+msgstr "#"
+
+#: src/splittracks.py:826
+msgid "Start"
+msgstr "开始"
+
+#: src/splittracks.py:826
+msgid "End"
+msgstr "结束"
+
+#: src/splittracks.py:826
+msgid "Artist"
+msgstr "艺术家"
+
+#: src/splittracks.py:826
+msgid "Title"
+msgstr "标题"
+
+#: src/splittracks.py:843
+msgid "Stop Preview"
+msgstr "停止试听"
+
+#: src/splittracks.py:844
+msgid "Stop audio preview (Esc)"
+msgstr "停止音频试听 (Esc)"
+
+#: src/splittracks.py:857 src/splittracks.py:907
+msgid "_Split Tracks..."
+msgstr "分割音轨(_S)..."
+
+#: src/splittracks.py:858
+msgid "Extract and tag MP3 tracks (Alt+S)"
+msgstr "提取并写入 MP3 音轨标签 (Alt+S)"
+
+#: src/splittracks.py:903
+#, python-brace-format
+msgid "_Split Selected ({count})..."
+msgstr "分割所选 ({count})(_S)..."
+
+#: src/splittracks.py:917
+msgid "Built:"
+msgstr "构建日期："
+
+#: src/splittracks.py:918
+#, fuzzy
+msgid "Split media mixes into tagged MP3 tracks"
+msgstr "将长混音媒体文件分割为带标签的 MP3 音轨"
+
+#: src/splittracks.py:937
+#, fuzzy
+msgid ""
+"Requires a matching '<media_name>.tracks' file next to the media file (or "
+"created from clipboard)."
+msgstr ""
+"将长混音媒体文件分割为带标签的 MP3 音轨。\n"
+"\n"
+"需要在媒体文件旁放置同名的 '<media_name>.tracks' 文件（或从剪贴板创建）。\n"
+"\n"
+"格式示例：\n"
+"00:00:00 00:05:12 曲目标题\n"
+"00:05:12 00:10:45 艺术家 - 曲目标题"
+
+#: src/splittracks.py:945
+msgid "Format example:"
+msgstr ""
+
+#: src/splittracks.py:965
+msgid "Select Working Folder"
+msgstr "选择工作文件夹"
+
+#: src/splittracks.py:970 src/splittracks.py:1435
+msgid "Cancel"
+msgstr "取消"
+
+#: src/splittracks.py:972
+msgid "Open"
+msgstr "打开"
+
+#: src/splittracks.py:1157
+msgid "Clipboard Empty"
+msgstr "剪贴板为空"
+
+#: src/splittracks.py:1158
+msgid "Copy the tracklist from the YouTube description first."
+msgstr "请先从 YouTube 简介中复制音轨列表。"
+
+#: src/splittracks.py:1166
+msgid "Overwrite Tracklist?"
+msgstr "覆盖音轨列表？"
+
+#: src/splittracks.py:1168
+#, python-brace-format
+msgid ""
+"A tracklist file already exists for:\n"
+"\n"
+"'{name}'\n"
+"\n"
+"Do you want to overwrite it with clipboard data?"
+msgstr ""
+"以下文件已存在音轨列表：\n"
+"\n"
+"'{name}'\n"
+"\n"
+"是否要用剪贴板中的数据覆盖它？"
+
+#: src/splittracks.py:1170
+msgid "_Overwrite"
+msgstr "覆盖(_O)"
+
+#: src/splittracks.py:1179
+msgid "No Timestamps Found"
+msgstr "未找到时间戳"
+
+#: src/splittracks.py:1180
+msgid "Could not detect any track timestamps in the clipboard text."
+msgstr "无法在剪贴板文本中检测到任何音轨时间戳。"
+
+#: src/splittracks.py:1190
+msgid "Media Duration Unknown"
+msgstr "媒体时长未知"
+
+#: src/splittracks.py:1192
+msgid ""
+"Could not detect exact media duration via 'ffprobe'.\n"
+"\n"
+"The last track was given a default 5-minute length. Install 'ffmpeg' for "
+"accurate end timestamps."
+msgstr ""
+"无法通过 'ffprobe' 检测媒体的准确时长。\n"
+"\n"
+"最后一首音轨已默认分配 5 分钟长度。请安装 'ffmpeg' 以获取准确的结束时间戳。"
+
+#: src/splittracks.py:1203
+msgid "Delete Tracklist File?"
+msgstr "删除音轨列表文件？"
+
+#: src/splittracks.py:1205
+#, python-brace-format
+msgid ""
+"You are about to delete the tracklist file:\n"
+"\n"
+"'{file}'\n"
+"\n"
+"The source media file will NOT be touched.\n"
+"\n"
+"Continue?"
+msgstr ""
+"您即将删除音轨列表文件：\n"
+"\n"
+"'{file}'\n"
+"\n"
+"源媒体文件不会被修改。\n"
+"\n"
+"是否继续？"
+
+#: src/splittracks.py:1207
+msgid "_Delete"
+msgstr "删除(_D)"
+
+#: src/splittracks.py:1215 src/splittracks.py:1602 src/splittracks.py:1708
+msgid "Error"
+msgstr "错误"
+
+#: src/splittracks.py:1282 src/splittracks.py:1343 src/splittracks.py:1359
+msgid "Preview Error"
+msgstr "试听错误"
+
+#: src/splittracks.py:1333 src/splittracks.py:1368
+#, fuzzy, python-brace-format
+msgid "Playing ({cur}/{tot}): {name}"
+msgstr "正在播放 ({cur}/{tot}秒)：{name}"
+
+#: src/splittracks.py:1430
+msgid "Select Root Output Folder"
+msgstr "选择输出根目录"
+
+#: src/splittracks.py:1437
+msgid "Save Here"
+msgstr "保存到此处"
+
+#: src/splittracks.py:1472
+msgid "Output Folders Already Exist"
+msgstr "输出文件夹已存在"
+
+#: src/splittracks.py:1474
+#, python-brace-format
+msgid ""
+"The following output directories already exist:\n"
+"\n"
+"{paths}\n"
+"\n"
+"Existing MP3 files inside may be overwritten.\n"
+"\n"
+"Continue?"
+msgstr ""
+"以下输出目录已存在：\n"
+"\n"
+"{paths}\n"
+"\n"
+"其中现有的 MP3 文件可能会被覆盖。\n"
+"\n"
+"是否继续？"
+
+#: src/splittracks.py:1477
+msgid "_Continue"
+msgstr "继续(_C)"
+
+#: src/splittracks.py:1564
+msgid "Conversion Cancelled"
+msgstr "转换已取消"
+
+#: src/splittracks.py:1566
+#, python-brace-format
+msgid ""
+"Splitting was cancelled.\n"
+"\n"
+"Extracted {done} of {total} tracks in:\n"
+"\n"
+"{path}"
+msgstr ""
+"分割已取消。\n"
+"\n"
+"已提取 {done} / {total} 首音轨至：\n"
+"\n"
+"{path}"
+
+#: src/splittracks.py:1573
+msgid "Completed with Errors"
+msgstr "完成但有错误"
+
+#: src/splittracks.py:1575
+#, python-brace-format
+msgid ""
+"Extracted {done} of {total} tracks to:\n"
+"{path}\n"
+"\n"
+"Failed tracks: {failed}\n"
+"First error: {err}"
+msgstr ""
+"已提取 {done} / {total} 首音轨至：\n"
+"{path}\n"
+"\n"
+"失败音轨数：{failed}\n"
+"首个错误：{err}"
+
+#: src/splittracks.py:1588
+msgid "Conversion Complete"
+msgstr "转换完成"
+
+#: src/splittracks.py:1589
+#, python-brace-format
+msgid ""
+"Successfully extracted {total} tracks to:\n"
+"\n"
+"{path}"
+msgstr ""
+"已成功提取 {total} 首音轨至：\n"
+"\n"
+"{path}"
+
+#: src/splittracks.py:1603
+msgid "Warning"
+msgstr "警告"
+
+#: src/splittracks.py:1604 src/splittracks.py:1627
+msgid "Confirmation"
+msgstr "确认"
+
+#: src/splittracks.py:1605
+msgid "Information"
+msgstr "信息"
+
+#: src/splittracks.py:1613
+msgid "_OK"
+msgstr "确定(_O)"
+
+#: src/splittracks.py:1623
+msgid "_Yes"
+msgstr "是(_Y)"
+
+#: src/splittracks.py:1666
+msgid "Open File Location"
+msgstr "打开文件所在位置"
+
+#: src/st_settings.py:12
+msgid "Small"
+msgstr "小"
+
+#: src/st_settings.py:13
+msgid "Normal"
+msgstr "标准"
+
+#: src/st_settings.py:14
+msgid "Large"
+msgstr "大"
+
+#: src/st_settings.py:15
+msgid "Huge"
+msgstr "超大"
+
+#: src/st_settings.py:27
+msgid "Settings (Alt+P)"
+msgstr "设置 (Alt+P)"
+
+#: src/st_settings.py:31
+msgid "_Settings"
+msgstr "设置(_S)"
+
+#: src/st_settings.py:42
+msgid "Media Icon Size"
+msgstr "媒体图标大小"
+
+#: src/st_settings.py:58
+msgid "Language"
+msgstr "语言"
+
+#: src/st_settings.py:66
+msgid "System Default"
+msgstr "系统默认"
+
+#: src/splittracks.desktop.in:3
+#, fuzzy
+msgid "SplitTracks"
+msgstr "正在分割音轨"
+
+#: src/splittracks.desktop.in:4
+#, fuzzy
+msgid "Split MP4 mixes into tagged MP3 tracks"
+msgstr "将长混音媒体文件分割为带标签的 MP3 音轨"

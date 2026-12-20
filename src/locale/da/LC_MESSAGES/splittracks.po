@@ -1,0 +1,493 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: splittracks 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:52+0500\n"
+"PO-Revision-Date: 2026-12-20 18:30+0500\n"
+"Last-Translator: SplitTracks\n"
+"Language-Team: Danish\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/splittracks.py:148
+msgid "OK"
+msgstr "OK"
+
+#: src/splittracks.py:167
+msgid "Splitting Tracks"
+msgstr "Opdeler numre"
+
+#: src/splittracks.py:183
+msgid "Preparing..."
+msgstr "Forbereder..."
+
+#: src/splittracks.py:198 src/splittracks.py:1632
+msgid "_Cancel"
+msgstr "_Annuller"
+
+#: src/splittracks.py:236
+msgid "Cancelling after current track..."
+msgstr "Annullerer efter det aktuelle nummer..."
+
+#: src/splittracks.py:598
+msgid "Select F_older"
+msgstr "Vælg _mappe"
+
+#: src/splittracks.py:603
+msgid "Select working folder (Alt+O / Ctrl+O)"
+msgstr "Vælg arbejdsmappe (Alt+O / Ctrl+O)"
+
+#: src/splittracks.py:611
+msgid "Refresh file list (F5 / Alt+R / Ctrl+R)"
+msgstr "Opdater filliste (F5 / Alt+R / Ctrl+R)"
+
+#: src/splittracks.py:621
+msgid "No working folder selected"
+msgstr "Ingen arbejdsmappe valgt"
+
+#: src/splittracks.py:623
+msgid "Working folder path (press Enter to open)"
+msgstr "Sti til arbejdsmappe (tryk på Enter for at åbne)"
+
+#: src/splittracks.py:643
+msgid "Exit"
+msgstr "Afslut"
+
+#: src/splittracks.py:644
+msgid "Exit application (Ctrl+Q / Ctrl+W)"
+msgstr "Afslut programmet (Ctrl+Q / Ctrl+W)"
+
+#: src/splittracks.py:648
+msgid "_About"
+msgstr "_Om"
+
+#: src/splittracks.py:649
+msgid "About SplitTracks (Alt+A)"
+msgstr "Om SplitTracks (Alt+A)"
+
+#: src/splittracks.py:666
+msgid "Files in Directory:"
+msgstr "Filer i mappen:"
+
+#: src/splittracks.py:680
+#, fuzzy
+msgid ""
+"Double-click or press Enter to play track via ffplay (Tab to switch lists)"
+msgstr ""
+"Dobbeltklik eller tryk på Enter for at forhåndsvise 10 sek. via ffplay (Tab "
+"skifter liste)"
+
+#: src/splittracks.py:696
+msgid "Select / deselect all ready tracks"
+msgstr "Vælg / fravælg alle klar numre"
+
+#: src/splittracks.py:702
+msgid "Tracks"
+msgstr "Numre"
+
+#: src/splittracks.py:706
+msgid "Media"
+msgstr "Medie"
+
+#: src/splittracks.py:731
+msgid "_New .tracks from Clipboard"
+msgstr "_Ny .tracks fra udklipsholder"
+
+#: src/splittracks.py:733
+msgid "Parse timestamps from copied YouTube description (Alt+N)"
+msgstr "Udtræk tidsstempler fra kopieret YouTube-beskrivelse (Alt+N)"
+
+#: src/splittracks.py:739
+msgid "_Clear"
+msgstr "_Ryd"
+
+#: src/splittracks.py:741
+msgid "Delete the tracklist file for the selected media (Alt+C)"
+msgstr "Slet sporlistefilen for det valgte medie (Alt+C)"
+
+#: src/splittracks.py:754
+msgid "Tracklist & ID3 Tags:"
+msgstr "Sporliste og ID3-tags:"
+
+#: src/splittracks.py:761
+msgid "Ar_tist:"
+msgstr "Kuns_tner:"
+
+#: src/splittracks.py:765
+msgid "Default Artist ID3 tag (Alt+T, Esc to return to lists)"
+msgstr ""
+"Standard ID3-tag for kunstner (Alt+T, Esc for at vende tilbage til lister)"
+
+#: src/splittracks.py:773
+msgid "A_lbum:"
+msgstr "A_lbum:"
+
+#: src/splittracks.py:777
+msgid "Album ID3 tag and output subfolder name (Alt+L, Esc to return to lists)"
+msgstr ""
+"ID3-tag for album og navn på undermappe (Alt+L, Esc for at vende tilbage til "
+"lister)"
+
+#: src/splittracks.py:786
+msgid "Fade _In (sec):"
+msgstr "Fade _ind (sek):"
+
+#: src/splittracks.py:791
+msgid "Fade-in duration in seconds (Alt+I, digits or +/-, Esc to return)"
+msgstr ""
+"Varighed af fade-in i sekunder (Alt+I, cifre eller +/-, Esc for at vende "
+"tilbage)"
+
+#: src/splittracks.py:798
+msgid "Fade O_ut (sec):"
+msgstr "Fade _ud (sek):"
+
+#: src/splittracks.py:803
+msgid "Fade-out duration in seconds (Alt+U, digits or +/-, Esc to return)"
+msgstr ""
+"Varighed af fade-out i sekunder (Alt+U, cifre eller +/-, Esc for at vende "
+"tilbage)"
+
+#: src/splittracks.py:819
+msgid ""
+"Double-click or press Enter to preview 10 sec via ffplay (Tab to switch "
+"lists)"
+msgstr ""
+"Dobbeltklik eller tryk på Enter for at forhåndsvise 10 sek. via ffplay (Tab "
+"skifter liste)"
+
+#: src/splittracks.py:826
+msgid "#"
+msgstr "#"
+
+#: src/splittracks.py:826
+msgid "Start"
+msgstr "Start"
+
+#: src/splittracks.py:826
+msgid "End"
+msgstr "Slut"
+
+#: src/splittracks.py:826
+msgid "Artist"
+msgstr "Kunstner"
+
+#: src/splittracks.py:826
+msgid "Title"
+msgstr "Titel"
+
+#: src/splittracks.py:843
+msgid "Stop Preview"
+msgstr "Stop forhåndsvisning"
+
+#: src/splittracks.py:844
+msgid "Stop audio preview (Esc)"
+msgstr "Stop lydforhåndsvisning (Esc)"
+
+#: src/splittracks.py:857 src/splittracks.py:907
+msgid "_Split Tracks..."
+msgstr "_Opdel numre..."
+
+#: src/splittracks.py:858
+msgid "Extract and tag MP3 tracks (Alt+S)"
+msgstr "Udtræk og tag MP3-numre (Alt+S)"
+
+#: src/splittracks.py:903
+#, python-brace-format
+msgid "_Split Selected ({count})..."
+msgstr "_Opdel valgte ({count})..."
+
+#: src/splittracks.py:917
+msgid "Built:"
+msgstr "Bygget:"
+
+#: src/splittracks.py:918
+#, fuzzy
+msgid "Split media mixes into tagged MP3 tracks"
+msgstr "Opdel mediemix i taggede MP3-numre"
+
+#: src/splittracks.py:937
+#, fuzzy
+msgid ""
+"Requires a matching '<media_name>.tracks' file next to the media file (or "
+"created from clipboard)."
+msgstr ""
+"Opdel mediemix i taggede MP3-numre.\n"
+"\n"
+"Kræver en tilhørende '<media_name>.tracks'-fil ved siden af mediefilen "
+"(eller oprettet fra udklipsholderen).\n"
+"\n"
+"Eksempel på format:\n"
+"00:00:00 00:05:12 Titel på nummer\n"
+"00:05:12 00:10:45 Kunstner - Titel på nummer"
+
+#: src/splittracks.py:945
+msgid "Format example:"
+msgstr ""
+
+#: src/splittracks.py:965
+msgid "Select Working Folder"
+msgstr "Vælg arbejdsmappe"
+
+#: src/splittracks.py:970 src/splittracks.py:1435
+msgid "Cancel"
+msgstr "Annuller"
+
+#: src/splittracks.py:972
+msgid "Open"
+msgstr "Åbn"
+
+#: src/splittracks.py:1157
+msgid "Clipboard Empty"
+msgstr "Udklipsholder er tom"
+
+#: src/splittracks.py:1158
+msgid "Copy the tracklist from the YouTube description first."
+msgstr "Kopier først sporlisten fra YouTube-beskrivelsen."
+
+#: src/splittracks.py:1166
+msgid "Overwrite Tracklist?"
+msgstr "Overskriv sporliste?"
+
+#: src/splittracks.py:1168
+#, python-brace-format
+msgid ""
+"A tracklist file already exists for:\n"
+"\n"
+"'{name}'\n"
+"\n"
+"Do you want to overwrite it with clipboard data?"
+msgstr ""
+"Der findes allerede en sporlistefil for:\n"
+"\n"
+"'{name}'\n"
+"\n"
+"Vil du overskrive den med data fra udklipsholderen?"
+
+#: src/splittracks.py:1170
+msgid "_Overwrite"
+msgstr "_Overskriv"
+
+#: src/splittracks.py:1179
+msgid "No Timestamps Found"
+msgstr "Ingen tidsstempler fundet"
+
+#: src/splittracks.py:1180
+msgid "Could not detect any track timestamps in the clipboard text."
+msgstr "Kunne ikke finde nogen tidsstempler i teksten fra udklipsholderen."
+
+#: src/splittracks.py:1190
+msgid "Media Duration Unknown"
+msgstr "Medievarighed ukendt"
+
+#: src/splittracks.py:1192
+msgid ""
+"Could not detect exact media duration via 'ffprobe'.\n"
+"\n"
+"The last track was given a default 5-minute length. Install 'ffmpeg' for "
+"accurate end timestamps."
+msgstr ""
+"Kunne ikke bestemme den nøjagtige medievarighed via 'ffprobe'.\n"
+"\n"
+"Det sidste nummer fik en standardlængde på 5 minutter. Installer 'ffmpeg' "
+"for nøjagtige sluttidspunkter."
+
+#: src/splittracks.py:1203
+msgid "Delete Tracklist File?"
+msgstr "Slet sporlistefil?"
+
+#: src/splittracks.py:1205
+#, python-brace-format
+msgid ""
+"You are about to delete the tracklist file:\n"
+"\n"
+"'{file}'\n"
+"\n"
+"The source media file will NOT be touched.\n"
+"\n"
+"Continue?"
+msgstr ""
+"Du er ved at slette sporlistefilen:\n"
+"\n"
+"'{file}'\n"
+"\n"
+"Kildemediefilen bliver IKKE rørt.\n"
+"\n"
+"Fortsæt?"
+
+#: src/splittracks.py:1207
+msgid "_Delete"
+msgstr "_Slet"
+
+#: src/splittracks.py:1215 src/splittracks.py:1602 src/splittracks.py:1708
+msgid "Error"
+msgstr "Fejl"
+
+#: src/splittracks.py:1282 src/splittracks.py:1343 src/splittracks.py:1359
+msgid "Preview Error"
+msgstr "Fejl ved forhåndsvisning"
+
+#: src/splittracks.py:1333 src/splittracks.py:1368
+#, fuzzy, python-brace-format
+msgid "Playing ({cur}/{tot}): {name}"
+msgstr "Afspiller ({cur}/{tot}s): {name}"
+
+#: src/splittracks.py:1430
+msgid "Select Root Output Folder"
+msgstr "Vælg rodmappe til output"
+
+#: src/splittracks.py:1437
+msgid "Save Here"
+msgstr "Gem her"
+
+#: src/splittracks.py:1472
+msgid "Output Folders Already Exist"
+msgstr "Outputmapper findes allerede"
+
+#: src/splittracks.py:1474
+#, python-brace-format
+msgid ""
+"The following output directories already exist:\n"
+"\n"
+"{paths}\n"
+"\n"
+"Existing MP3 files inside may be overwritten.\n"
+"\n"
+"Continue?"
+msgstr ""
+"Følgende outputmapper findes allerede:\n"
+"\n"
+"{paths}\n"
+"\n"
+"Eksisterende MP3-filer indeni kan blive overskrevet.\n"
+"\n"
+"Fortsæt?"
+
+#: src/splittracks.py:1477
+msgid "_Continue"
+msgstr "_Fortsæt"
+
+#: src/splittracks.py:1564
+msgid "Conversion Cancelled"
+msgstr "Konvertering annulleret"
+
+#: src/splittracks.py:1566
+#, python-brace-format
+msgid ""
+"Splitting was cancelled.\n"
+"\n"
+"Extracted {done} of {total} tracks in:\n"
+"\n"
+"{path}"
+msgstr ""
+"Opdelingen blev annulleret.\n"
+"\n"
+"Udtrak {done} af {total} numre i:\n"
+"\n"
+"{path}"
+
+#: src/splittracks.py:1573
+msgid "Completed with Errors"
+msgstr "Fuldført med fejl"
+
+#: src/splittracks.py:1575
+#, python-brace-format
+msgid ""
+"Extracted {done} of {total} tracks to:\n"
+"{path}\n"
+"\n"
+"Failed tracks: {failed}\n"
+"First error: {err}"
+msgstr ""
+"Udtrak {done} af {total} numre til:\n"
+"{path}\n"
+"\n"
+"Mislykkede numre: {failed}\n"
+"Første fejl: {err}"
+
+#: src/splittracks.py:1588
+msgid "Conversion Complete"
+msgstr "Konvertering fuldført"
+
+#: src/splittracks.py:1589
+#, python-brace-format
+msgid ""
+"Successfully extracted {total} tracks to:\n"
+"\n"
+"{path}"
+msgstr ""
+"Udtrak {total} numre til:\n"
+"\n"
+"{path}"
+
+#: src/splittracks.py:1603
+msgid "Warning"
+msgstr "Advarsel"
+
+#: src/splittracks.py:1604 src/splittracks.py:1627
+msgid "Confirmation"
+msgstr "Bekræftelse"
+
+#: src/splittracks.py:1605
+msgid "Information"
+msgstr "Information"
+
+#: src/splittracks.py:1613
+msgid "_OK"
+msgstr "_OK"
+
+#: src/splittracks.py:1623
+msgid "_Yes"
+msgstr "_Ja"
+
+#: src/splittracks.py:1666
+msgid "Open File Location"
+msgstr "Åbn filplacering"
+
+#: src/st_settings.py:12
+msgid "Small"
+msgstr "Lille"
+
+#: src/st_settings.py:13
+msgid "Normal"
+msgstr "Normal"
+
+#: src/st_settings.py:14
+msgid "Large"
+msgstr "Stor"
+
+#: src/st_settings.py:15
+msgid "Huge"
+msgstr "Kæmpe"
+
+#: src/st_settings.py:27
+msgid "Settings (Alt+P)"
+msgstr "Indstillinger (Alt+P)"
+
+#: src/st_settings.py:31
+msgid "_Settings"
+msgstr "_Indstillinger"
+
+#: src/st_settings.py:42
+msgid "Media Icon Size"
+msgstr "Størrelse på medieikoner"
+
+#: src/st_settings.py:58
+msgid "Language"
+msgstr "Sprog"
+
+#: src/st_settings.py:66
+msgid "System Default"
+msgstr "Systemstandard"
+
+#: src/splittracks.desktop.in:3
+#, fuzzy
+msgid "SplitTracks"
+msgstr "Opdeler numre"
+
+#: src/splittracks.desktop.in:4
+#, fuzzy
+msgid "Split MP4 mixes into tagged MP3 tracks"
+msgstr "Opdel mediemix i taggede MP3-numre"

@@ -1,0 +1,491 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: splittracks 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:52+0500\n"
+"PO-Revision-Date: 2026-12-20 18:30+0500\n"
+"Last-Translator: SplitTracks\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/splittracks.py:148
+msgid "OK"
+msgstr "OK"
+
+#: src/splittracks.py:167
+msgid "Splitting Tracks"
+msgstr "Divisione tracce"
+
+#: src/splittracks.py:183
+msgid "Preparing..."
+msgstr "Preparazione..."
+
+#: src/splittracks.py:198 src/splittracks.py:1632
+msgid "_Cancel"
+msgstr "_Annulla"
+
+#: src/splittracks.py:236
+msgid "Cancelling after current track..."
+msgstr "Annullamento dopo la traccia corrente..."
+
+#: src/splittracks.py:598
+msgid "Select F_older"
+msgstr "Seleziona _cartella"
+
+#: src/splittracks.py:603
+msgid "Select working folder (Alt+O / Ctrl+O)"
+msgstr "Seleziona cartella di lavoro (Alt+O / Ctrl+O)"
+
+#: src/splittracks.py:611
+msgid "Refresh file list (F5 / Alt+R / Ctrl+R)"
+msgstr "Aggiorna elenco file (F5 / Alt+R / Ctrl+R)"
+
+#: src/splittracks.py:621
+msgid "No working folder selected"
+msgstr "Nessuna cartella di lavoro selezionata"
+
+#: src/splittracks.py:623
+msgid "Working folder path (press Enter to open)"
+msgstr "Percorso della cartella di lavoro (premi Invio per aprire)"
+
+#: src/splittracks.py:643
+msgid "Exit"
+msgstr "Esci"
+
+#: src/splittracks.py:644
+msgid "Exit application (Ctrl+Q / Ctrl+W)"
+msgstr "Esci dall'applicazione (Ctrl+Q / Ctrl+W)"
+
+#: src/splittracks.py:648
+msgid "_About"
+msgstr "_Informazioni"
+
+#: src/splittracks.py:649
+msgid "About SplitTracks (Alt+A)"
+msgstr "Informazioni su SplitTracks (Alt+A)"
+
+#: src/splittracks.py:666
+msgid "Files in Directory:"
+msgstr "File nella directory:"
+
+#: src/splittracks.py:680
+#, fuzzy
+msgid ""
+"Double-click or press Enter to play track via ffplay (Tab to switch lists)"
+msgstr ""
+"Fai doppio clic o premi Invio per un'anteprima di 10 sec con ffplay (Tab "
+"cambia elenco)"
+
+#: src/splittracks.py:696
+msgid "Select / deselect all ready tracks"
+msgstr "Seleziona / deseleziona tutte le tracce pronte"
+
+#: src/splittracks.py:702
+msgid "Tracks"
+msgstr "Tracce"
+
+#: src/splittracks.py:706
+msgid "Media"
+msgstr "Media"
+
+#: src/splittracks.py:731
+msgid "_New .tracks from Clipboard"
+msgstr "_Nuovo .tracks dagli appunti"
+
+#: src/splittracks.py:733
+msgid "Parse timestamps from copied YouTube description (Alt+N)"
+msgstr "Estrai timestamp dalla descrizione di YouTube copiata (Alt+N)"
+
+#: src/splittracks.py:739
+msgid "_Clear"
+msgstr "_Cancella"
+
+#: src/splittracks.py:741
+msgid "Delete the tracklist file for the selected media (Alt+C)"
+msgstr "Elimina il file della scaletta per il media selezionato (Alt+C)"
+
+#: src/splittracks.py:754
+msgid "Tracklist & ID3 Tags:"
+msgstr "Scaletta e tag ID3:"
+
+#: src/splittracks.py:761
+msgid "Ar_tist:"
+msgstr "Ar_tista:"
+
+#: src/splittracks.py:765
+msgid "Default Artist ID3 tag (Alt+T, Esc to return to lists)"
+msgstr "Tag ID3 artista predefinito (Alt+T, Esc per tornare agli elenchi)"
+
+#: src/splittracks.py:773
+msgid "A_lbum:"
+msgstr "A_lbum:"
+
+#: src/splittracks.py:777
+msgid "Album ID3 tag and output subfolder name (Alt+L, Esc to return to lists)"
+msgstr ""
+"Tag ID3 album e nome sottocartella di output (Alt+L, Esc per tornare agli "
+"elenchi)"
+
+#: src/splittracks.py:786
+msgid "Fade _In (sec):"
+msgstr "Dissolvenza in _entrata (sec):"
+
+#: src/splittracks.py:791
+msgid "Fade-in duration in seconds (Alt+I, digits or +/-, Esc to return)"
+msgstr ""
+"Durata dissolvenza in entrata in secondi (Alt+I, cifre o +/-, Esc per "
+"tornare)"
+
+#: src/splittracks.py:798
+msgid "Fade O_ut (sec):"
+msgstr "Dissolvenza in _uscita (sec):"
+
+#: src/splittracks.py:803
+msgid "Fade-out duration in seconds (Alt+U, digits or +/-, Esc to return)"
+msgstr ""
+"Durata dissolvenza in uscita in secondi (Alt+U, cifre o +/-, Esc per tornare)"
+
+#: src/splittracks.py:819
+msgid ""
+"Double-click or press Enter to preview 10 sec via ffplay (Tab to switch "
+"lists)"
+msgstr ""
+"Fai doppio clic o premi Invio per un'anteprima di 10 sec con ffplay (Tab "
+"cambia elenco)"
+
+#: src/splittracks.py:826
+msgid "#"
+msgstr "#"
+
+#: src/splittracks.py:826
+msgid "Start"
+msgstr "Inizio"
+
+#: src/splittracks.py:826
+msgid "End"
+msgstr "Fine"
+
+#: src/splittracks.py:826
+msgid "Artist"
+msgstr "Artista"
+
+#: src/splittracks.py:826
+msgid "Title"
+msgstr "Titolo"
+
+#: src/splittracks.py:843
+msgid "Stop Preview"
+msgstr "Ferma anteprima"
+
+#: src/splittracks.py:844
+msgid "Stop audio preview (Esc)"
+msgstr "Ferma anteprima audio (Esc)"
+
+#: src/splittracks.py:857 src/splittracks.py:907
+msgid "_Split Tracks..."
+msgstr "_Dividi tracce..."
+
+#: src/splittracks.py:858
+msgid "Extract and tag MP3 tracks (Alt+S)"
+msgstr "Estrai ed etichetta tracce MP3 (Alt+S)"
+
+#: src/splittracks.py:903
+#, python-brace-format
+msgid "_Split Selected ({count})..."
+msgstr "_Dividi selezionati ({count})..."
+
+#: src/splittracks.py:917
+msgid "Built:"
+msgstr "Compilato:"
+
+#: src/splittracks.py:918
+#, fuzzy
+msgid "Split media mixes into tagged MP3 tracks"
+msgstr "Dividi mix multimediali in tracce MP3 con tag"
+
+#: src/splittracks.py:937
+#, fuzzy
+msgid ""
+"Requires a matching '<media_name>.tracks' file next to the media file (or "
+"created from clipboard)."
+msgstr ""
+"Dividi mix multimediali in tracce MP3 con tag.\n"
+"\n"
+"Richiede un file corrispondente '<media_name>.tracks' accanto al file "
+"multimediale (o creato dagli appunti).\n"
+"\n"
+"Esempio di formato:\n"
+"00:00:00 00:05:12 Titolo traccia\n"
+"00:05:12 00:10:45 Artista - Titolo traccia"
+
+#: src/splittracks.py:945
+msgid "Format example:"
+msgstr ""
+
+#: src/splittracks.py:965
+msgid "Select Working Folder"
+msgstr "Seleziona cartella di lavoro"
+
+#: src/splittracks.py:970 src/splittracks.py:1435
+msgid "Cancel"
+msgstr "Annulla"
+
+#: src/splittracks.py:972
+msgid "Open"
+msgstr "Apri"
+
+#: src/splittracks.py:1157
+msgid "Clipboard Empty"
+msgstr "Appunti vuoti"
+
+#: src/splittracks.py:1158
+msgid "Copy the tracklist from the YouTube description first."
+msgstr "Copia prima la scaletta dalla descrizione di YouTube."
+
+#: src/splittracks.py:1166
+msgid "Overwrite Tracklist?"
+msgstr "Sovrascrivere la scaletta?"
+
+#: src/splittracks.py:1168
+#, python-brace-format
+msgid ""
+"A tracklist file already exists for:\n"
+"\n"
+"'{name}'\n"
+"\n"
+"Do you want to overwrite it with clipboard data?"
+msgstr ""
+"Esiste già un file scaletta per:\n"
+"\n"
+"'{name}'\n"
+"\n"
+"Vuoi sovrascriverlo con i dati dagli appunti?"
+
+#: src/splittracks.py:1170
+msgid "_Overwrite"
+msgstr "_Sovrascrivi"
+
+#: src/splittracks.py:1179
+msgid "No Timestamps Found"
+msgstr "Nessun timestamp trovato"
+
+#: src/splittracks.py:1180
+msgid "Could not detect any track timestamps in the clipboard text."
+msgstr "Impossibile rilevare timestamp delle tracce nel testo degli appunti."
+
+#: src/splittracks.py:1190
+msgid "Media Duration Unknown"
+msgstr "Durata media sconosciuta"
+
+#: src/splittracks.py:1192
+msgid ""
+"Could not detect exact media duration via 'ffprobe'.\n"
+"\n"
+"The last track was given a default 5-minute length. Install 'ffmpeg' for "
+"accurate end timestamps."
+msgstr ""
+"Impossibile rilevare la durata esatta del file tramite 'ffprobe'.\n"
+"\n"
+"All'ultima traccia è stata assegnata una durata predefinita di 5 minuti. "
+"Installa 'ffmpeg' per ottenere timestamp finali precisi."
+
+#: src/splittracks.py:1203
+msgid "Delete Tracklist File?"
+msgstr "Eliminare il file scaletta?"
+
+#: src/splittracks.py:1205
+#, python-brace-format
+msgid ""
+"You are about to delete the tracklist file:\n"
+"\n"
+"'{file}'\n"
+"\n"
+"The source media file will NOT be touched.\n"
+"\n"
+"Continue?"
+msgstr ""
+"Stai per eliminare il file scaletta:\n"
+"\n"
+"'{file}'\n"
+"\n"
+"Il file multimediale sorgente NON verrà toccato.\n"
+"\n"
+"Continuare?"
+
+#: src/splittracks.py:1207
+msgid "_Delete"
+msgstr "_Elimina"
+
+#: src/splittracks.py:1215 src/splittracks.py:1602 src/splittracks.py:1708
+msgid "Error"
+msgstr "Errore"
+
+#: src/splittracks.py:1282 src/splittracks.py:1343 src/splittracks.py:1359
+msgid "Preview Error"
+msgstr "Errore anteprima"
+
+#: src/splittracks.py:1333 src/splittracks.py:1368
+#, fuzzy, python-brace-format
+msgid "Playing ({cur}/{tot}): {name}"
+msgstr "Riproduzione ({cur}/{tot}s): {name}"
+
+#: src/splittracks.py:1430
+msgid "Select Root Output Folder"
+msgstr "Seleziona cartella principale di output"
+
+#: src/splittracks.py:1437
+msgid "Save Here"
+msgstr "Salva qui"
+
+#: src/splittracks.py:1472
+msgid "Output Folders Already Exist"
+msgstr "Le cartelle di output esistono già"
+
+#: src/splittracks.py:1474
+#, python-brace-format
+msgid ""
+"The following output directories already exist:\n"
+"\n"
+"{paths}\n"
+"\n"
+"Existing MP3 files inside may be overwritten.\n"
+"\n"
+"Continue?"
+msgstr ""
+"Le seguenti directory di output esistono già:\n"
+"\n"
+"{paths}\n"
+"\n"
+"I file MP3 esistenti al loro interno potrebbero essere sovrascritti.\n"
+"\n"
+"Continuare?"
+
+#: src/splittracks.py:1477
+msgid "_Continue"
+msgstr "_Continua"
+
+#: src/splittracks.py:1564
+msgid "Conversion Cancelled"
+msgstr "Conversione annullata"
+
+#: src/splittracks.py:1566
+#, python-brace-format
+msgid ""
+"Splitting was cancelled.\n"
+"\n"
+"Extracted {done} of {total} tracks in:\n"
+"\n"
+"{path}"
+msgstr ""
+"La divisione è stata annullata.\n"
+"\n"
+"Estratte {done} di {total} tracce in:\n"
+"\n"
+"{path}"
+
+#: src/splittracks.py:1573
+msgid "Completed with Errors"
+msgstr "Completato con errori"
+
+#: src/splittracks.py:1575
+#, python-brace-format
+msgid ""
+"Extracted {done} of {total} tracks to:\n"
+"{path}\n"
+"\n"
+"Failed tracks: {failed}\n"
+"First error: {err}"
+msgstr ""
+"Estratte {done} di {total} tracce in:\n"
+"{path}\n"
+"\n"
+"Tracce non riuscite: {failed}\n"
+"Primo errore: {err}"
+
+#: src/splittracks.py:1588
+msgid "Conversion Complete"
+msgstr "Conversione completata"
+
+#: src/splittracks.py:1589
+#, python-brace-format
+msgid ""
+"Successfully extracted {total} tracks to:\n"
+"\n"
+"{path}"
+msgstr ""
+"Estratte con successo {total} tracce in:\n"
+"\n"
+"{path}"
+
+#: src/splittracks.py:1603
+msgid "Warning"
+msgstr "Avviso"
+
+#: src/splittracks.py:1604 src/splittracks.py:1627
+msgid "Confirmation"
+msgstr "Conferma"
+
+#: src/splittracks.py:1605
+msgid "Information"
+msgstr "Informazioni"
+
+#: src/splittracks.py:1613
+msgid "_OK"
+msgstr "_OK"
+
+#: src/splittracks.py:1623
+msgid "_Yes"
+msgstr "_Sì"
+
+#: src/splittracks.py:1666
+msgid "Open File Location"
+msgstr "Apri percorso file"
+
+#: src/st_settings.py:12
+msgid "Small"
+msgstr "Piccolo"
+
+#: src/st_settings.py:13
+msgid "Normal"
+msgstr "Normale"
+
+#: src/st_settings.py:14
+msgid "Large"
+msgstr "Grande"
+
+#: src/st_settings.py:15
+msgid "Huge"
+msgstr "Enorme"
+
+#: src/st_settings.py:27
+msgid "Settings (Alt+P)"
+msgstr "Impostazioni (Alt+P)"
+
+#: src/st_settings.py:31
+msgid "_Settings"
+msgstr "_Impostazioni"
+
+#: src/st_settings.py:42
+msgid "Media Icon Size"
+msgstr "Dimensione icone media"
+
+#: src/st_settings.py:58
+msgid "Language"
+msgstr "Lingua"
+
+#: src/st_settings.py:66
+msgid "System Default"
+msgstr "Predefinito di sistema"
+
+#: src/splittracks.desktop.in:3
+#, fuzzy
+msgid "SplitTracks"
+msgstr "Divisione tracce"
+
+#: src/splittracks.desktop.in:4
+#, fuzzy
+msgid "Split MP4 mixes into tagged MP3 tracks"
+msgstr "Dividi mix multimediali in tracce MP3 con tag"

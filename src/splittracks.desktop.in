@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SplitTracks
+Comment=Split MP4 mixes into tagged MP3 tracks
+Exec=@BINDIR@/splittracks
+Icon=audio-x-generic
+Terminal=false
+Categories=AudioVideo;Audio;AudioVideoEditing;GTK;
+StartupNotify=true
