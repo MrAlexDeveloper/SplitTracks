@@ -4,6 +4,8 @@
 
 > **Các phiên bản ngôn ngữ:** [English](README.md) · [Русский](README-ru.md) · [Tiếng Việt](README-vn.md) · [简体中文](README-zh_CN.md)
 
+![SplitTracks Screenshot](SplitTracks.png)
+
 ---
 
 ## Tính năng nổi bật

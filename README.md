@@ -4,6 +4,8 @@ A lightweight, native GTK3 / XFCE desktop application for splitting long audio a
 
 > **Language versions:** [English](README.md) · [Русский](README-ru.md) · [Tiếng Việt](README-vn.md) · [简体中文](README-zh_CN.md)
 
+![SplitTracks Screenshot](SplitTracks.png)
+
 ---
 
 ## Features
