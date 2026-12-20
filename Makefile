@@ -25,7 +25,7 @@ PY_FILES = $(wildcard src/*.py)
 DESKTOP_IN = src/$(DOMAIN).desktop.in
 DESKTOP_OUT = src/$(DOMAIN).desktop
 
-.PHONY: all build_date pot po mo desktop install uninstall clean
+.PHONY: all build_date pot po mo desktop install uninstall deb clean
 
 # Default target: write BUILD_DATE marker, extract strings, update .po, compile .mo, and build .desktop
 all: build_date pot po mo desktop
@@ -116,7 +116,31 @@ uninstall:
 	done
 	@echo "Uninstallation complete."
 
+# 7. Build a Debian/Ubuntu/Mint .deb package
+deb: all
+	@pkg_dir="build_deb/$(DOMAIN)_$(VERSION)_all"; \
+	rm -rf build_deb; \
+	mkdir -p "$$pkg_dir/DEBIAN"; \
+	$(MAKE) install DESTDIR="$(CURDIR)/$$pkg_dir" PREFIX=/usr; \
+	printf '%s\n' \
+		"Package: $(DOMAIN)" \
+		"Version: $(VERSION)" \
+		"Section: sound" \
+		"Priority: optional" \
+		"Architecture: all" \
+		"Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg" \
+		"Maintainer: MrAlexDeveloper <https://github.com>" \
+		"Description: Split audio and video mixes into tagged MP3 tracks" \
+		" A lightweight GTK3 / XFCE desktop utility for splitting long audio" \
+		" and video mixes into individual MP3 tracks with ID3 tags." \
+		> "$$pkg_dir/DEBIAN/control"; \
+	dpkg-deb --build --root-owner-group "$$pkg_dir"; \
+	mv "build_deb/$(DOMAIN)_$(VERSION)_all.deb" .; \
+	rm -rf build_deb; \
+	echo "Built $(DOMAIN)_$(VERSION)_all.deb"
+
 # Clean generated build artifacts (keeps BUILD_DATE marker and .po files intact)
 clean:
-	rm -f $(POT_FILE) $(DESKTOP_OUT) $(DESKTOP_OUT).tmp $(LOCALE_DIR)/*/LC_MESSAGES/*.mo
+	rm -rf build_deb
+	rm -f $(POT_FILE) $(DESKTOP_OUT) $(DESKTOP_OUT).tmp $(LOCALE_DIR)/*/LC_MESSAGES/*.mo $(DOMAIN)_*_all.deb
 	@echo "Cleaned build artifacts."
