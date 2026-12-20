@@ -1,5 +1,0 @@
-sudo apt install -y python3
-sudo apt install -y python3-gi
-sudo apt install -y gir1.2-gtk-3.0
-sudo apt install -y ffmpeg
-sudo apt install -y gettext
