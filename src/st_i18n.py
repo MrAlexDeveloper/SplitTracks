@@ -52,7 +52,7 @@ if _selected_lang == "en":
 elif _selected_lang != "system":
     os.environ["LANGUAGE"] = _selected_lang
     _translation = gettext.translation(
-        APP_DOMAIN, localedir=LOCALE_DIR, languages=[ _selected_lang ], fallback=True
+        APP_DOMAIN, localedir=LOCALE_DIR, languages=[_selected_lang], fallback=True
     )
 else:
     _translation = gettext.translation(APP_DOMAIN, localedir=LOCALE_DIR, fallback=True)
@@ -92,11 +92,17 @@ def _read_marker_file(filename, fallback):
 APP_VERSION = _read_marker_file("VERSION", "1.0.0")
 APP_BUILD_DATE = _read_marker_file("BUILD_DATE", "dev")
 
+
 def apply_gtk_text_direction(gtk_module):
     """Устанавливает направление интерфейса справа налево для арабского и слева направо для остальных."""
     lang = _selected_lang
     if lang == "system":
-        sys_lang = os.environ.get("LANGUAGE") or os.environ.get("LC_ALL") or os.environ.get("LANG") or ""
+        sys_lang = (
+            os.environ.get("LANGUAGE")
+            or os.environ.get("LC_ALL")
+            or os.environ.get("LANG")
+            or ""
+        )
         is_rtl = sys_lang.lower().startswith("ar")
     else:
         is_rtl = lang.lower().startswith("ar")

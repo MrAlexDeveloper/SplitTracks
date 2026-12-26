@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: splittracks 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:52+0500\n"
+"POT-Creation-Date: 2026-12-26 11:43+0500\n"
 "PO-Revision-Date: 2026-12-20 18:30+0500\n"
 "Last-Translator: SplitTracks\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -23,7 +23,7 @@ msgstr "正在分割音轨"
 msgid "Preparing..."
 msgstr "正在准备..."
 
-#: src/splittracks.py:198 src/splittracks.py:1632
+#: src/splittracks.py:198 src/splittracks.py:1622
 msgid "_Cancel"
 msgstr "取消(_C)"
 
@@ -219,7 +219,7 @@ msgstr ""
 msgid "Select Working Folder"
 msgstr "选择工作文件夹"
 
-#: src/splittracks.py:970 src/splittracks.py:1435
+#: src/splittracks.py:970 src/splittracks.py:1425
 msgid "Cancel"
 msgstr "取消"
 
@@ -227,19 +227,19 @@ msgstr "取消"
 msgid "Open"
 msgstr "打开"
 
-#: src/splittracks.py:1157
+#: src/splittracks.py:1144
 msgid "Clipboard Empty"
 msgstr "剪贴板为空"
 
-#: src/splittracks.py:1158
+#: src/splittracks.py:1145
 msgid "Copy the tracklist from the YouTube description first."
 msgstr "请先从 YouTube 简介中复制音轨列表。"
 
-#: src/splittracks.py:1166
+#: src/splittracks.py:1153
 msgid "Overwrite Tracklist?"
 msgstr "覆盖音轨列表？"
 
-#: src/splittracks.py:1168
+#: src/splittracks.py:1155
 #, python-brace-format
 msgid ""
 "A tracklist file already exists for:\n"
@@ -254,23 +254,23 @@ msgstr ""
 "\n"
 "是否要用剪贴板中的数据覆盖它？"
 
-#: src/splittracks.py:1170
+#: src/splittracks.py:1157
 msgid "_Overwrite"
 msgstr "覆盖(_O)"
 
-#: src/splittracks.py:1179
+#: src/splittracks.py:1166
 msgid "No Timestamps Found"
 msgstr "未找到时间戳"
 
-#: src/splittracks.py:1180
+#: src/splittracks.py:1167
 msgid "Could not detect any track timestamps in the clipboard text."
 msgstr "无法在剪贴板文本中检测到任何音轨时间戳。"
 
-#: src/splittracks.py:1190
+#: src/splittracks.py:1177
 msgid "Media Duration Unknown"
 msgstr "媒体时长未知"
 
-#: src/splittracks.py:1192
+#: src/splittracks.py:1179
 msgid ""
 "Could not detect exact media duration via 'ffprobe'.\n"
 "\n"
@@ -281,11 +281,11 @@ msgstr ""
 "\n"
 "最后一首音轨已默认分配 5 分钟长度。请安装 'ffmpeg' 以获取准确的结束时间戳。"
 
-#: src/splittracks.py:1203
+#: src/splittracks.py:1190
 msgid "Delete Tracklist File?"
 msgstr "删除音轨列表文件？"
 
-#: src/splittracks.py:1205
+#: src/splittracks.py:1192
 #, python-brace-format
 msgid ""
 "You are about to delete the tracklist file:\n"
@@ -304,36 +304,36 @@ msgstr ""
 "\n"
 "是否继续？"
 
-#: src/splittracks.py:1207
+#: src/splittracks.py:1194
 msgid "_Delete"
 msgstr "删除(_D)"
 
-#: src/splittracks.py:1215 src/splittracks.py:1602 src/splittracks.py:1708
+#: src/splittracks.py:1202 src/splittracks.py:1592 src/splittracks.py:1708
 msgid "Error"
 msgstr "错误"
 
-#: src/splittracks.py:1282 src/splittracks.py:1343 src/splittracks.py:1359
+#: src/splittracks.py:1268 src/splittracks.py:1333 src/splittracks.py:1349
 msgid "Preview Error"
 msgstr "试听错误"
 
-#: src/splittracks.py:1333 src/splittracks.py:1368
+#: src/splittracks.py:1323 src/splittracks.py:1358
 #, fuzzy, python-brace-format
 msgid "Playing ({cur}/{tot}): {name}"
 msgstr "正在播放 ({cur}/{tot}秒)：{name}"
 
-#: src/splittracks.py:1430
+#: src/splittracks.py:1420
 msgid "Select Root Output Folder"
 msgstr "选择输出根目录"
 
-#: src/splittracks.py:1437
+#: src/splittracks.py:1427
 msgid "Save Here"
 msgstr "保存到此处"
 
-#: src/splittracks.py:1472
+#: src/splittracks.py:1462
 msgid "Output Folders Already Exist"
 msgstr "输出文件夹已存在"
 
-#: src/splittracks.py:1474
+#: src/splittracks.py:1464
 #, python-brace-format
 msgid ""
 "The following output directories already exist:\n"
@@ -352,15 +352,15 @@ msgstr ""
 "\n"
 "是否继续？"
 
-#: src/splittracks.py:1477
+#: src/splittracks.py:1467
 msgid "_Continue"
 msgstr "继续(_C)"
 
-#: src/splittracks.py:1564
+#: src/splittracks.py:1554
 msgid "Conversion Cancelled"
 msgstr "转换已取消"
 
-#: src/splittracks.py:1566
+#: src/splittracks.py:1556
 #, python-brace-format
 msgid ""
 "Splitting was cancelled.\n"
@@ -375,11 +375,11 @@ msgstr ""
 "\n"
 "{path}"
 
-#: src/splittracks.py:1573
+#: src/splittracks.py:1563
 msgid "Completed with Errors"
 msgstr "完成但有错误"
 
-#: src/splittracks.py:1575
+#: src/splittracks.py:1565
 #, python-brace-format
 msgid ""
 "Extracted {done} of {total} tracks to:\n"
@@ -394,11 +394,11 @@ msgstr ""
 "失败音轨数：{failed}\n"
 "首个错误：{err}"
 
-#: src/splittracks.py:1588
+#: src/splittracks.py:1578
 msgid "Conversion Complete"
 msgstr "转换完成"
 
-#: src/splittracks.py:1589
+#: src/splittracks.py:1579
 #, python-brace-format
 msgid ""
 "Successfully extracted {total} tracks to:\n"
@@ -409,27 +409,31 @@ msgstr ""
 "\n"
 "{path}"
 
-#: src/splittracks.py:1603
+#: src/splittracks.py:1593
 msgid "Warning"
 msgstr "警告"
 
-#: src/splittracks.py:1604 src/splittracks.py:1627
+#: src/splittracks.py:1594 src/splittracks.py:1617
 msgid "Confirmation"
 msgstr "确认"
 
-#: src/splittracks.py:1605
+#: src/splittracks.py:1595
 msgid "Information"
 msgstr "信息"
 
-#: src/splittracks.py:1613
+#: src/splittracks.py:1603
 msgid "_OK"
 msgstr "确定(_O)"
 
-#: src/splittracks.py:1623
+#: src/splittracks.py:1613
 msgid "_Yes"
 msgstr "是(_Y)"
 
-#: src/splittracks.py:1666
+#: src/splittracks.py:1657
+msgid "Play"
+msgstr "播放"
+
+#: src/splittracks.py:1665
 msgid "Open File Location"
 msgstr "打开文件所在位置"
 
@@ -478,3 +482,54 @@ msgstr "正在分割音轨"
 #, fuzzy
 msgid "Split MP4 mixes into tagged MP3 tracks"
 msgstr "将长混音媒体文件分割为带标签的 MP3 音轨"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Play / Pause"
+msgstr "播放 / 暂停"
+
+msgid "Stop (Esc)"
+msgstr "停止 (Esc)"
+
+msgid "Play / Pause (Space)"
+msgstr "播放 / 暂停 (空格键)"
+
+msgid "Seek: drag slider, Left/Right (±5s), Ctrl+Home / Ctrl+End"
+msgstr "定位：拖动滑块、左右方向键 (±5秒)、Ctrl+Home / Ctrl+End"
+
+msgid "About SplitTracks (F1 / Alt+A)"
+msgstr "关于 SplitTracks (F1 / Alt+A)"
+
+msgid "Files in Directory"
+msgstr "目录中的文件"
+
+msgid "Tracklist & ID3 Tags"
+msgstr "曲目列表与 ID3 标签"
+
+msgid "_Edit"
+msgstr ""
+
+msgid "Toggle track timing editor (F2)"
+msgstr ""
+
+msgid "Track start time (HH:MM:SS, +/- 1s)"
+msgstr ""
+
+msgid "Set Start from current player position ([)"
+msgstr ""
+
+msgid "Track end time (HH:MM:SS, +/- 1s)"
+msgstr ""
+
+msgid "Set End from current player position (])"
+msgstr ""
+
+msgid "Start:"
+msgstr ""
+
+msgid "End:"
+msgstr ""
+
+msgid "Toggle track timing editor and stop-at-end mode (F2)"
+msgstr "切换音轨时间编辑及播放结束暂停模式 (F2)"

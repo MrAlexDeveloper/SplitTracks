@@ -60,15 +60,17 @@ SplitTracks tìm kiếm tệp `<tên_tệp>.tracks` nằm cùng thư mục với
 
 * **Debian / Ubuntu / Linux Mint:**
   ```bash
-  sudo apt update && sudo apt install -y ffmpeg python3-gi gir1.2-gtk-3.0 gettext
+  sudo apt update
+  sudo apt install -y ffmpeg python3-gi gir1.2-gtk-3.0 gettext
+  sudo apt install -y translate-shell
   ```
 * **Fedora / RHEL:**
   ```bash
-  sudo dnf install -y ffmpeg python3-gobject gtk3 gettext
+  sudo dnf install -y ffmpeg python3-gobject gtk3 gettext translate-shell
   ```
 * **Arch / Manjaro:**
   ```bash
-  sudo pacman -S --needed ffmpeg python-gobject gtk3 gettext
+  sudo pacman -S --needed ffmpeg python-gobject gtk3 gettext translate-shell
   ```
 
 ---

@@ -5,7 +5,17 @@ import subprocess
 from gi.repository import GLib
 
 SUPPORTED_MEDIA_EXTS = {
-    ".mp4", ".m4a", ".mp3", ".wav", ".flac", ".ogg", ".opus", ".aac", ".wma", ".webm", ".mkv"
+    ".mp4",
+    ".m4a",
+    ".mp3",
+    ".wav",
+    ".flac",
+    ".ogg",
+    ".opus",
+    ".aac",
+    ".wma",
+    ".webm",
+    ".mkv",
 }
 
 VIDEO_EXTS = {".mp4", ".mkv", ".webm"}
@@ -32,7 +42,9 @@ def get_media_thumbnail_path(media_path):
 
     try:
         st = os.stat(media_path)
-        key = f"v2:{os.path.abspath(media_path)}:{st.st_mtime_ns}:{st.st_size}".encode("utf-8")
+        key = f"v2:{os.path.abspath(media_path)}:{st.st_mtime_ns}:{st.st_size}".encode(
+            "utf-8"
+        )
         digest = hashlib.md5(key).hexdigest()
 
         cache_dir = os.path.join(GLib.get_user_cache_dir(), "splittracks", "thumbs")
@@ -60,8 +72,14 @@ def get_media_thumbnail_path(media_path):
                     "scale=256:144:force_original_aspect_ratio=decrease",
                     thumb_path,
                 ]
-                res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8)
-                if res.returncode == 0 and os.path.isfile(thumb_path) and os.path.getsize(thumb_path) > 0:
+                res = subprocess.run(
+                    cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8
+                )
+                if (
+                    res.returncode == 0
+                    and os.path.isfile(thumb_path)
+                    and os.path.getsize(thumb_path) > 0
+                ):
                     return thumb_path
         else:
             # Для аудиофайлов пробуем извлечь встроенную обложку (attached_pic)
@@ -82,8 +100,14 @@ def get_media_thumbnail_path(media_path):
                 "scale=144:144:force_original_aspect_ratio=decrease",
                 thumb_path,
             ]
-            res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=6)
-            if res.returncode == 0 and os.path.isfile(thumb_path) and os.path.getsize(thumb_path) > 0:
+            res = subprocess.run(
+                cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=6
+            )
+            if (
+                res.returncode == 0
+                and os.path.isfile(thumb_path)
+                and os.path.getsize(thumb_path) > 0
+            ):
                 return thumb_path
     except Exception:
         pass
@@ -173,7 +197,11 @@ def parse_tracks_file(tracks_path, default_artist):
     """Parse .tracks file. Returns list of (start, end, artist, title)."""
     result = []
     with open(tracks_path, "r", encoding="utf-8") as f:
-        lines = [line.strip() for line in f if line.strip() and not line.strip().startswith("#")]
+        lines = [
+            line.strip()
+            for line in f
+            if line.strip() and not line.strip().startswith("#")
+        ]
 
     # Skip first line if it specifies the source media filename
     if lines and is_supported_media(lines[0]):
@@ -251,10 +279,16 @@ def extract_single_track(
 
     safe_artist = sanitize_filename(artist)
     safe_title = sanitize_filename(title)
-    raw_fname = f"{track_num:02d}. {safe_artist} - {safe_title}" if safe_artist else f"{track_num:02d}. {safe_title}"
+    raw_fname = (
+        f"{track_num:02d}. {safe_artist} - {safe_title}"
+        if safe_artist
+        else f"{track_num:02d}. {safe_title}"
+    )
     safe_fname = sanitize_filename(raw_fname)
 
-    af_chain = f"afade=t=in:st=0:d={fade_in},afade=t=out:st={fade_out_start}:d={fade_out}"
+    af_chain = (
+        f"afade=t=in:st=0:d={fade_in},afade=t=out:st={fade_out_start}:d={fade_out}"
+    )
 
     cmd = [
         "ffmpeg",
@@ -298,3 +332,60 @@ def extract_single_track(
         return False, "ffmpeg binary not found"
     except OSError as e:
         return False, str(e)
+
+
+import datetime
+import glob
+import shutil
+
+
+def backup_tracks_file_once(
+    tracks_path: str, backed_up_set: set, max_backups: int = 5
+) -> None:
+    """Создаёт .bak копию .tracks файла один раз за сессию и оставляет не более max_backups копий."""
+    if not tracks_path or not os.path.isfile(tracks_path):
+        return
+    abs_path = os.path.abspath(tracks_path)
+    if abs_path in backed_up_set:
+        return
+
+    stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    bak_path = f"{tracks_path}.{stamp}.bak"
+    try:
+        shutil.copy2(tracks_path, bak_path)
+        backed_up_set.add(abs_path)
+    except OSError:
+        return
+
+    # Удаляем самые старые .bak файлы для этого треклиста, оставляя не более max_backups
+    pattern = f"{glob.escape(tracks_path)}.*.bak"
+    backups = sorted(glob.glob(pattern))
+    if len(backups) > max_backups:
+        for old_bak in backups[:-max_backups]:
+            try:
+                os.unlink(old_bak)
+            except OSError:
+                pass
+
+
+def save_tracks_file(
+    tracks_path: str, media_path: str, default_artist: str, tracks: list
+) -> None:
+    """Сохраняет список треков [(start, end, artist, title), ...] обратно в .tracks файл."""
+    if not tracks_path:
+        return
+    media_name = os.path.basename(media_path) if media_path else ""
+    lines = []
+    if media_name:
+        lines.append(f"{media_name}\n\n")
+
+    for start, end, artist, title in tracks:
+        art = (artist or "").strip()
+        tit = (title or "").strip()
+        if art and art != (default_artist or "").strip():
+            lines.append(f"{start} {end} {art} - {tit}\n")
+        else:
+            lines.append(f"{start} {end} {tit}\n")
+
+    with open(tracks_path, "w", encoding="utf-8") as f:
+        f.writelines(lines)

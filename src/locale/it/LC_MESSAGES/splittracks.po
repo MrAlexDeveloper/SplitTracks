@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: splittracks 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:52+0500\n"
+"POT-Creation-Date: 2026-12-26 11:43+0500\n"
 "PO-Revision-Date: 2026-12-20 18:30+0500\n"
 "Last-Translator: SplitTracks\n"
 "Language-Team: Italian\n"
@@ -23,7 +23,7 @@ msgstr "Divisione tracce"
 msgid "Preparing..."
 msgstr "Preparazione..."
 
-#: src/splittracks.py:198 src/splittracks.py:1632
+#: src/splittracks.py:198 src/splittracks.py:1622
 msgid "_Cancel"
 msgstr "_Annulla"
 
@@ -229,7 +229,7 @@ msgstr ""
 msgid "Select Working Folder"
 msgstr "Seleziona cartella di lavoro"
 
-#: src/splittracks.py:970 src/splittracks.py:1435
+#: src/splittracks.py:970 src/splittracks.py:1425
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -237,19 +237,19 @@ msgstr "Annulla"
 msgid "Open"
 msgstr "Apri"
 
-#: src/splittracks.py:1157
+#: src/splittracks.py:1144
 msgid "Clipboard Empty"
 msgstr "Appunti vuoti"
 
-#: src/splittracks.py:1158
+#: src/splittracks.py:1145
 msgid "Copy the tracklist from the YouTube description first."
 msgstr "Copia prima la scaletta dalla descrizione di YouTube."
 
-#: src/splittracks.py:1166
+#: src/splittracks.py:1153
 msgid "Overwrite Tracklist?"
 msgstr "Sovrascrivere la scaletta?"
 
-#: src/splittracks.py:1168
+#: src/splittracks.py:1155
 #, python-brace-format
 msgid ""
 "A tracklist file already exists for:\n"
@@ -264,23 +264,23 @@ msgstr ""
 "\n"
 "Vuoi sovrascriverlo con i dati dagli appunti?"
 
-#: src/splittracks.py:1170
+#: src/splittracks.py:1157
 msgid "_Overwrite"
 msgstr "_Sovrascrivi"
 
-#: src/splittracks.py:1179
+#: src/splittracks.py:1166
 msgid "No Timestamps Found"
 msgstr "Nessun timestamp trovato"
 
-#: src/splittracks.py:1180
+#: src/splittracks.py:1167
 msgid "Could not detect any track timestamps in the clipboard text."
 msgstr "Impossibile rilevare timestamp delle tracce nel testo degli appunti."
 
-#: src/splittracks.py:1190
+#: src/splittracks.py:1177
 msgid "Media Duration Unknown"
 msgstr "Durata media sconosciuta"
 
-#: src/splittracks.py:1192
+#: src/splittracks.py:1179
 msgid ""
 "Could not detect exact media duration via 'ffprobe'.\n"
 "\n"
@@ -292,11 +292,11 @@ msgstr ""
 "All'ultima traccia è stata assegnata una durata predefinita di 5 minuti. "
 "Installa 'ffmpeg' per ottenere timestamp finali precisi."
 
-#: src/splittracks.py:1203
+#: src/splittracks.py:1190
 msgid "Delete Tracklist File?"
 msgstr "Eliminare il file scaletta?"
 
-#: src/splittracks.py:1205
+#: src/splittracks.py:1192
 #, python-brace-format
 msgid ""
 "You are about to delete the tracklist file:\n"
@@ -315,36 +315,36 @@ msgstr ""
 "\n"
 "Continuare?"
 
-#: src/splittracks.py:1207
+#: src/splittracks.py:1194
 msgid "_Delete"
 msgstr "_Elimina"
 
-#: src/splittracks.py:1215 src/splittracks.py:1602 src/splittracks.py:1708
+#: src/splittracks.py:1202 src/splittracks.py:1592 src/splittracks.py:1708
 msgid "Error"
 msgstr "Errore"
 
-#: src/splittracks.py:1282 src/splittracks.py:1343 src/splittracks.py:1359
+#: src/splittracks.py:1268 src/splittracks.py:1333 src/splittracks.py:1349
 msgid "Preview Error"
 msgstr "Errore anteprima"
 
-#: src/splittracks.py:1333 src/splittracks.py:1368
+#: src/splittracks.py:1323 src/splittracks.py:1358
 #, fuzzy, python-brace-format
 msgid "Playing ({cur}/{tot}): {name}"
 msgstr "Riproduzione ({cur}/{tot}s): {name}"
 
-#: src/splittracks.py:1430
+#: src/splittracks.py:1420
 msgid "Select Root Output Folder"
 msgstr "Seleziona cartella principale di output"
 
-#: src/splittracks.py:1437
+#: src/splittracks.py:1427
 msgid "Save Here"
 msgstr "Salva qui"
 
-#: src/splittracks.py:1472
+#: src/splittracks.py:1462
 msgid "Output Folders Already Exist"
 msgstr "Le cartelle di output esistono già"
 
-#: src/splittracks.py:1474
+#: src/splittracks.py:1464
 #, python-brace-format
 msgid ""
 "The following output directories already exist:\n"
@@ -363,15 +363,15 @@ msgstr ""
 "\n"
 "Continuare?"
 
-#: src/splittracks.py:1477
+#: src/splittracks.py:1467
 msgid "_Continue"
 msgstr "_Continua"
 
-#: src/splittracks.py:1564
+#: src/splittracks.py:1554
 msgid "Conversion Cancelled"
 msgstr "Conversione annullata"
 
-#: src/splittracks.py:1566
+#: src/splittracks.py:1556
 #, python-brace-format
 msgid ""
 "Splitting was cancelled.\n"
@@ -386,11 +386,11 @@ msgstr ""
 "\n"
 "{path}"
 
-#: src/splittracks.py:1573
+#: src/splittracks.py:1563
 msgid "Completed with Errors"
 msgstr "Completato con errori"
 
-#: src/splittracks.py:1575
+#: src/splittracks.py:1565
 #, python-brace-format
 msgid ""
 "Extracted {done} of {total} tracks to:\n"
@@ -405,11 +405,11 @@ msgstr ""
 "Tracce non riuscite: {failed}\n"
 "Primo errore: {err}"
 
-#: src/splittracks.py:1588
+#: src/splittracks.py:1578
 msgid "Conversion Complete"
 msgstr "Conversione completata"
 
-#: src/splittracks.py:1589
+#: src/splittracks.py:1579
 #, python-brace-format
 msgid ""
 "Successfully extracted {total} tracks to:\n"
@@ -420,27 +420,31 @@ msgstr ""
 "\n"
 "{path}"
 
-#: src/splittracks.py:1603
+#: src/splittracks.py:1593
 msgid "Warning"
 msgstr "Avviso"
 
-#: src/splittracks.py:1604 src/splittracks.py:1627
+#: src/splittracks.py:1594 src/splittracks.py:1617
 msgid "Confirmation"
 msgstr "Conferma"
 
-#: src/splittracks.py:1605
+#: src/splittracks.py:1595
 msgid "Information"
 msgstr "Informazioni"
 
-#: src/splittracks.py:1613
+#: src/splittracks.py:1603
 msgid "_OK"
 msgstr "_OK"
 
-#: src/splittracks.py:1623
+#: src/splittracks.py:1613
 msgid "_Yes"
 msgstr "_Sì"
 
-#: src/splittracks.py:1666
+#: src/splittracks.py:1657
+msgid "Play"
+msgstr "Riproduci"
+
+#: src/splittracks.py:1665
 msgid "Open File Location"
 msgstr "Apri percorso file"
 
@@ -489,3 +493,54 @@ msgstr "Divisione tracce"
 #, fuzzy
 msgid "Split MP4 mixes into tagged MP3 tracks"
 msgstr "Dividi mix multimediali in tracce MP3 con tag"
+
+msgid "Stop"
+msgstr "Ferma"
+
+msgid "Play / Pause"
+msgstr "Riproduci / Pausa"
+
+msgid "Stop (Esc)"
+msgstr "Ferma (Esc)"
+
+msgid "Play / Pause (Space)"
+msgstr "Riproduci / Pausa (Spazio)"
+
+msgid "Seek: drag slider, Left/Right (±5s), Ctrl+Home / Ctrl+End"
+msgstr "Cerca: cursore, Sinistra/Destra (±5s), Ctrl+Home / Ctrl+Fine"
+
+msgid "About SplitTracks (F1 / Alt+A)"
+msgstr "Informazioni su SplitTracks (F1 / Alt+A)"
+
+msgid "Files in Directory"
+msgstr "File nella directory"
+
+msgid "Tracklist & ID3 Tags"
+msgstr "Elenco tracce e tag ID3"
+
+msgid "_Edit"
+msgstr ""
+
+msgid "Toggle track timing editor (F2)"
+msgstr ""
+
+msgid "Track start time (HH:MM:SS, +/- 1s)"
+msgstr ""
+
+msgid "Set Start from current player position ([)"
+msgstr ""
+
+msgid "Track end time (HH:MM:SS, +/- 1s)"
+msgstr ""
+
+msgid "Set End from current player position (])"
+msgstr ""
+
+msgid "Start:"
+msgstr ""
+
+msgid "End:"
+msgstr ""
+
+msgid "Toggle track timing editor and stop-at-end mode (F2)"
+msgstr "Attiva/disattiva editor tempi e stop a fine traccia (F2)"

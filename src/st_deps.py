@@ -21,7 +21,13 @@ def _show_fallback_gui_error(title, message):
 
     if shutil.which("zenity"):
         subprocess.run(
-            ["zenity", "--error", "--width=520", f"--title={title}", f"--text={message}"],
+            [
+                "zenity",
+                "--error",
+                "--width=520",
+                f"--title={title}",
+                f"--text={message}",
+            ],
             check=False,
         )
         return
@@ -84,7 +90,9 @@ def check_core_gi_deps():
 
 def get_missing_ffmpeg_tools():
     """Возвращает список отсутствующих утилит из пакета ffmpeg."""
-    return [tool for tool in ("ffmpeg", "ffprobe", "ffplay") if shutil.which(tool) is None]
+    return [
+        tool for tool in ("ffmpeg", "ffprobe", "ffplay") if shutil.which(tool) is None
+    ]
 
 
 def _is_apt_package_available(pkg_name="ffmpeg"):
@@ -103,7 +111,12 @@ def _is_apt_package_available(pkg_name="ffmpeg"):
 
 
 def _detect_terminal():
-    for candidate in ("xfce4-terminal", "gnome-terminal", "x-terminal-emulator", "xterm"):
+    for candidate in (
+        "xfce4-terminal",
+        "gnome-terminal",
+        "x-terminal-emulator",
+        "xterm",
+    ):
         if shutil.which(candidate):
             return candidate
     return None

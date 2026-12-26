@@ -27,7 +27,9 @@ class SettingsMenuButton(Gtk.MenuButton):
         self.set_tooltip_text(_("Settings (Alt+P)"))
 
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
-        icon = Gtk.Image.new_from_icon_name("emblem-system-symbolic", Gtk.IconSize.BUTTON)
+        icon = Gtk.Image.new_from_icon_name(
+            "emblem-system-symbolic", Gtk.IconSize.BUTTON
+        )
         lbl = Gtk.Label.new_with_mnemonic(_("_Settings"))
         box.pack_start(icon, False, False, 0)
         box.pack_start(lbl, False, False, 0)

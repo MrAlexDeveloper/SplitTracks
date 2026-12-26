@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: splittracks 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:52+0500\n"
+"POT-Creation-Date: 2026-12-26 11:43+0500\n"
 "PO-Revision-Date: 2026-12-20 18:30+0500\n"
 "Last-Translator: SplitTracks\n"
 "Language-Team: Arabic\n"
@@ -23,7 +23,7 @@ msgstr "تقسيم المقاطع الصوتية"
 msgid "Preparing..."
 msgstr "جارٍ التحضير..."
 
-#: src/splittracks.py:198 src/splittracks.py:1632
+#: src/splittracks.py:198 src/splittracks.py:1622
 msgid "_Cancel"
 msgstr "_إلغاء"
 
@@ -225,7 +225,7 @@ msgstr ""
 msgid "Select Working Folder"
 msgstr "اختر مجلد العمل"
 
-#: src/splittracks.py:970 src/splittracks.py:1435
+#: src/splittracks.py:970 src/splittracks.py:1425
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -233,19 +233,19 @@ msgstr "إلغاء"
 msgid "Open"
 msgstr "فتح"
 
-#: src/splittracks.py:1157
+#: src/splittracks.py:1144
 msgid "Clipboard Empty"
 msgstr "الحافظة فارغة"
 
-#: src/splittracks.py:1158
+#: src/splittracks.py:1145
 msgid "Copy the tracklist from the YouTube description first."
 msgstr "انسخ قائمة المقاطع من وصف يوتيوب أولاً."
 
-#: src/splittracks.py:1166
+#: src/splittracks.py:1153
 msgid "Overwrite Tracklist?"
 msgstr "هل تريد استبدال قائمة المقاطع؟"
 
-#: src/splittracks.py:1168
+#: src/splittracks.py:1155
 #, python-brace-format
 msgid ""
 "A tracklist file already exists for:\n"
@@ -260,23 +260,23 @@ msgstr ""
 "\n"
 "هل تريد استبداله ببيانات الحافظة؟"
 
-#: src/splittracks.py:1170
+#: src/splittracks.py:1157
 msgid "_Overwrite"
 msgstr "_استبدال"
 
-#: src/splittracks.py:1179
+#: src/splittracks.py:1166
 msgid "No Timestamps Found"
 msgstr "لم يتم العثور على طوابع زمنية"
 
-#: src/splittracks.py:1180
+#: src/splittracks.py:1167
 msgid "Could not detect any track timestamps in the clipboard text."
 msgstr "تعذر اكتشاف أي طوابع زمنية للمقاطع في نص الحافظة."
 
-#: src/splittracks.py:1190
+#: src/splittracks.py:1177
 msgid "Media Duration Unknown"
 msgstr "مدة الوسائط غير معروفة"
 
-#: src/splittracks.py:1192
+#: src/splittracks.py:1179
 msgid ""
 "Could not detect exact media duration via 'ffprobe'.\n"
 "\n"
@@ -288,11 +288,11 @@ msgstr ""
 "تم إعطاء المقطع الأخير مدة افتراضية قدرها 5 دقائق. ثبّت 'ffmpeg' للحصول على "
 "أوقات نهاية دقيقة."
 
-#: src/splittracks.py:1203
+#: src/splittracks.py:1190
 msgid "Delete Tracklist File?"
 msgstr "هل تريد حذف ملف قائمة المقاطع؟"
 
-#: src/splittracks.py:1205
+#: src/splittracks.py:1192
 #, python-brace-format
 msgid ""
 "You are about to delete the tracklist file:\n"
@@ -311,36 +311,36 @@ msgstr ""
 "\n"
 "هل تريد المتابعة؟"
 
-#: src/splittracks.py:1207
+#: src/splittracks.py:1194
 msgid "_Delete"
 msgstr "_حذف"
 
-#: src/splittracks.py:1215 src/splittracks.py:1602 src/splittracks.py:1708
+#: src/splittracks.py:1202 src/splittracks.py:1592 src/splittracks.py:1708
 msgid "Error"
 msgstr "خطأ"
 
-#: src/splittracks.py:1282 src/splittracks.py:1343 src/splittracks.py:1359
+#: src/splittracks.py:1268 src/splittracks.py:1333 src/splittracks.py:1349
 msgid "Preview Error"
 msgstr "خطأ في المعاينة"
 
-#: src/splittracks.py:1333 src/splittracks.py:1368
+#: src/splittracks.py:1323 src/splittracks.py:1358
 #, fuzzy, python-brace-format
 msgid "Playing ({cur}/{tot}): {name}"
 msgstr "جارٍ التشغيل ({cur}/{tot} ث): {name}"
 
-#: src/splittracks.py:1430
+#: src/splittracks.py:1420
 msgid "Select Root Output Folder"
 msgstr "اختر مجلد الإخراج الرئيسي"
 
-#: src/splittracks.py:1437
+#: src/splittracks.py:1427
 msgid "Save Here"
 msgstr "حفظ هنا"
 
-#: src/splittracks.py:1472
+#: src/splittracks.py:1462
 msgid "Output Folders Already Exist"
 msgstr "مجلدات الإخراج موجودة بالفعل"
 
-#: src/splittracks.py:1474
+#: src/splittracks.py:1464
 #, python-brace-format
 msgid ""
 "The following output directories already exist:\n"
@@ -359,15 +359,15 @@ msgstr ""
 "\n"
 "هل تريد المتابعة؟"
 
-#: src/splittracks.py:1477
+#: src/splittracks.py:1467
 msgid "_Continue"
 msgstr "_متابعة"
 
-#: src/splittracks.py:1564
+#: src/splittracks.py:1554
 msgid "Conversion Cancelled"
 msgstr "تم إلغاء التحويل"
 
-#: src/splittracks.py:1566
+#: src/splittracks.py:1556
 #, python-brace-format
 msgid ""
 "Splitting was cancelled.\n"
@@ -382,11 +382,11 @@ msgstr ""
 "\n"
 "{path}"
 
-#: src/splittracks.py:1573
+#: src/splittracks.py:1563
 msgid "Completed with Errors"
 msgstr "اكتمل مع وجود أخطاء"
 
-#: src/splittracks.py:1575
+#: src/splittracks.py:1565
 #, python-brace-format
 msgid ""
 "Extracted {done} of {total} tracks to:\n"
@@ -401,11 +401,11 @@ msgstr ""
 "المقاطع الفاشلة: {failed}\n"
 "الخطأ الأول: {err}"
 
-#: src/splittracks.py:1588
+#: src/splittracks.py:1578
 msgid "Conversion Complete"
 msgstr "اكتمل التحويل"
 
-#: src/splittracks.py:1589
+#: src/splittracks.py:1579
 #, python-brace-format
 msgid ""
 "Successfully extracted {total} tracks to:\n"
@@ -416,27 +416,31 @@ msgstr ""
 "\n"
 "{path}"
 
-#: src/splittracks.py:1603
+#: src/splittracks.py:1593
 msgid "Warning"
 msgstr "تحذير"
 
-#: src/splittracks.py:1604 src/splittracks.py:1627
+#: src/splittracks.py:1594 src/splittracks.py:1617
 msgid "Confirmation"
 msgstr "تأكيد"
 
-#: src/splittracks.py:1605
+#: src/splittracks.py:1595
 msgid "Information"
 msgstr "معلومات"
 
-#: src/splittracks.py:1613
+#: src/splittracks.py:1603
 msgid "_OK"
 msgstr "_موافق"
 
-#: src/splittracks.py:1623
+#: src/splittracks.py:1613
 msgid "_Yes"
 msgstr "_نعم"
 
-#: src/splittracks.py:1666
+#: src/splittracks.py:1657
+msgid "Play"
+msgstr "تشغيل"
+
+#: src/splittracks.py:1665
 msgid "Open File Location"
 msgstr "فتح موقع الملف"
 
@@ -485,3 +489,54 @@ msgstr "تقسيم المقاطع الصوتية"
 #, fuzzy
 msgid "Split MP4 mixes into tagged MP3 tracks"
 msgstr "تقسيم ملفات الوسائط الطويلة إلى مقاطع MP3 موسومة"
+
+msgid "Stop"
+msgstr "إيقاف"
+
+msgid "Play / Pause"
+msgstr "تشغيل / إيقاف مؤقت"
+
+msgid "Stop (Esc)"
+msgstr "إيقاف (Esc)"
+
+msgid "Play / Pause (Space)"
+msgstr "تشغيل / إيقاف مؤقت (مسافة)"
+
+msgid "Seek: drag slider, Left/Right (±5s), Ctrl+Home / Ctrl+End"
+msgstr "التنقل: شريط التمرير، يسار/يمين (±5ث)، Ctrl+Home / Ctrl+End"
+
+msgid "About SplitTracks (F1 / Alt+A)"
+msgstr "حول SplitTracks (F1 / Alt+A)"
+
+msgid "Files in Directory"
+msgstr "الملفات في الدليل"
+
+msgid "Tracklist & ID3 Tags"
+msgstr "قائمة المسارات ووسوم ID3"
+
+msgid "_Edit"
+msgstr ""
+
+msgid "Toggle track timing editor (F2)"
+msgstr ""
+
+msgid "Track start time (HH:MM:SS, +/- 1s)"
+msgstr ""
+
+msgid "Set Start from current player position ([)"
+msgstr ""
+
+msgid "Track end time (HH:MM:SS, +/- 1s)"
+msgstr ""
+
+msgid "Set End from current player position (])"
+msgstr ""
+
+msgid "Start:"
+msgstr ""
+
+msgid "End:"
+msgstr ""
+
+msgid "Toggle track timing editor and stop-at-end mode (F2)"
+msgstr "تبديل محرر التوقيت ووضع التوقف عند نهاية المسار (F2)"

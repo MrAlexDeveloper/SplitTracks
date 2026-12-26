@@ -36,7 +36,7 @@ class ConfigManager:
 
     def get_thumb_dimensions(self):
         """Возвращает (video_w, video_h, audio_icon_px) для выбранного пресета."""
-        return THUMB_SIZE_PRESETS.get(self.thumb_size, THUMB_SIZE_PRESETS[ "normal" ])
+        return THUMB_SIZE_PRESETS.get(self.thumb_size, THUMB_SIZE_PRESETS["normal"])
 
     def load(self):
         if not os.path.isfile(self.config_file):
@@ -54,14 +54,16 @@ class ConfigManager:
             self.height = int(data.get("height", self.height))
             self.paned_pos = int(data.get("paned_pos", self.paned_pos))
             self.progress_width = int(data.get("progress_width", self.progress_width))
-            self.progress_height = int(data.get("progress_height", self.progress_height))
+            self.progress_height = int(
+                data.get("progress_height", self.progress_height)
+            )
             if data.get("thumb_size") in THUMB_SIZE_PRESETS:
-                self.thumb_size = data[ "thumb_size" ]
-            if isinstance(data.get("language"), str) and data[ "language" ]:
-                self.language = data[ "language" ]
+                self.thumb_size = data["thumb_size"]
+            if isinstance(data.get("language"), str) and data["language"]:
+                self.language = data["language"]
             if "x" in data and "y" in data:
-                self.x = int(data[ "x" ])
-                self.y = int(data[ "y" ])
+                self.x = int(data["x"])
+                self.y = int(data["y"])
         except Exception as e:
             print(f"[splittracks] Can't read config.json: {e}")
 
@@ -80,8 +82,8 @@ class ConfigManager:
             "language": self.language,
         }
         if self.x is not None and self.y is not None:
-            data[ "x" ] = self.x
-            data[ "y" ] = self.y
+            data["x"] = self.x
+            data["y"] = self.y
         try:
             with open(self.config_file, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)

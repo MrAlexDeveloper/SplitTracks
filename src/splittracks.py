@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 import os
-import shlex
-import signal
 import subprocess
 import sys
 import threading
@@ -21,7 +19,7 @@ gi.require_version("GdkPixbuf", "2.0")
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk
 
-from st_i18n import APP_BUILD_DATE, APP_VERSION, _, apply_gtk_text_direction
+from st_i18n import APP_VERSION, _, apply_gtk_text_direction
 
 apply_gtk_text_direction(Gtk)
 
@@ -36,20 +34,15 @@ from st_core import (
     parse_tracks_file,
     sanitize_filename,
 )
-from st_i18n import APP_BUILD_DATE, APP_VERSION, _
-from st_settings import SettingsMenuButton
-
-from st_core import (
-    SUPPORTED_MEDIA_EXTS,
-    extract_single_track,
-    generate_tracks_from_text,
-    get_media_thumbnail_path,
-    is_video_media,
-    parse_filename_tags,
-    parse_tracks_file,
-    sanitize_filename,
-    to_seconds,
+from st_dialogs import (
+    ProgressDialog,
+    build_modern_dialog,
+    show_about_dialog,
+    translate_keyval_to_latin,
 )
+from st_editor import TrackEditorMixin
+from st_player import PlayerMixin
+from st_settings import SettingsMenuButton
 
 APP_CSS = b"""
 tooltip, tooltip.background {
@@ -75,174 +68,7 @@ treeview.dim-inactive:not(:focus) cell:selected {
 """
 
 
-def _translate_keyval_to_latin(event):
-    """Map hardware keycode to lowercase Latin keyval regardless of active keyboard layout."""
-    lower = Gdk.keyval_to_lower(event.keyval)
-    if 0x20 <= lower <= 0x7E:
-        return lower
-    display = Gdk.Display.get_default()
-    if display:
-        keymap = Gdk.Keymap.get_for_display(display)
-        ok, keyval, _, _, _ = keymap.translate_keyboard_state(
-            event.hardware_keycode, Gdk.ModifierType(0), 0
-        )
-        if ok:
-            return Gdk.keyval_to_lower(keyval)
-    return lower
-
-
-def _build_modern_dialog(
-    parent,
-    win_title,
-    primary_text,
-    secondary_text=None,
-    icon_name="dialog-information",
-    buttons=None,
-    default_response=Gtk.ResponseType.OK,
-):
-    """Create a clean native XFCE/GTK3 dialog with right-aligned compact buttons."""
-    dialog = Gtk.Dialog(title=win_title, transient_for=parent, modal=True)
-    dialog.set_resizable(False)
-    dialog.set_position(
-        Gtk.WindowPosition.CENTER_ON_PARENT if parent else Gtk.WindowPosition.CENTER
-    )
-    dialog.set_icon_name(icon_name)
-
-    content = dialog.get_content_area()
-    content.set_border_width(18)
-    content.set_spacing(14)
-
-    hbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
-    hbox.set_valign(Gtk.Align.CENTER)
-
-    icon_img = Gtk.Image.new_from_icon_name(icon_name, Gtk.IconSize.DIALOG)
-    icon_img.set_pixel_size(48)
-    icon_img.set_valign(Gtk.Align.START)
-    hbox.pack_start(icon_img, False, False, 0)
-
-    text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-    text_box.set_valign(Gtk.Align.CENTER)
-
-    primary_lbl = Gtk.Label(xalign=0)
-    primary_lbl.set_line_wrap(True)
-    primary_lbl.set_max_width_chars(48)
-    primary_lbl.set_markup(f"<b><big>{GLib.markup_escape_text(primary_text)}</big></b>")
-    text_box.pack_start(primary_lbl, False, False, 0)
-
-    if secondary_text:
-        secondary_lbl = Gtk.Label(xalign=0)
-        secondary_lbl.set_line_wrap(True)
-        secondary_lbl.set_max_width_chars(52)
-        secondary_lbl.set_text(secondary_text)
-        text_box.pack_start(secondary_lbl, False, False, 0)
-
-    hbox.pack_start(text_box, True, True, 0)
-    content.pack_start(hbox, True, True, 0)
-
-    action_area = dialog.get_action_area()
-    action_area.set_border_width(8)
-    action_area.set_spacing(8)
-    action_area.set_layout(Gtk.ButtonBoxStyle.END)
-
-    if buttons is None:
-        buttons = [(_("OK"), Gtk.ResponseType.OK, "suggested-action")]
-
-    for btn_label, resp_id, style_class in buttons:
-        btn = dialog.add_button(btn_label, resp_id)
-        btn.set_use_underline(True)
-        btn.set_size_request(96, -1)
-        if style_class:
-            btn.get_style_context().add_class(style_class)
-
-    if default_response is not None:
-        dialog.set_default_response(default_response)
-
-    dialog.show_all()
-    return dialog
-
-
-class ProgressDialog(Gtk.Dialog):
-    def __init__(self, parent, config, total_tracks):
-        super().__init__(
-            title=_("Splitting Tracks"),
-            transient_for=parent,
-            modal=True,
-        )
-        self.config = config
-        self.set_default_size(self.config.progress_width, self.config.progress_height)
-        self.set_size_request(440, 150)
-        self.set_resizable(True)
-        self.set_deletable(False)
-        self.set_icon_name("audio-x-generic")
-        self.cancelled = False
-
-        box = self.get_content_area()
-        box.set_border_width(18)
-        box.set_spacing(12)
-
-        self.lbl_status = Gtk.Label(label=_("Preparing..."), xalign=0)
-        self.lbl_status.set_ellipsize(3)
-        self.lbl_status.set_hexpand(True)
-        box.pack_start(self.lbl_status, False, False, 0)
-
-        self.progress = Gtk.ProgressBar(show_text=True)
-        self.progress.set_text(f"0 / {total_tracks}")
-        self.progress.set_hexpand(True)
-        box.pack_start(self.progress, False, False, 0)
-
-        action_area = self.get_action_area()
-        action_area.set_border_width(8)
-        action_area.set_spacing(8)
-        action_area.set_layout(Gtk.ButtonBoxStyle.END)
-
-        self.btn_cancel = self.add_button(_("_Cancel"), Gtk.ResponseType.CANCEL)
-        self.btn_cancel.set_use_underline(True)
-        self.btn_cancel.set_size_request(100, -1)
-        self.btn_cancel.connect("clicked", self._on_cancel_clicked)
-
-        self.connect("configure-event", self._on_configure_event)
-        self.connect("key-press-event", self._on_key_press)
-        self.show_all()
-
-    def _on_key_press(self, widget, event):
-        alt = bool(event.state & Gdk.ModifierType.MOD1_MASK)
-        key = _translate_keyval_to_latin(event)
-        if (alt and key == ord("c")) or event.keyval == Gdk.KEY_Escape:
-            if self.btn_cancel.get_sensitive():
-                self._on_cancel_clicked(self.btn_cancel)
-            return True
-        return False
-
-    def _on_configure_event(self, widget, event):
-        if self.get_visible():
-            w, h = self.get_size()
-            if w >= 440 and h >= 150:
-                self.config.progress_width = w
-                self.config.progress_height = h
-        return False
-
-    def save_and_destroy(self):
-        if self.get_visible():
-            w, h = self.get_size()
-            if w >= 440 and h >= 150:
-                self.config.progress_width = w
-                self.config.progress_height = h
-        self.config.save()
-        self.destroy()
-
-    def _on_cancel_clicked(self, button):
-        self.cancelled = True
-        self.btn_cancel.set_sensitive(False)
-        self.lbl_status.set_text(_("Cancelling after current track..."))
-
-    def update_state(self, current_idx, total, title, batch_prefix=""):
-        self.progress.set_fraction((current_idx - 1) / max(1, total))
-        self.progress.set_text(f"{current_idx} / {total}")
-        prefix = f"{batch_prefix} " if batch_prefix else ""
-        self.lbl_status.set_text(f"{prefix}[{current_idx}/{total}] {title}")
-
-
-class SplitTracksWindow(Gtk.Window):
+class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
     def __init__(self):
         super().__init__(title=f"SplitTracks v{APP_VERSION}")
 
@@ -261,16 +87,18 @@ class SplitTracksWindow(Gtk.Window):
         self.current_tracks_file = None
         self.parsed_tracks = []
         self.is_processing = False
-        self.preview_proc = None
-        self.external_player_proc = None
 
         self._saved_media_index = 0
         self._saved_track_index = 0
         self._last_active_list = "files"
         self._dir_generation = 0
-        self._preview_elapsed = 0.0
-        self._preview_label = ""
+        self._files_hint_count = 0
+        self._tracks_hint_count = 0
+        self._files_tooltip_counted_in_hover = False
+        self._tracks_tooltip_counted_in_hover = False
 
+        self._init_player_state()
+        self._init_editor_state()
         self._apply_css()
 
         self.connect("configure-event", self._on_configure_event)
@@ -278,6 +106,7 @@ class SplitTracksWindow(Gtk.Window):
         self.connect("key-press-event", self._on_window_key_press)
 
         self._build_ui()
+        self._set_preview_active(False)
 
         if self.config.work_dir and os.path.isdir(self.config.work_dir):
             self.load_directory(self.config.work_dir)
@@ -286,7 +115,7 @@ class SplitTracksWindow(Gtk.Window):
         GLib.idle_add(self._check_runtime_deps)
 
     def _check_runtime_deps(self):
-        prompt_install_ffmpeg(self, _build_modern_dialog, _)
+        prompt_install_ffmpeg(self, build_modern_dialog, _)
         return False
 
     def _apply_css(self):
@@ -463,7 +292,9 @@ class SplitTracksWindow(Gtk.Window):
         ctrl = bool(event.state & Gdk.ModifierType.CONTROL_MASK)
         alt = bool(event.state & Gdk.ModifierType.MOD1_MASK)
         shift = bool(event.state & Gdk.ModifierType.SHIFT_MASK)
-        key = _translate_keyval_to_latin(event)
+        key = translate_keyval_to_latin(event)
+        focused = self.get_focus()
+        in_entry = isinstance(focused, Gtk.Entry)
 
         if event.keyval in (Gdk.KEY_Tab, Gdk.KEY_ISO_Left_Tab):
             backwards = shift or (event.keyval == Gdk.KEY_ISO_Left_Tab)
@@ -486,8 +317,13 @@ class SplitTracksWindow(Gtk.Window):
             self.btn_settings.clicked()
             return True
 
-        if alt and not ctrl and key == ord("a"):
-            self.on_about_clicked(None)
+        if event.keyval == Gdk.KEY_F1 or (alt and not ctrl and key == ord("a")):
+            show_about_dialog(self)
+            return True
+
+        if event.keyval == Gdk.KEY_F2 and not (ctrl or alt):
+            if self.btn_edit_track.get_sensitive():
+                self.btn_edit_track.set_active(not self.btn_edit_track.get_active())
             return True
 
         if alt and not ctrl and key == ord("n"):
@@ -522,7 +358,6 @@ class SplitTracksWindow(Gtk.Window):
             return True
 
         if event.keyval == Gdk.KEY_Escape:
-            focused = self.get_focus()
             if focused is self.entry_work_dir:
                 self.entry_work_dir.set_text(self.config.work_dir or "")
                 self._focus_files_tree()
@@ -536,6 +371,42 @@ class SplitTracksWindow(Gtk.Window):
             if self.preview_proc and self.preview_proc.poll() is None:
                 self.stop_preview()
                 return True
+
+        if event.keyval in (Gdk.KEY_space, Gdk.KEY_KP_Space) and not (ctrl or alt):
+            if in_entry:
+                return False
+            if focused is self.files_tree or (
+                isinstance(focused, Gtk.Widget) and focused.is_ancestor(self.files_tree)
+            ):
+                return False
+            if self.preview_box.get_sensitive():
+                self._on_play_pause_clicked(None)
+                return True
+
+        if not in_entry and not (ctrl or alt) and self._edit_mode:
+            if key == ord("["):
+                self._apply_player_pos_to_start()
+                return True
+            if key == ord("]"):
+                self._apply_player_pos_to_end()
+                return True
+
+        if self.preview_box.get_sensitive() and self._preview_total > 0 and not alt:
+            if not in_entry and not ctrl:
+                if event.keyval in (Gdk.KEY_Left, Gdk.KEY_KP_Left):
+                    self._seek_preview_to(self._preview_elapsed - 5.0)
+                    return True
+                if event.keyval in (Gdk.KEY_Right, Gdk.KEY_KP_Right):
+                    self._seek_preview_to(self._preview_elapsed + 5.0)
+                    return True
+
+            if ctrl:
+                if event.keyval in (Gdk.KEY_Home, Gdk.KEY_KP_Home):
+                    self._seek_preview_to(0.0)
+                    return True
+                if event.keyval in (Gdk.KEY_End, Gdk.KEY_KP_End):
+                    self._seek_preview_to(max(0.0, self._preview_total - 5.0))
+                    return True
 
         return False
 
@@ -583,17 +454,9 @@ class SplitTracksWindow(Gtk.Window):
         main_vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         self.add(main_vbox)
 
-        # --- TOP BAR (Thunar-style location bar + stacked right controls) ---
-        header_hbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        main_vbox.pack_start(header_hbox, False, False, 0)
-
-        # Левая/центральная часть: 2 строки
-        left_header_vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        header_hbox.pack_start(left_header_vbox, True, True, 0)
-
-        # Строка 1: [Select Working Folder] [Refresh] [ Поле пути на всю ширину ]
-        path_hbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
-        left_header_vbox.pack_start(path_hbox, False, False, 0)
+        # --- TOP BAR ---
+        top_bar_hbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        main_vbox.pack_start(top_bar_hbox, False, False, 0)
 
         btn_open = Gtk.Button.new_with_mnemonic(_("Select F_older"))
         btn_open.set_image(
@@ -602,20 +465,24 @@ class SplitTracksWindow(Gtk.Window):
         btn_open.set_always_show_image(True)
         btn_open.set_tooltip_text(_("Select working folder (Alt+O / Ctrl+O)"))
         btn_open.connect("clicked", self.on_select_work_dir)
-        path_hbox.pack_start(btn_open, False, False, 0)
+        top_bar_hbox.pack_start(btn_open, False, False, 0)
 
-        btn_refresh = Gtk.Button()
-        btn_refresh.set_image(
-            Gtk.Image.new_from_icon_name("view-refresh-symbolic", Gtk.IconSize.BUTTON)
+        btn_exit = Gtk.Button(label=_("Exit"))
+        btn_exit.set_tooltip_text(_("Exit application (Ctrl+Q / Ctrl+W)"))
+        btn_exit.connect("clicked", self._on_exit_clicked)
+        top_bar_hbox.pack_end(btn_exit, False, False, 0)
+
+        btn_about = Gtk.Button.new_with_mnemonic(_("_About"))
+        btn_about.set_tooltip_text(_("About SplitTracks (F1 / Alt+A)"))
+        btn_about.connect("clicked", lambda _b: show_about_dialog(self))
+        top_bar_hbox.pack_end(btn_about, False, False, 0)
+
+        self.btn_settings = SettingsMenuButton(
+            config=self.config,
+            on_thumb_size_changed_cb=self._on_thumb_size_changed,
+            on_restart_requested_cb=self._restart_for_language_change,
         )
-        btn_refresh.set_tooltip_text(_("Refresh file list (F5 / Alt+R / Ctrl+R)"))
-        btn_refresh.connect(
-            "clicked",
-            lambda btn: self.load_directory(
-                self.config.work_dir, preserve_selection=True
-            ),
-        )
-        path_hbox.pack_start(btn_refresh, False, False, 0)
+        top_bar_hbox.pack_end(self.btn_settings, False, False, 0)
 
         self.entry_work_dir = Gtk.Entry()
         self.entry_work_dir.set_placeholder_text(_("No working folder selected"))
@@ -623,32 +490,7 @@ class SplitTracksWindow(Gtk.Window):
             _("Working folder path (press Enter to open)")
         )
         self.entry_work_dir.connect("activate", self._on_work_dir_entry_activate)
-        path_hbox.pack_start(self.entry_work_dir, True, True, 0)
-
-        # Строка 2: справа кнопка Settings (напротив правой колонки)
-        sub_bar_hbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        left_header_vbox.pack_start(sub_bar_hbox, False, False, 0)
-
-        self.btn_settings = SettingsMenuButton(
-            config=self.config,
-            on_thumb_size_changed_cb=self._on_thumb_size_changed,
-            on_restart_requested_cb=self._restart_for_language_change,
-        )
-        sub_bar_hbox.pack_end(self.btn_settings, False, False, 0)
-
-        # Правая колонка управления: Exit сверху, About строго под Exit
-        right_ctrl_vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        header_hbox.pack_end(right_ctrl_vbox, False, False, 0)
-
-        btn_exit = Gtk.Button(label=_("Exit"))
-        btn_exit.set_tooltip_text(_("Exit application (Ctrl+Q / Ctrl+W)"))
-        btn_exit.connect("clicked", self._on_exit_clicked)
-        right_ctrl_vbox.pack_start(btn_exit, False, False, 0)
-
-        btn_about = Gtk.Button.new_with_mnemonic(_("_About"))
-        btn_about.set_tooltip_text(_("About SplitTracks (Alt+A)"))
-        btn_about.connect("clicked", self.on_about_clicked)
-        right_ctrl_vbox.pack_start(btn_about, False, False, 0)
+        main_vbox.pack_start(self.entry_work_dir, False, False, 0)
 
         # --- MAIN PANED AREA ---
         self.paned = Gtk.Paned(orientation=Gtk.Orientation.HORIZONTAL)
@@ -656,18 +498,34 @@ class SplitTracksWindow(Gtk.Window):
         self.paned.connect("notify::position", self._on_paned_position_changed)
         main_vbox.pack_start(self.paned, True, True, 0)
 
-        # LEFT PANE: Media and .tracks status
+        # LEFT PANE
         left_vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         left_vbox.set_margin_end(6)
         self.paned.pack1(left_vbox, False, False)
 
+        files_header_hbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        left_vbox.pack_start(files_header_hbox, False, False, 0)
+
+        btn_refresh = Gtk.Button()
+        btn_refresh.set_image(
+            Gtk.Image.new_from_icon_name("view-refresh-symbolic", Gtk.IconSize.BUTTON)
+        )
+        btn_refresh.set_relief(Gtk.ReliefStyle.NONE)
+        btn_refresh.set_tooltip_text(_("Refresh file list (F5 / Alt+R / Ctrl+R)"))
+        btn_refresh.connect(
+            "clicked",
+            lambda btn: self.load_directory(
+                self.config.work_dir, preserve_selection=True
+            ),
+        )
+        files_header_hbox.pack_start(btn_refresh, False, False, 0)
+
         lbl_files = Gtk.Label(xalign=0)
         lbl_files.set_markup(
-            f"<b>{GLib.markup_escape_text(_('Files in Directory:'))}</b>"
+            f"<b>{GLib.markup_escape_text(_('Files in Directory'))}</b>"
         )
-        left_vbox.pack_start(lbl_files, False, False, 0)
+        files_header_hbox.pack_start(lbl_files, True, True, 0)
 
-        # [ checked, activatable, status, fname, media_path, tracks_path, pixbuf ]
         self.files_store = Gtk.ListStore(
             bool, bool, str, str, str, str, GdkPixbuf.Pixbuf
         )
@@ -675,16 +533,18 @@ class SplitTracksWindow(Gtk.Window):
         self.files_tree.set_enable_search(False)
         self.files_tree.set_activate_on_single_click(False)
         self.files_tree.get_style_context().add_class("dim-inactive")
-        self.files_tree.set_tooltip_text(
-            _(
-                "Double-click or press Enter to play track via ffplay (Tab to switch lists)"
-            )
+        self.files_tree.set_has_tooltip(True)
+        self.files_tree.connect("query-tooltip", self._on_files_tree_query_tooltip)
+        self.files_tree.connect(
+            "leave-notify-event",
+            lambda _w, _e: setattr(self, "_files_tooltip_counted_in_hover", False)
+            or False,
         )
         self.files_tree.connect("row-activated", self.on_media_preview)
         self.files_tree.connect("focus-in-event", self._on_files_tree_focus_in)
         self.files_tree.connect("button-press-event", self._on_files_tree_button_press)
+        self.files_tree.connect("popup-menu", self._on_files_tree_popup_menu)
 
-        # Колонка 0: чекбокс группового выбора (активен только для записей со статусом OK)
         toggle_renderer = Gtk.CellRendererToggle()
         toggle_renderer.connect("toggled", self._on_file_check_toggled)
         col_check = Gtk.TreeViewColumn(
@@ -717,7 +577,6 @@ class SplitTracksWindow(Gtk.Window):
         col_media.add_attribute(media_name_renderer, "text", 3)
 
         self.files_tree.append_column(col_media)
-
         self.files_tree.get_selection().connect("changed", self.on_file_selected)
 
         scroll_files = Gtk.ScrolledWindow()
@@ -744,14 +603,14 @@ class SplitTracksWindow(Gtk.Window):
         self.btn_clear_tracks.connect("clicked", self.on_clear_tracks_clicked)
         left_btns_box.pack_end(self.btn_clear_tracks, False, False, 0)
 
-        # RIGHT PANE: ID3 tags and tracklist table
+        # RIGHT PANE
         right_vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         right_vbox.set_margin_start(10)
         self.paned.pack2(right_vbox, True, True)
 
         lbl_right = Gtk.Label(xalign=0)
         lbl_right.set_markup(
-            f"<b>{GLib.markup_escape_text(_('Tracklist & ID3 Tags:'))}</b>"
+            f"<b>{GLib.markup_escape_text(_('Tracklist & ID3 Tags'))}</b>"
         )
         right_vbox.pack_start(lbl_right, False, False, 0)
 
@@ -814,13 +673,20 @@ class SplitTracksWindow(Gtk.Window):
         self.tracks_tree.set_enable_search(False)
         self.tracks_tree.set_activate_on_single_click(False)
         self.tracks_tree.get_style_context().add_class("dim-inactive")
-        self.tracks_tree.set_tooltip_text(
-            _(
-                "Double-click or press Enter to preview 10 sec via ffplay (Tab to switch lists)"
-            )
+        self.tracks_tree.set_has_tooltip(True)
+        self.tracks_tree.connect("query-tooltip", self._on_tracks_tree_query_tooltip)
+        self.tracks_tree.connect(
+            "leave-notify-event",
+            lambda _w, _e: setattr(self, "_tracks_tooltip_counted_in_hover", False)
+            or False,
         )
         self.tracks_tree.connect("row-activated", self.on_track_preview)
         self.tracks_tree.connect("focus-in-event", self._on_tracks_tree_focus_in)
+        self.tracks_tree.connect(
+            "button-press-event", self._on_tracks_tree_button_press
+        )
+        self.tracks_tree.connect("popup-menu", self._on_tracks_tree_popup_menu)
+        self.tracks_tree.get_selection().connect("changed", self._on_track_selected)
 
         for idx, col_title in enumerate(
             [_("#"), _("Start"), _("End"), _("Artist"), _("Title")]
@@ -834,25 +700,14 @@ class SplitTracksWindow(Gtk.Window):
         scroll_tracks.add(self.tracks_tree)
         right_vbox.pack_start(scroll_tracks, True, True, 0)
 
+        # Панель редактирования выбранного трека
+        right_vbox.pack_start(self._build_editor_bar(), False, False, 0)
+
         # --- BOTTOM BAR ---
         bottom_hbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         main_vbox.pack_end(bottom_hbox, False, False, 0)
 
-        self.preview_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-
-        self.btn_stop_preview = Gtk.Button(label=_("Stop Preview"))
-        self.btn_stop_preview.set_tooltip_text(_("Stop audio preview (Esc)"))
-        self.btn_stop_preview.connect("clicked", lambda btn: self.stop_preview())
-        self.preview_box.pack_start(self.btn_stop_preview, False, False, 0)
-
-        self.preview_spinner = Gtk.Spinner()
-        self.preview_box.pack_start(self.preview_spinner, False, False, 0)
-
-        self.lbl_preview_status = Gtk.Label(xalign=0)
-        self.lbl_preview_status.set_ellipsize(3)
-        self.preview_box.pack_start(self.lbl_preview_status, True, True, 0)
-
-        bottom_hbox.pack_start(self.preview_box, True, True, 0)
+        bottom_hbox.pack_start(self._build_player_bar(), True, True, 0)
 
         self.btn_extract = Gtk.Button.new_with_mnemonic(_("_Split Tracks..."))
         self.btn_extract.set_tooltip_text(_("Extract and tag MP3 tracks (Alt+S)"))
@@ -860,6 +715,46 @@ class SplitTracksWindow(Gtk.Window):
         self.btn_extract.set_sensitive(False)
         self.btn_extract.connect("clicked", self.on_extract_clicked)
         bottom_hbox.pack_end(self.btn_extract, False, False, 0)
+
+    def _on_files_tree_query_tooltip(self, widget, _x, _y, _keyboard_mode, tooltip):
+        if self._files_hint_count >= 5:
+            widget.set_has_tooltip(False)
+            return False
+        if not self._files_tooltip_counted_in_hover:
+            self._files_tooltip_counted_in_hover = True
+            self._files_hint_count += 1
+        tooltip.set_text(
+            _(
+                "Double-click or press Enter to play track via ffplay (Tab to switch lists)"
+            )
+        )
+        return True
+
+    def _on_tracks_tree_query_tooltip(self, widget, _x, _y, _keyboard_mode, tooltip):
+        if self._tracks_hint_count >= 5:
+            widget.set_has_tooltip(False)
+            return False
+        if not self._tracks_tooltip_counted_in_hover:
+            self._tracks_tooltip_counted_in_hover = True
+            self._tracks_hint_count += 1
+        tooltip.set_text(
+            _(
+                "Double-click or press Enter to preview 10 sec via ffplay (Tab to switch lists)"
+            )
+        )
+        return True
+
+    def _on_track_selected(self, selection):
+        if self.preview_proc and self.preview_proc.poll() is None:
+            self._terminate_proc_group(self.preview_proc)
+            self.preview_proc = None
+
+        _model, treeiter = selection.get_selected()
+        if treeiter:
+            self._load_track_to_preview(treeiter)
+        else:
+            self._set_preview_active(False)
+        self._sync_editor_from_selected_track()
 
     def _on_file_check_toggled(self, cell, path_str):
         row = self.files_store[path_str]
@@ -910,55 +805,6 @@ class SplitTracksWindow(Gtk.Window):
     def _on_thumb_size_changed(self):
         if self.config.work_dir and os.path.isdir(self.config.work_dir):
             self.load_directory(self.config.work_dir, preserve_selection=True)
-
-    def on_about_clicked(self, button):
-        about = Gtk.AboutDialog(transient_for=self, modal=True)
-        about.set_program_name("SplitTracks")
-        about.set_version(f"{APP_VERSION} ({_('Built:')} {APP_BUILD_DATE})")
-        about.set_comments(_("Split media mixes into tagged MP3 tracks"))
-        about.set_website("https://github.com")
-        about.set_website_label("GitHub Repository")
-        about.set_authors(["MrAlexDeveloper"])
-        about.set_license_type(Gtk.License.MIT_X11)
-        about.set_logo_icon_name("audio-x-generic")
-
-        content = about.get_content_area()
-        info_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        info_box.set_margin_start(24)
-        info_box.set_margin_end(24)
-        info_box.set_margin_top(6)
-        info_box.set_margin_bottom(6)
-
-        lbl_req = Gtk.Label(xalign=0)
-        lbl_req.set_line_wrap(True)
-        lbl_req.set_max_width_chars(52)
-        lbl_req.set_text(
-            _(
-                "Requires a matching '<media_name>.tracks' file next to the media file "
-                "(or created from clipboard)."
-            )
-        )
-        info_box.pack_start(lbl_req, False, False, 0)
-
-        lbl_fmt_title = Gtk.Label(xalign=0)
-        lbl_fmt_title.set_markup(
-            f"<b>{GLib.markup_escape_text(_('Format example:'))}</b>"
-        )
-        info_box.pack_start(lbl_fmt_title, False, False, 0)
-
-        lbl_fmt_code = Gtk.Label(xalign=0)
-        lbl_fmt_code.set_selectable(True)
-        lbl_fmt_code.set_markup(
-            "<tt>00:00:00 00:05:12 Track Title\n"
-            "00:05:12 00:10:45 Artist - Track Title</tt>"
-        )
-        info_box.pack_start(lbl_fmt_code, False, False, 0)
-
-        content.pack_start(info_box, False, False, 0)
-        content.show_all()
-
-        about.run()
-        about.destroy()
 
     def on_select_work_dir(self, button):
         dialog = Gtk.FileChooserDialog(
@@ -1123,28 +969,16 @@ class SplitTracksWindow(Gtk.Window):
             self.parsed_tracks = parse_tracks_file(self.current_tracks_file, artist)
             for idx, (st, en, tr_art, tr_tit) in enumerate(self.parsed_tracks, start=1):
                 self.tracks_store.append([f"{idx:02d}", st, en, tr_art, tr_tit])
-
-            if self.current_tracks_file and os.path.isfile(self.current_tracks_file):
-                self.parsed_tracks = parse_tracks_file(self.current_tracks_file, artist)
-                for idx, (st, en, tr_art, tr_tit) in enumerate(
-                    self.parsed_tracks, start=1
-                ):
-                    self.tracks_store.append([f"{idx:02d}", st, en, tr_art, tr_tit])
-                self.btn_clear_tracks.set_sensitive(True)
-                if len(self.tracks_store) > 0:
-                    first_track = Gtk.TreePath.new_from_indices([0])
-                    self.tracks_tree.get_selection().select_path(first_track)
-                    self.tracks_tree.scroll_to_cell(first_track, None, False, 0.0, 0.0)
-            else:
-                self.btn_clear_tracks.set_sensitive(False)
-
-            self._sync_header_checkbox_and_extract_btn()
-
             self.btn_clear_tracks.set_sensitive(True)
+            if len(self.tracks_store) > 0:
+                first_track = Gtk.TreePath.new_from_indices([0])
+                self.tracks_tree.get_selection().select_path(first_track)
+                self.tracks_tree.scroll_to_cell(first_track, None, False, 0.0, 0.0)
         else:
             self.btn_clear_tracks.set_sensitive(False)
 
         self._sync_header_checkbox_and_extract_btn()
+        self._sync_editor_from_selected_track()
 
     def on_create_tracks_from_clipboard(self, button):
         if not self.current_media:
@@ -1218,172 +1052,6 @@ class SplitTracksWindow(Gtk.Window):
         self.load_directory(self.config.work_dir, preserve_selection=True)
         self._focus_files_tree()
 
-    def _terminate_proc_group(self, proc):
-        if proc and proc.poll() is None:
-            try:
-                os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
-            except Exception:
-                try:
-                    proc.terminate()
-                except Exception:
-                    pass
-
-    def stop_external_player(self):
-        self._terminate_proc_group(self.external_player_proc)
-        self.external_player_proc = None
-
-    def stop_all_playback(self):
-        self.stop_preview()
-        self.stop_external_player()
-
-    def _resolve_player_argv(self, media_path):
-        """Подбирает команду системного плеера для запуска через Popen."""
-        content_type, _uncertain = Gio.content_type_guess(media_path, None)
-        app_info = (
-            Gio.AppInfo.get_default_for_type(content_type, False)
-            if content_type
-            else None
-        )
-        if app_info:
-            cmd_line = app_info.get_commandline()
-            if cmd_line:
-                parts = []
-                replaced = False
-                for token in shlex.split(cmd_line):
-                    if token in ("%f", "%F", "%u", "%U"):
-                        parts.append(media_path)
-                        replaced = True
-                    elif token.startswith("%"):
-                        continue
-                    else:
-                        parts.append(token)
-                if not replaced:
-                    parts.append(media_path)
-                return parts
-        return ["xdg-open", media_path]
-
-    def on_media_preview(self, treeview, path, _column):
-        row = self.files_store[path]
-        media_path = row[4]
-        if not media_path or not os.path.isfile(media_path):
-            return
-
-        self.stop_all_playback()
-        argv = self._resolve_player_argv(media_path)
-        try:
-            self.external_player_proc = subprocess.Popen(
-                argv,
-                stdin=subprocess.DEVNULL,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                start_new_session=True,
-            )
-        except OSError as e:
-            self.show_dialog(Gtk.MessageType.ERROR, _("Preview Error"), str(e))
-
-    @staticmethod
-    def _format_mmss(sec):
-        sec = max(0, int(sec))
-        return f"{sec // 60:02d}:{sec % 60:02d}"
-
-    def on_track_preview(self, treeview, path, _column):
-        if not self.current_media or not os.path.isfile(self.current_media):
-            return
-        if "ffplay" in get_missing_ffmpeg_tools():
-            prompt_install_ffmpeg(self, _build_modern_dialog, _)
-            return
-
-        self.stop_all_playback()
-        row = self.tracks_store[path]
-        track_num, start_time, end_time, _artist, title = (
-            row[0],
-            row[1],
-            row[2],
-            row[3],
-            row[4],
-        )
-        duration = max(1, to_seconds(end_time) - to_seconds(start_time))
-        label = f"{track_num}. {title}"
-
-        try:
-            self.preview_proc = subprocess.Popen(
-                [
-                    "ffplay",
-                    "-nodisp",
-                    "-vn",
-                    "-autoexit",
-                    "-loglevel",
-                    "error",
-                    "-ss",
-                    start_time,
-                    "-t",
-                    str(duration),
-                    self.current_media,
-                ],
-                stdin=subprocess.DEVNULL,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.PIPE,
-                text=True,
-                start_new_session=True,
-            )
-            self._preview_elapsed = 0.0
-            self._preview_total = duration
-            self._preview_label = label
-            self.lbl_preview_status.set_text(
-                _("Playing ({cur}/{tot}): {name}").format(
-                    cur=self._format_mmss(0),
-                    tot=self._format_mmss(duration),
-                    name=label,
-                )
-            )
-            self.preview_box.show_all()
-            self.preview_spinner.start()
-            GLib.timeout_add(250, self._poll_preview_proc)
-        except OSError as e:
-            self.show_dialog(Gtk.MessageType.ERROR, _("Preview Error"), str(e))
-
-    def _poll_preview_proc(self):
-        if self.preview_proc is None:
-            self._hide_preview_indicator()
-            return False
-
-        ret = self.preview_proc.poll()
-        if ret is not None:
-            proc = self.preview_proc
-            self.preview_proc = None
-            self._hide_preview_indicator()
-            if ret > 0:
-                err_text = proc.stderr.read().strip() if proc.stderr else ""
-                self.show_dialog(
-                    Gtk.MessageType.ERROR,
-                    _("Preview Error"),
-                    err_text or f"ffplay exited with code {ret}",
-                )
-            return False
-
-        self._preview_elapsed = min(
-            float(self._preview_total), self._preview_elapsed + 0.25
-        )
-        self.lbl_preview_status.set_text(
-            _("Playing ({cur}/{tot}): {name}").format(
-                cur=self._format_mmss(self._preview_elapsed),
-                tot=self._format_mmss(self._preview_total),
-                name=self._preview_label,
-            )
-        )
-        return True
-
-    def _hide_preview_indicator(self):
-        if hasattr(self, "preview_spinner"):
-            self.preview_spinner.stop()
-        if hasattr(self, "preview_box"):
-            self.preview_box.hide()
-
-    def stop_preview(self):
-        self._terminate_proc_group(self.preview_proc)
-        self.preview_proc = None
-        self._hide_preview_indicator()
-
     def _build_batch_jobs(self, chosen_root):
         """Формирует список задач (media_path, out_dir, album, tracks) для пакета или одного файла."""
         checked = self._get_checked_ready_rows()
@@ -1419,7 +1087,7 @@ class SplitTracksWindow(Gtk.Window):
         if self.is_processing:
             return
         if "ffmpeg" in get_missing_ffmpeg_tools():
-            prompt_install_ffmpeg(self, _build_modern_dialog, _)
+            prompt_install_ffmpeg(self, build_modern_dialog, _)
             return
 
         checked = self._get_checked_ready_rows()
@@ -1604,7 +1272,7 @@ class SplitTracksWindow(Gtk.Window):
             Gtk.MessageType.QUESTION: _("Confirmation"),
             Gtk.MessageType.INFO: _("Information"),
         }
-        dlg = _build_modern_dialog(
+        dlg = build_modern_dialog(
             parent=self,
             win_title=title_map.get(msg_type, "SplitTracks"),
             primary_text=primary_text,
@@ -1622,7 +1290,7 @@ class SplitTracksWindow(Gtk.Window):
         if confirm_label is None:
             confirm_label = _("_Yes")
         style_class = "destructive-action" if destructive else "suggested-action"
-        dlg = _build_modern_dialog(
+        dlg = build_modern_dialog(
             parent=self,
             win_title=_("Confirmation"),
             primary_text=primary_text,
@@ -1661,15 +1329,45 @@ class SplitTracksWindow(Gtk.Window):
                 return True
         return False
 
-    def _show_file_context_menu(self, event, media_path):
+    def _on_files_tree_popup_menu(self, treeview):
+        selection = treeview.get_selection()
+        model, treeiter = selection.get_selected()
+        if not treeiter:
+            return False
+
+        path = model.get_path(treeiter)
+        media_path = model[treeiter][4]
+        self._show_file_context_menu(None, media_path, treeview=treeview, path=path)
+        return True
+
+    def _show_file_context_menu(self, event, media_path, treeview=None, path=None):
         menu = Gtk.Menu()
+
+        item_play = Gtk.MenuItem(label=_("Play"))
+        item_play.connect("activate", lambda _w: self._play_media_file(media_path))
+        menu.append(item_play)
+
+        menu.append(Gtk.SeparatorMenuItem())
+
         item_open_loc = Gtk.MenuItem(label=_("Open File Location"))
         item_open_loc.connect(
             "activate", lambda _w: self._open_file_location(media_path)
         )
         menu.append(item_open_loc)
+
         menu.show_all()
-        menu.popup_at_pointer(event)
+        if event is not None:
+            menu.popup_at_pointer(event)
+        elif treeview is not None and path is not None:
+            bin_win = treeview.get_bin_window()
+            rect = treeview.get_cell_area(path, treeview.get_column(2))
+            menu.popup_at_rect(
+                bin_win,
+                rect,
+                Gdk.Gravity.SOUTH_WEST,
+                Gdk.Gravity.NORTH_WEST,
+                None,
+            )
 
     def _open_file_location(self, media_path):
         if not media_path or not os.path.exists(media_path):
@@ -1677,7 +1375,6 @@ class SplitTracksWindow(Gtk.Window):
         folder = os.path.dirname(media_path)
         uri = Gio.File.new_for_path(media_path).get_uri()
 
-        # 1. Пробуем стандартный D-Bus FileManager1 (Thunar/Nautilus выделят конкретный файл)
         try:
             bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
             bus.call_sync(
@@ -1695,7 +1392,6 @@ class SplitTracksWindow(Gtk.Window):
         except Exception:
             pass
 
-        # 2. Запасной вариант: открываем каталог через xdg-open
         try:
             subprocess.Popen(
                 ["xdg-open", folder],
@@ -1706,6 +1402,64 @@ class SplitTracksWindow(Gtk.Window):
             )
         except OSError as e:
             self.show_dialog(Gtk.MessageType.ERROR, _("Error"), str(e))
+
+    def _on_tracks_tree_button_press(self, treeview, event):
+        if event.type == Gdk.EventType.BUTTON_PRESS and event.button == 3:
+            hit = treeview.get_path_at_pos(int(event.x), int(event.y))
+            if hit is not None:
+                path, col, _cx, _cy = hit
+                treeview.grab_focus()
+                treeview.get_selection().select_path(path)
+                treeview.set_cursor(path, col, False)
+                self._show_track_context_menu(event, path, treeview=treeview)
+                return True
+        return False
+
+    def _on_tracks_tree_popup_menu(self, treeview):
+        selection = treeview.get_selection()
+        model, treeiter = selection.get_selected()
+        if not treeiter:
+            return False
+
+        path = model.get_path(treeiter)
+        self._show_track_context_menu(None, path, treeview=treeview)
+        return True
+
+    def _show_track_context_menu(self, event, path, treeview=None):
+        menu = Gtk.Menu()
+
+        item_play = Gtk.MenuItem(label=_("Play"))
+        item_play.connect(
+            "activate", lambda _w: self.on_track_preview(self.tracks_tree, path, None)
+        )
+        menu.append(item_play)
+
+        menu.append(Gtk.SeparatorMenuItem())
+
+        item_open_loc = Gtk.MenuItem(label=_("Open File Location"))
+        has_tracks_file = bool(
+            self.current_tracks_file and os.path.exists(self.current_tracks_file)
+        )
+        item_open_loc.set_sensitive(has_tracks_file)
+        item_open_loc.connect(
+            "activate", lambda _w: self._open_file_location(self.current_tracks_file)
+        )
+        menu.append(item_open_loc)
+
+        menu.show_all()
+        if event is not None:
+            menu.popup_at_pointer(event)
+        elif treeview is not None and path is not None:
+            bin_win = treeview.get_bin_window()
+            col = treeview.get_column(4) or treeview.get_column(0)
+            rect = treeview.get_cell_area(path, col)
+            menu.popup_at_rect(
+                bin_win,
+                rect,
+                Gdk.Gravity.SOUTH_WEST,
+                Gdk.Gravity.NORTH_WEST,
+                None,
+            )
 
 
 class SplitTracksApp(Gtk.Application):
@@ -1718,7 +1472,6 @@ class SplitTracksApp(Gtk.Application):
             self.window = SplitTracksWindow()
             self.window.set_application(self)
         self.window.show_all()
-        self.window._hide_preview_indicator()
         self.window.present()
 
 

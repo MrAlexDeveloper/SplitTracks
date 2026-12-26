@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: splittracks 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:52+0500\n"
+"POT-Creation-Date: 2026-12-26 11:43+0500\n"
 "PO-Revision-Date: 2026-12-20 18:30+0500\n"
 "Last-Translator: SplitTracks\n"
 "Language-Team: Vietnamese\n"
@@ -23,7 +23,7 @@ msgstr "Đang tách bài hát"
 msgid "Preparing..."
 msgstr "Đang chuẩn bị..."
 
-#: src/splittracks.py:198 src/splittracks.py:1632
+#: src/splittracks.py:198 src/splittracks.py:1622
 msgid "_Cancel"
 msgstr "_Hủy"
 
@@ -225,7 +225,7 @@ msgstr ""
 msgid "Select Working Folder"
 msgstr "Chọn thư mục làm việc"
 
-#: src/splittracks.py:970 src/splittracks.py:1435
+#: src/splittracks.py:970 src/splittracks.py:1425
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -233,19 +233,19 @@ msgstr "Hủy"
 msgid "Open"
 msgstr "Mở"
 
-#: src/splittracks.py:1157
+#: src/splittracks.py:1144
 msgid "Clipboard Empty"
 msgstr "Khay nhớ tạm trống"
 
-#: src/splittracks.py:1158
+#: src/splittracks.py:1145
 msgid "Copy the tracklist from the YouTube description first."
 msgstr "Hãy sao chép danh sách bài hát từ mô tả YouTube trước."
 
-#: src/splittracks.py:1166
+#: src/splittracks.py:1153
 msgid "Overwrite Tracklist?"
 msgstr "Ghi đè danh sách bài hát?"
 
-#: src/splittracks.py:1168
+#: src/splittracks.py:1155
 #, python-brace-format
 msgid ""
 "A tracklist file already exists for:\n"
@@ -260,23 +260,23 @@ msgstr ""
 "\n"
 "Bạn có muốn ghi đè bằng dữ liệu từ khay nhớ tạm không?"
 
-#: src/splittracks.py:1170
+#: src/splittracks.py:1157
 msgid "_Overwrite"
 msgstr "_Ghi đè"
 
-#: src/splittracks.py:1179
+#: src/splittracks.py:1166
 msgid "No Timestamps Found"
 msgstr "Không tìm thấy mốc thời gian"
 
-#: src/splittracks.py:1180
+#: src/splittracks.py:1167
 msgid "Could not detect any track timestamps in the clipboard text."
 msgstr "Không thể phát hiện mốc thời gian nào trong văn bản khay nhớ tạm."
 
-#: src/splittracks.py:1190
+#: src/splittracks.py:1177
 msgid "Media Duration Unknown"
 msgstr "Không rõ thời lượng tệp"
 
-#: src/splittracks.py:1192
+#: src/splittracks.py:1179
 msgid ""
 "Could not detect exact media duration via 'ffprobe'.\n"
 "\n"
@@ -288,11 +288,11 @@ msgstr ""
 "Bài hát cuối cùng được đặt thời lượng mặc định là 5 phút. Hãy cài đặt "
 "'ffmpeg' để có mốc thời gian kết thúc chính xác."
 
-#: src/splittracks.py:1203
+#: src/splittracks.py:1190
 msgid "Delete Tracklist File?"
 msgstr "Xóa tệp danh sách bài hát?"
 
-#: src/splittracks.py:1205
+#: src/splittracks.py:1192
 #, python-brace-format
 msgid ""
 "You are about to delete the tracklist file:\n"
@@ -311,36 +311,36 @@ msgstr ""
 "\n"
 "Tiếp tục?"
 
-#: src/splittracks.py:1207
+#: src/splittracks.py:1194
 msgid "_Delete"
 msgstr "_Xóa"
 
-#: src/splittracks.py:1215 src/splittracks.py:1602 src/splittracks.py:1708
+#: src/splittracks.py:1202 src/splittracks.py:1592 src/splittracks.py:1708
 msgid "Error"
 msgstr "Lỗi"
 
-#: src/splittracks.py:1282 src/splittracks.py:1343 src/splittracks.py:1359
+#: src/splittracks.py:1268 src/splittracks.py:1333 src/splittracks.py:1349
 msgid "Preview Error"
 msgstr "Lỗi nghe thử"
 
-#: src/splittracks.py:1333 src/splittracks.py:1368
+#: src/splittracks.py:1323 src/splittracks.py:1358
 #, fuzzy, python-brace-format
 msgid "Playing ({cur}/{tot}): {name}"
 msgstr "Đang phát ({cur}/{tot}s): {name}"
 
-#: src/splittracks.py:1430
+#: src/splittracks.py:1420
 msgid "Select Root Output Folder"
 msgstr "Chọn thư mục đầu ra gốc"
 
-#: src/splittracks.py:1437
+#: src/splittracks.py:1427
 msgid "Save Here"
 msgstr "Lưu tại đây"
 
-#: src/splittracks.py:1472
+#: src/splittracks.py:1462
 msgid "Output Folders Already Exist"
 msgstr "Thư mục đầu ra đã tồn tại"
 
-#: src/splittracks.py:1474
+#: src/splittracks.py:1464
 #, python-brace-format
 msgid ""
 "The following output directories already exist:\n"
@@ -359,15 +359,15 @@ msgstr ""
 "\n"
 "Tiếp tục?"
 
-#: src/splittracks.py:1477
+#: src/splittracks.py:1467
 msgid "_Continue"
 msgstr "_Tiếp tục"
 
-#: src/splittracks.py:1564
+#: src/splittracks.py:1554
 msgid "Conversion Cancelled"
 msgstr "Đã hủy chuyển đổi"
 
-#: src/splittracks.py:1566
+#: src/splittracks.py:1556
 #, python-brace-format
 msgid ""
 "Splitting was cancelled.\n"
@@ -382,11 +382,11 @@ msgstr ""
 "\n"
 "{path}"
 
-#: src/splittracks.py:1573
+#: src/splittracks.py:1563
 msgid "Completed with Errors"
 msgstr "Hoàn tất nhưng có lỗi"
 
-#: src/splittracks.py:1575
+#: src/splittracks.py:1565
 #, python-brace-format
 msgid ""
 "Extracted {done} of {total} tracks to:\n"
@@ -401,11 +401,11 @@ msgstr ""
 "Bài hát lỗi: {failed}\n"
 "Lỗi đầu tiên: {err}"
 
-#: src/splittracks.py:1588
+#: src/splittracks.py:1578
 msgid "Conversion Complete"
 msgstr "Chuyển đổi hoàn tất"
 
-#: src/splittracks.py:1589
+#: src/splittracks.py:1579
 #, python-brace-format
 msgid ""
 "Successfully extracted {total} tracks to:\n"
@@ -416,27 +416,31 @@ msgstr ""
 "\n"
 "{path}"
 
-#: src/splittracks.py:1603
+#: src/splittracks.py:1593
 msgid "Warning"
 msgstr "Cảnh báo"
 
-#: src/splittracks.py:1604 src/splittracks.py:1627
+#: src/splittracks.py:1594 src/splittracks.py:1617
 msgid "Confirmation"
 msgstr "Xác nhận"
 
-#: src/splittracks.py:1605
+#: src/splittracks.py:1595
 msgid "Information"
 msgstr "Thông tin"
 
-#: src/splittracks.py:1613
+#: src/splittracks.py:1603
 msgid "_OK"
 msgstr "_OK"
 
-#: src/splittracks.py:1623
+#: src/splittracks.py:1613
 msgid "_Yes"
 msgstr "_Có"
 
-#: src/splittracks.py:1666
+#: src/splittracks.py:1657
+msgid "Play"
+msgstr "Phát"
+
+#: src/splittracks.py:1665
 msgid "Open File Location"
 msgstr "Mở vị trí tệp"
 
@@ -485,3 +489,54 @@ msgstr "Đang tách bài hát"
 #, fuzzy
 msgid "Split MP4 mixes into tagged MP3 tracks"
 msgstr "Tách bản phối đa phương tiện thành các bài MP3 có gắn thẻ"
+
+msgid "Stop"
+msgstr "Dừng"
+
+msgid "Play / Pause"
+msgstr "Phát / Tạm dừng"
+
+msgid "Stop (Esc)"
+msgstr "Dừng (Esc)"
+
+msgid "Play / Pause (Space)"
+msgstr "Phát / Tạm dừng (Phím cách)"
+
+msgid "Seek: drag slider, Left/Right (±5s), Ctrl+Home / Ctrl+End"
+msgstr "Tua: thanh trượt, Trái/Phải (±5 giây), Ctrl+Home / Ctrl+End"
+
+msgid "About SplitTracks (F1 / Alt+A)"
+msgstr "Giới thiệu về SplitTracks (F1 / Alt+A)"
+
+msgid "Files in Directory"
+msgstr "Tệp trong thư mục"
+
+msgid "Tracklist & ID3 Tags"
+msgstr "Danh sách bài hát & thẻ ID3"
+
+msgid "_Edit"
+msgstr ""
+
+msgid "Toggle track timing editor (F2)"
+msgstr ""
+
+msgid "Track start time (HH:MM:SS, +/- 1s)"
+msgstr ""
+
+msgid "Set Start from current player position ([)"
+msgstr ""
+
+msgid "Track end time (HH:MM:SS, +/- 1s)"
+msgstr ""
+
+msgid "Set End from current player position (])"
+msgstr ""
+
+msgid "Start:"
+msgstr ""
+
+msgid "End:"
+msgstr ""
+
+msgid "Toggle track timing editor and stop-at-end mode (F2)"
+msgstr "Bật/tắt chỉnh sửa thời gian và dừng ở cuối bài (F2)"
