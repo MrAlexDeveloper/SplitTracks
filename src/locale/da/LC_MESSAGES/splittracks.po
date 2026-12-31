@@ -63,21 +63,10 @@ msgstr "Afslut programmet (Ctrl+Q / Ctrl+W)"
 msgid "_About"
 msgstr "_Om"
 
-#: src/splittracks.py:649
-msgid "About SplitTracks (Alt+A)"
-msgstr "Om SplitTracks (Alt+A)"
-
-#: src/splittracks.py:666
-msgid "Files in Directory:"
-msgstr "Filer i mappen:"
-
 #: src/splittracks.py:680
 #, fuzzy
-msgid ""
-"Double-click or press Enter to play track via ffplay (Tab to switch lists)"
-msgstr ""
-"Dobbeltklik eller tryk på Enter for at forhåndsvise 10 sek. via ffplay (Tab "
-"skifter liste)"
+msgid "Double-click or press Enter to play track via ffplay (Tab to switch lists)"
+msgstr "Dobbeltklik eller tryk på Enter for at afspille via ffplay (Tab for at skifte liste)"
 
 #: src/splittracks.py:696
 msgid "Select / deselect all ready tracks"
@@ -107,18 +96,13 @@ msgstr "_Ryd"
 msgid "Delete the tracklist file for the selected media (Alt+C)"
 msgstr "Slet sporlistefilen for det valgte medie (Alt+C)"
 
-#: src/splittracks.py:754
-msgid "Tracklist & ID3 Tags:"
-msgstr "Sporliste og ID3-tags:"
-
 #: src/splittracks.py:761
 msgid "Ar_tist:"
 msgstr "Kuns_tner:"
 
 #: src/splittracks.py:765
 msgid "Default Artist ID3 tag (Alt+T, Esc to return to lists)"
-msgstr ""
-"Standard ID3-tag for kunstner (Alt+T, Esc for at vende tilbage til lister)"
+msgstr "Standard kunstner-ID3-tag (Alt+T, Esc for at vende tilbage til lister)"
 
 #: src/splittracks.py:773
 msgid "A_lbum:"
@@ -126,9 +110,7 @@ msgstr "A_lbum:"
 
 #: src/splittracks.py:777
 msgid "Album ID3 tag and output subfolder name (Alt+L, Esc to return to lists)"
-msgstr ""
-"ID3-tag for album og navn på undermappe (Alt+L, Esc for at vende tilbage til "
-"lister)"
+msgstr "Album-ID3-tag og undermappenavn til output (Alt+L, Esc for at vende tilbage)"
 
 #: src/splittracks.py:786
 msgid "Fade _In (sec):"
@@ -136,9 +118,7 @@ msgstr "Fade _ind (sek):"
 
 #: src/splittracks.py:791
 msgid "Fade-in duration in seconds (Alt+I, digits or +/-, Esc to return)"
-msgstr ""
-"Varighed af fade-in i sekunder (Alt+I, cifre eller +/-, Esc for at vende "
-"tilbage)"
+msgstr "Fade-in-varighed i sekunder (Alt+I, cifre eller +/-, Esc for at vende tilbage)"
 
 #: src/splittracks.py:798
 msgid "Fade O_ut (sec):"
@@ -146,17 +126,7 @@ msgstr "Fade _ud (sek):"
 
 #: src/splittracks.py:803
 msgid "Fade-out duration in seconds (Alt+U, digits or +/-, Esc to return)"
-msgstr ""
-"Varighed af fade-out i sekunder (Alt+U, cifre eller +/-, Esc for at vende "
-"tilbage)"
-
-#: src/splittracks.py:819
-msgid ""
-"Double-click or press Enter to preview 10 sec via ffplay (Tab to switch "
-"lists)"
-msgstr ""
-"Dobbeltklik eller tryk på Enter for at forhåndsvise 10 sek. via ffplay (Tab "
-"skifter liste)"
+msgstr "Fade-out-varighed i sekunder (Alt+U, cifre eller +/-, Esc for at vende tilbage)"
 
 #: src/splittracks.py:826
 msgid "#"
@@ -177,18 +147,6 @@ msgstr "Kunstner"
 #: src/splittracks.py:826
 msgid "Title"
 msgstr "Titel"
-
-#: src/splittracks.py:843
-msgid "Stop Preview"
-msgstr "Stop forhåndsvisning"
-
-#: src/splittracks.py:844
-msgid "Stop audio preview (Esc)"
-msgstr "Stop lydforhåndsvisning (Esc)"
-
-#: src/splittracks.py:857 src/splittracks.py:907
-msgid "_Split Tracks..."
-msgstr "_Opdel numre..."
 
 #: src/splittracks.py:858
 msgid "Extract and tag MP3 tracks (Alt+S)"
@@ -225,7 +183,7 @@ msgstr ""
 
 #: src/splittracks.py:945
 msgid "Format example:"
-msgstr ""
+msgstr "Formateksempel:"
 
 #: src/splittracks.py:965
 msgid "Select Working Folder"
@@ -328,11 +286,6 @@ msgstr "Fejl"
 #: src/splittracks.py:1268 src/splittracks.py:1333 src/splittracks.py:1349
 msgid "Preview Error"
 msgstr "Fejl ved forhåndsvisning"
-
-#: src/splittracks.py:1323 src/splittracks.py:1358
-#, fuzzy, python-brace-format
-msgid "Playing ({cur}/{tot}): {name}"
-msgstr "Afspiller ({cur}/{tot}s): {name}"
 
 #: src/splittracks.py:1420
 msgid "Select Root Output Folder"
@@ -486,22 +439,6 @@ msgstr "Sprog"
 msgid "System Default"
 msgstr "Systemstandard"
 
-#: src/splittracks.desktop.in:3
-#, fuzzy
-msgid "SplitTracks"
-msgstr "Opdeler numre"
-
-#: src/splittracks.desktop.in:4
-#, fuzzy
-msgid "Split MP4 mixes into tagged MP3 tracks"
-msgstr "Opdel mediemix i taggede MP3-numre"
-
-msgid "Stop"
-msgstr "Stop"
-
-msgid "Play / Pause"
-msgstr "Afspil / Pause"
-
 msgid "Stop (Esc)"
 msgstr "Stop (Esc)"
 
@@ -520,29 +457,26 @@ msgstr "Filer i mappen"
 msgid "Tracklist & ID3 Tags"
 msgstr "Sporliste og ID3-tags"
 
-msgid "_Edit"
-msgstr ""
-
-msgid "Toggle track timing editor (F2)"
-msgstr ""
-
-msgid "Track start time (HH:MM:SS, +/- 1s)"
-msgstr ""
-
 msgid "Set Start from current player position ([)"
-msgstr ""
-
-msgid "Track end time (HH:MM:SS, +/- 1s)"
 msgstr ""
 
 msgid "Set End from current player position (])"
 msgstr ""
 
 msgid "Start:"
-msgstr ""
+msgstr "Start:"
 
 msgid "End:"
-msgstr ""
+msgstr "Slut:"
 
-msgid "Toggle track timing editor and stop-at-end mode (F2)"
-msgstr "Skift sporeditor og stop-ved-slut-tilstand (F2)"
+msgid "Track start time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
+msgstr "Starttid (TT:MM:SS, +/- 1s, Enter for at anvende, Esc for at annullere)"
+
+msgid "Track end time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
+msgstr "Sluttid (TT:MM:SS, +/- 1s, Enter for at anvende, Esc for at annullere)"
+
+msgid "Continuous playback (on) / Pause at track end to check transition (off) (Alt+M)"
+msgstr "Kontinuerlig afspilning (til) / Pause ved sporslut for at tjekke overgang (fra) (Alt+M)"
+
+msgid "_Split Tracks"
+msgstr "_Opdel numre"

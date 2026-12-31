@@ -1,7 +1,8 @@
 import gi
 
+gi.require_version("Gdk", "3.0")
 gi.require_version("Gtk", "3.0")
-from gi.repository import Gtk
+from gi.repository import Gdk, GLib, Gtk
 
 from st_core import (
     backup_tracks_file_once,
@@ -10,22 +11,22 @@ from st_core import (
     save_tracks_file,
     to_seconds,
 )
-
 from st_i18n import _
+
 
 class TrackEditorMixin:
     """Миксин редактирования границ (Start/End) выбранного трека с автосохранением и .bak."""
 
     def _init_editor_state(self):
         self._backed_up_tracks_files = set()
-        self._edit_mode = False
-        self._updating_editor_widgets = False
         self._ed_start_sec = 0
         self._ed_end_sec = 0
         self._cached_media_for_dur = None
         self._cached_media_max_sec = None
 
-    def _make_time_control(self, tooltip_entry: str, on_step_cb, on_commit_cb):
+    def _make_time_control(
+        self, tooltip_entry: str, on_step_cb, on_commit_cb, on_cancel_cb
+    ):
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=2)
 
         entry = Gtk.Entry()
@@ -33,44 +34,63 @@ class TrackEditorMixin:
         entry.set_max_length(8)
         entry.set_alignment(0.5)
         entry.set_tooltip_text(tooltip_entry)
-        entry.connect("activate", lambda w: on_commit_cb(w))
-        entry.connect("focus-out-event", lambda w, _e: on_commit_cb(w) or False)
+
+        def handle_step(delta):
+            if entry.has_focus():
+                on_commit_cb(entry, refocus=False)
+            on_step_cb(delta)
+
+        def on_focus_out(w, _e):
+            on_commit_cb(w, refocus=False)
+            pos = w.get_position()
+            w.select_region(pos, pos)
+            return False
+
+        def on_key_press(w, e):
+            if e.keyval == Gdk.KEY_Escape:
+                on_cancel_cb(w)
+                return True
+            if e.keyval in (Gdk.KEY_plus, Gdk.KEY_KP_Add, Gdk.KEY_equal):
+                handle_step(1)
+                return True
+            if e.keyval in (Gdk.KEY_minus, Gdk.KEY_KP_Subtract):
+                handle_step(-1)
+                return True
+            return False
+
+        entry.connect("activate", lambda w: on_commit_cb(w, refocus=True))
+        entry.connect("focus-out-event", on_focus_out)
+        entry.connect("key-press-event", on_key_press)
         box.pack_start(entry, False, False, 0)
 
         btn_minus = Gtk.Button(label="−")
         btn_minus.set_can_focus(False)
         btn_minus.set_tooltip_text("-1s")
-        btn_minus.connect("clicked", lambda _b: on_step_cb(-1))
+        btn_minus.connect("clicked", lambda _b: handle_step(-1))
         box.pack_start(btn_minus, False, False, 0)
 
         btn_plus = Gtk.Button(label="+")
         btn_plus.set_can_focus(False)
         btn_plus.set_tooltip_text("+1s")
-        btn_plus.connect("clicked", lambda _b: on_step_cb(1))
+        btn_plus.connect("clicked", lambda _b: handle_step(1))
         box.pack_start(btn_plus, False, False, 0)
 
         return box, entry
 
     def _build_editor_bar(self) -> Gtk.Box:
-        edit_bar_hbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-
-        self.btn_edit_track = Gtk.ToggleButton.new_with_mnemonic(_("_Edit"))
-        self.btn_edit_track.set_tooltip_text(_("Toggle track timing editor (F2)"))
-        self.btn_edit_track.set_sensitive(False)
-        self.btn_edit_track.connect("toggled", self._on_edit_mode_toggled)
-        edit_bar_hbox.pack_start(self.btn_edit_track, False, False, 0)
-
-        self.editor_controls_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        self.editor_controls_box = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL, spacing=6
+        )
         self.editor_controls_box.set_sensitive(False)
-        edit_bar_hbox.pack_start(self.editor_controls_box, True, True, 0)
 
         lbl_start_ed = Gtk.Label(label=_("Start:"))
         self.editor_controls_box.pack_start(lbl_start_ed, False, False, 0)
 
         start_box, self.entry_track_start = self._make_time_control(
-            _("Track start time (HH:MM:SS, +/- 1s)"),
+            _("Track start time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"),
             lambda delta: self._set_track_start_sec(self._ed_start_sec + delta),
             self._commit_start_entry,
+            self._cancel_start_entry,
         )
         self.editor_controls_box.pack_start(start_box, False, False, 0)
 
@@ -79,8 +99,12 @@ class TrackEditorMixin:
         self.btn_grab_start.set_image(
             Gtk.Image.new_from_icon_name("go-down-symbolic", Gtk.IconSize.BUTTON)
         )
-        self.btn_grab_start.set_tooltip_text(_("Set Start from current player position ([)"))
-        self.btn_grab_start.connect("clicked", lambda _b: self._apply_player_pos_to_start())
+        self.btn_grab_start.set_tooltip_text(
+            _("Set Start from current player position ([)")
+        )
+        self.btn_grab_start.connect(
+            "clicked", lambda _b: self._apply_player_pos_to_start()
+        )
         self.editor_controls_box.pack_start(self.btn_grab_start, False, False, 0)
 
         lbl_end_ed = Gtk.Label(label=_("End:"))
@@ -88,9 +112,10 @@ class TrackEditorMixin:
         self.editor_controls_box.pack_start(lbl_end_ed, False, False, 0)
 
         end_box, self.entry_track_end = self._make_time_control(
-            _("Track end time (HH:MM:SS, +/- 1s)"),
+            _("Track end time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"),
             lambda delta: self._set_track_end_sec(self._ed_end_sec + delta),
             self._commit_end_entry,
+            self._cancel_end_entry,
         )
         self.editor_controls_box.pack_start(end_box, False, False, 0)
 
@@ -103,34 +128,69 @@ class TrackEditorMixin:
         self.btn_grab_end.connect("clicked", lambda _b: self._apply_player_pos_to_end())
         self.editor_controls_box.pack_start(self.btn_grab_end, False, False, 0)
 
-        return edit_bar_hbox
+        return self.editor_controls_box
 
-    def _commit_start_entry(self, entry):
+    def _cancel_start_entry(self, entry):
+        entry.set_text(format_hhmmss(self._ed_start_sec))
+        self.tracks_tree.grab_focus()
+
+    def _cancel_end_entry(self, entry):
+        entry.set_text(format_hhmmss(self._ed_end_sec))
+        self.tracks_tree.grab_focus()
+
+    def _commit_start_entry(self, entry, refocus=False):
         txt = entry.get_text().strip()
+        old_start = self._ed_start_sec
         try:
             sec = to_seconds(txt) if ":" in txt else int(float(txt))
             self._set_track_start_sec(max(0, sec))
         except Exception:
             entry.set_text(format_hhmmss(self._ed_start_sec))
+        if refocus:
+            self.tracks_tree.grab_focus()
+            if self._ed_start_sec != old_start and self.preview_box.get_sensitive():
+                self._preview_elapsed = 0.0
+                self._update_preview_ui()
+                try:
+                    was_paused = self._preview_paused
+                    self._spawn_ffplay_at(0.0)
+                    if was_paused:
+                        GLib.timeout_add(250, self._poll_preview_proc)
+                except OSError as e:
+                    self.show_dialog(Gtk.MessageType.ERROR, _("Preview Error"), str(e))
 
-    def _commit_end_entry(self, entry):
+    def _commit_end_entry(self, entry, refocus=False):
         txt = entry.get_text().strip()
+        old_end = self._ed_end_sec
         try:
             sec = to_seconds(txt) if ":" in txt else int(float(txt))
             self._set_track_end_sec(max(0, sec))
         except Exception:
             entry.set_text(format_hhmmss(self._ed_end_sec))
-
-    def _on_edit_mode_toggled(self, toggle_btn):
-        self._edit_mode = toggle_btn.get_active()
-        has_sel = self.tracks_tree.get_selection().get_selected()[1] is not None
-        self.editor_controls_box.set_sensitive(self._edit_mode and has_sel)
+        if refocus:
+            self.tracks_tree.grab_focus()
+            if self._ed_end_sec != old_end and self.preview_box.get_sensitive():
+                fade_out = (
+                    int(self.spin_fade_out.get_value())
+                    if hasattr(self, "spin_fade_out")
+                    else 0
+                )
+                rewind_sec = float(fade_out) + 2.0 if fade_out > 0 else 5.0
+                new_pos = max(0.0, self._preview_total - rewind_sec)
+                self._preview_elapsed = new_pos
+                self._update_preview_ui()
+                try:
+                    was_paused = self._preview_paused
+                    self._spawn_ffplay_at(new_pos)
+                    if was_paused:
+                        GLib.timeout_add(250, self._poll_preview_proc)
+                except OSError as e:
+                    self.show_dialog(Gtk.MessageType.ERROR, _("Preview Error"), str(e))
 
     def _sync_editor_from_selected_track(self):
         model, treeiter = self.tracks_tree.get_selection().get_selected()
         has_sel = treeiter is not None and bool(self.current_tracks_file)
-        self.btn_edit_track.set_sensitive(has_sel)
-        self.editor_controls_box.set_sensitive(self._edit_mode and has_sel)
+        self.editor_controls_box.set_sensitive(has_sel)
 
         if not has_sel:
             self._ed_start_sec = 0
@@ -162,6 +222,7 @@ class TrackEditorMixin:
                 self.current_media,
                 self.entry_artist.get_text(),
                 self.parsed_tracks,
+                album=self.entry_album.get_text(),
             )
 
         if 0 <= changed_idx < len(self.tracks_store):
@@ -174,7 +235,7 @@ class TrackEditorMixin:
             self._update_preview_ui()
 
     def _set_track_start_sec(self, new_start: int):
-        if not self._edit_mode:
+        if not self.editor_controls_box.get_sensitive():
             return
         model, treeiter = self.tracks_tree.get_selection().get_selected()
         if not treeiter:
@@ -183,11 +244,8 @@ class TrackEditorMixin:
         idx = model.get_path(treeiter).get_indices()[0]
         cur_end = to_seconds(model[idx][2])
 
-        # Нижняя граница: не меньше 0 и не раньше конца предыдущего трека
         min_start = to_seconds(model[idx - 1][2]) if idx > 0 else 0
-        # Верхняя граница: минимум 1 секунда до конца текущего трека
         max_start = max(min_start, cur_end - 1)
-
         clamped_start = max(min_start, min(max_start, int(new_start)))
 
         self._ed_start_sec = clamped_start
@@ -196,7 +254,7 @@ class TrackEditorMixin:
         self._commit_tracks_edit(idx)
 
     def _set_track_end_sec(self, new_end: int):
-        if not self._edit_mode:
+        if not self.editor_controls_box.get_sensitive():
             return
         model, treeiter = self.tracks_tree.get_selection().get_selected()
         if not treeiter:
@@ -205,9 +263,7 @@ class TrackEditorMixin:
         idx = model.get_path(treeiter).get_indices()[0]
         cur_start = to_seconds(model[idx][1])
 
-        # Нижняя граница: минимум на 1 секунду больше начала текущего трека
         min_end = cur_start + 1
-        # Верхняя граница: не позже начала следующего трека или реальной длины файла
         if idx + 1 < len(model):
             next_start = to_seconds(model[idx + 1][1])
             max_end = max(min_end, next_start)
@@ -223,13 +279,19 @@ class TrackEditorMixin:
         self._commit_tracks_edit(idx)
 
     def _apply_player_pos_to_start(self):
-        if not self._edit_mode or not self.preview_box.get_sensitive():
+        if (
+            not self.editor_controls_box.get_sensitive()
+            or not self.preview_box.get_sensitive()
+        ):
             return
         abs_sec = int(round(self._preview_base_start + self._preview_elapsed))
         self._set_track_start_sec(abs_sec)
 
     def _apply_player_pos_to_end(self):
-        if not self._edit_mode or not self.preview_box.get_sensitive():
+        if (
+            not self.editor_controls_box.get_sensitive()
+            or not self.preview_box.get_sensitive()
+        ):
             return
         abs_sec = int(round(self._preview_base_start + self._preview_elapsed))
         self._set_track_end_sec(abs_sec)
@@ -240,4 +302,8 @@ class TrackEditorMixin:
         if self._cached_media_for_dur != self.current_media:
             self._cached_media_for_dur = self.current_media
             self._cached_media_max_sec = get_media_duration(self.current_media)
-        return self._cached_media_max_sec if self._cached_media_max_sec is not None else 86400
+        return (
+            self._cached_media_max_sec
+            if self._cached_media_max_sec is not None
+            else 86400
+        )

@@ -2,6 +2,7 @@
 import os
 import subprocess
 import sys
+import time
 import threading
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -106,6 +107,7 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
         self.connect("key-press-event", self._on_window_key_press)
 
         self._build_ui()
+        self._limit_all_tooltips(self, max_shows=3)
         self._set_preview_active(False)
 
         if self.config.work_dir and os.path.isdir(self.config.work_dir):
@@ -133,6 +135,8 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
             self.entry_album,
             self.spin_fade_in,
             self.spin_fade_out,
+            self.entry_track_start,
+            self.entry_track_end,
         ):
             pos = w.get_position()
             w.select_region(pos, pos)
@@ -258,6 +262,15 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
             self._focus_id3_field(next_w)
             return
 
+        if focused is self.entry_track_start:
+            self.entry_track_end.grab_focus()
+            self.entry_track_end.select_region(0, -1)
+            return
+
+        if focused is self.entry_track_end:
+            self._focus_tracks_tree()
+            return
+
         if focused is self.files_tree or (
             isinstance(focused, Gtk.Widget) and focused.is_ancestor(self.files_tree)
         ):
@@ -321,9 +334,9 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
             show_about_dialog(self)
             return True
 
-        if event.keyval == Gdk.KEY_F2 and not (ctrl or alt):
-            if self.btn_edit_track.get_sensitive():
-                self.btn_edit_track.set_active(not self.btn_edit_track.get_active())
+        if alt and not ctrl and key == ord("m"):
+            if self.preview_box.get_sensitive():
+                self.btn_auto_next.set_active(not self.btn_auto_next.get_active())
             return True
 
         if alt and not ctrl and key == ord("n"):
@@ -370,9 +383,26 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
                 return True
             if self.preview_proc and self.preview_proc.poll() is None:
                 self.stop_preview()
+                if len(self.tracks_store) > 0:
+                    self._focus_tracks_tree()
+                return True
+            if (
+                focused is self.files_tree
+                and len(self.tracks_store) > 0
+                and self.preview_box.get_sensitive()
+            ):
+                self._focus_tracks_tree()
                 return True
 
         if event.keyval in (Gdk.KEY_space, Gdk.KEY_KP_Space) and not (ctrl or alt):
+            if focused in (self.entry_track_start, self.entry_track_end):
+                if focused is self.entry_track_start:
+                    self._commit_start_entry(self.entry_track_start, refocus=False)
+                else:
+                    self._commit_end_entry(self.entry_track_end, refocus=False)
+                if self.preview_box.get_sensitive():
+                    self._on_play_pause_clicked(None)
+                return True
             if in_entry:
                 return False
             if focused is self.files_tree or (
@@ -383,7 +413,11 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
                 self._on_play_pause_clicked(None)
                 return True
 
-        if not in_entry and not (ctrl or alt) and self._edit_mode:
+        if (
+            not in_entry
+            and not (ctrl or alt)
+            and self.editor_controls_box.get_sensitive()
+        ):
             if key == ord("["):
                 self._apply_player_pos_to_start()
                 return True
@@ -625,6 +659,8 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
         )
         self.entry_artist.connect("key-press-event", self._on_id3_widget_key_press)
         self.entry_artist.connect("focus-out-event", self._on_entry_focus_out)
+        self.entry_artist.connect("activate", self._on_tags_entry_committed)
+        self.entry_artist.connect("focus-out-event", self._on_tags_entry_committed)
         lbl_artist.set_mnemonic_widget(self.entry_artist)
         tags_grid.attach(lbl_artist, 0, 0, 1, 1)
         tags_grid.attach(self.entry_artist, 1, 0, 1, 1)
@@ -637,6 +673,8 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
         )
         self.entry_album.connect("key-press-event", self._on_id3_widget_key_press)
         self.entry_album.connect("focus-out-event", self._on_entry_focus_out)
+        self.entry_album.connect("activate", self._on_tags_entry_committed)
+        self.entry_album.connect("focus-out-event", self._on_tags_entry_committed)
         lbl_album.set_mnemonic_widget(self.entry_album)
         tags_grid.attach(lbl_album, 0, 1, 1, 1)
         tags_grid.attach(self.entry_album, 1, 1, 1, 1)
@@ -709,40 +747,64 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
 
         bottom_hbox.pack_start(self._build_player_bar(), True, True, 0)
 
-        self.btn_extract = Gtk.Button.new_with_mnemonic(_("_Split Tracks..."))
+        self.btn_extract = Gtk.Button.new_with_mnemonic(_("_Split Tracks"))
         self.btn_extract.set_tooltip_text(_("Extract and tag MP3 tracks (Alt+S)"))
         self.btn_extract.get_style_context().add_class("suggested-action")
         self.btn_extract.set_sensitive(False)
         self.btn_extract.connect("clicked", self.on_extract_clicked)
         bottom_hbox.pack_end(self.btn_extract, False, False, 0)
 
-    def _on_files_tree_query_tooltip(self, widget, _x, _y, _keyboard_mode, tooltip):
-        if self._files_hint_count >= 5:
-            widget.set_has_tooltip(False)
+    def _on_files_tree_query_tooltip(self, widget, x, y, keyboard_mode, tooltip):
+        bin_x, bin_y = widget.convert_widget_to_bin_window_coords(x, y)
+        hit = widget.get_path_at_pos(bin_x, bin_y)
+        if hit is None:
             return False
-        if not self._files_tooltip_counted_in_hover:
-            self._files_tooltip_counted_in_hover = True
-            self._files_hint_count += 1
-        tooltip.set_text(
-            _(
+
+        path, _col, _cx, _cy = hit
+        fname = self.files_store[path][3]
+        widget.set_tooltip_row(tooltip, path)
+
+        now = time.monotonic()
+        last_t = getattr(self, "_files_hint_last_time", 0.0)
+        if self._files_hint_count < 3:
+            if now - last_t > 1.5:
+                self._files_hint_count += 1
+            self._files_hint_last_time = now
+            hint = _(
                 "Double-click or press Enter to play track via ffplay (Tab to switch lists)"
             )
-        )
+            tooltip.set_text(f"{fname}\n{hint}")
+        else:
+            tooltip.set_text(fname)
+
         return True
 
-    def _on_tracks_tree_query_tooltip(self, widget, _x, _y, _keyboard_mode, tooltip):
-        if self._tracks_hint_count >= 5:
-            widget.set_has_tooltip(False)
+    def _on_tracks_tree_query_tooltip(self, widget, x, y, keyboard_mode, tooltip):
+        bin_x, bin_y = widget.convert_widget_to_bin_window_coords(x, y)
+        hit = widget.get_path_at_pos(bin_x, bin_y)
+        if hit is None:
             return False
-        if not self._tracks_tooltip_counted_in_hover:
-            self._tracks_tooltip_counted_in_hover = True
-            self._tracks_hint_count += 1
-        tooltip.set_text(
-            _(
-                "Double-click or press Enter to preview 10 sec via ffplay (Tab to switch lists)"
+
+        path, _col, _cx, _cy = hit
+        row = self.tracks_store[path]
+        track_full = f"{row[0]}. {row[3]} - {row[4]}" if row[3] else f"{row[0]}. {row[4]}"
+        widget.set_tooltip_row(tooltip, path)
+
+        now = time.monotonic()
+        last_t = getattr(self, "_tracks_hint_last_time", 0.0)
+        if self._tracks_hint_count < 3:
+            if now - last_t > 1.5:
+                self._tracks_hint_count += 1
+            self._tracks_hint_last_time = now
+            hint = _(
+                "Double-click or press Enter to play track via ffplay (Tab to switch lists)"
             )
-        )
+            tooltip.set_text(f"{track_full}\n{hint}")
+        else:
+            tooltip.set_text(track_full)
+
         return True
+
 
     def _on_track_selected(self, selection):
         if self.preview_proc and self.preview_proc.poll() is None:
@@ -799,7 +861,7 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
             )
             self.btn_extract.set_sensitive(True)
         else:
-            self.btn_extract.set_label(_("_Split Tracks..."))
+            self.btn_extract.set_label(_("_Split Tracks"))
             self.btn_extract.set_sensitive(len(self.parsed_tracks) > 0)
 
     def _on_thumb_size_changed(self):
@@ -958,15 +1020,19 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
         self.btn_paste.set_sensitive(True)
         stem = os.path.splitext(os.path.basename(media_path))[0]
         artist, album = parse_filename_tags(stem)
-        self.entry_artist.set_text(artist)
-        self.entry_album.set_text(album)
-        self._clear_all_entry_selections()
 
         self.tracks_store.clear()
         self.parsed_tracks.clear()
 
         if self.current_tracks_file and os.path.isfile(self.current_tracks_file):
-            self.parsed_tracks = parse_tracks_file(self.current_tracks_file, artist)
+            self.parsed_tracks, artist, album = parse_tracks_file(
+                self.current_tracks_file, artist, album
+            )
+            self._loaded_default_artist = artist
+            self.entry_artist.set_text(artist)
+            self.entry_album.set_text(album)
+            self._clear_all_entry_selections()
+
             for idx, (st, en, tr_art, tr_tit) in enumerate(self.parsed_tracks, start=1):
                 self.tracks_store.append([f"{idx:02d}", st, en, tr_art, tr_tit])
             self.btn_clear_tracks.set_sensitive(True)
@@ -975,10 +1041,31 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
                 self.tracks_tree.get_selection().select_path(first_track)
                 self.tracks_tree.scroll_to_cell(first_track, None, False, 0.0, 0.0)
         else:
+            self._loaded_default_artist = artist
+            self.entry_artist.set_text(artist)
+            self.entry_album.set_text(album)
+            self._clear_all_entry_selections()
             self.btn_clear_tracks.set_sensitive(False)
 
         self._sync_header_checkbox_and_extract_btn()
         self._sync_editor_from_selected_track()
+
+    def _on_tags_entry_committed(self, _entry, _event=None):
+        if not self.current_tracks_file or not os.path.isfile(self.current_tracks_file):
+            return False
+
+        old_default = getattr(self, "_loaded_default_artist", "")
+        new_artist = self.entry_artist.get_text().strip()
+
+        for i, row in enumerate(self.tracks_store):
+            st, en, tr_art, tit = self.parsed_tracks[i]
+            if not tr_art or tr_art == old_default:
+                row[3] = new_artist
+                self.parsed_tracks[i] = (st, en, new_artist, tit)
+
+        self._loaded_default_artist = new_artist
+        self._commit_tracks_edit(-1)
+        return False
 
     def on_create_tracks_from_clipboard(self, button):
         if not self.current_media:
@@ -1063,13 +1150,14 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
                 tracks_path = row[5]
                 stem = os.path.splitext(os.path.basename(media_path))[0]
                 if media_path == self.current_media:
-                    artist = self.entry_artist.get_text().strip()
                     album = self.entry_album.get_text().strip() or stem
                     tracks = list(self.parsed_tracks)
                 else:
-                    artist, parsed_album = parse_filename_tags(stem)
-                    album = parsed_album or stem
-                    tracks = parse_tracks_file(tracks_path, artist)
+                    def_artist, def_album = parse_filename_tags(stem)
+                    tracks, _saved_art, saved_alb = parse_tracks_file(
+                        tracks_path, def_artist, def_album
+                    )
+                    album = saved_alb or stem
                 if tracks:
                     safe_folder = sanitize_filename(stem) or stem
                     out_dir = os.path.join(chosen_root, safe_folder)
@@ -1461,6 +1549,33 @@ class SplitTracksWindow(Gtk.Window, PlayerMixin, TrackEditorMixin):
                 None,
             )
 
+    def _attach_limited_tooltip(self, widget, max_shows=3):
+        if widget in (self.files_tree, self.tracks_tree, self.lbl_preview_title):
+            return
+        text = widget.get_tooltip_text()
+        if not text:
+            return
+
+        state = {"count": 0, "last_time": 0.0}
+
+        def on_query(_w, _x, _y, _kb, tooltip):
+            now = time.monotonic()
+            if state["count"] >= max_shows and (now - state["last_time"] > 1.5):
+                widget.set_has_tooltip(False)
+                return False
+            if now - state["last_time"] > 1.5:
+                state["count"] += 1
+            state["last_time"] = now
+            tooltip.set_text(text)
+            return True
+
+        widget.connect("query-tooltip", on_query)
+
+    def _limit_all_tooltips(self, container, max_shows=3):
+        self._attach_limited_tooltip(container, max_shows)
+        if isinstance(container, Gtk.Container):
+            for child in container.get_children():
+                self._limit_all_tooltips(child, max_shows)
 
 class SplitTracksApp(Gtk.Application):
     def __init__(self):

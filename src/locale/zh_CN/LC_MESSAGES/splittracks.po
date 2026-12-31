@@ -63,14 +63,6 @@ msgstr "退出应用程序 (Ctrl+Q / Ctrl+W)"
 msgid "_About"
 msgstr "关于(_A)"
 
-#: src/splittracks.py:649
-msgid "About SplitTracks (Alt+A)"
-msgstr "关于 SplitTracks (Alt+A)"
-
-#: src/splittracks.py:666
-msgid "Files in Directory:"
-msgstr "目录中的文件："
-
 #: src/splittracks.py:680
 #, fuzzy
 msgid ""
@@ -105,10 +97,6 @@ msgstr "清除(_C)"
 msgid "Delete the tracklist file for the selected media (Alt+C)"
 msgstr "删除所选媒体的音轨列表文件 (Alt+C)"
 
-#: src/splittracks.py:754
-msgid "Tracklist & ID3 Tags:"
-msgstr "音轨列表与 ID3 标签："
-
 #: src/splittracks.py:761
 msgid "Ar_tist:"
 msgstr "艺术家(_T)："
@@ -141,12 +129,6 @@ msgstr "淡出 (秒)(_U)："
 msgid "Fade-out duration in seconds (Alt+U, digits or +/-, Esc to return)"
 msgstr "淡出持续时间（秒）(Alt+U，输入数字或 +/-，按 Esc 返回)"
 
-#: src/splittracks.py:819
-msgid ""
-"Double-click or press Enter to preview 10 sec via ffplay (Tab to switch "
-"lists)"
-msgstr "双击或按 Enter 通过 ffplay 试听 10 秒 (按 Tab 切换列表)"
-
 #: src/splittracks.py:826
 msgid "#"
 msgstr "#"
@@ -166,18 +148,6 @@ msgstr "艺术家"
 #: src/splittracks.py:826
 msgid "Title"
 msgstr "标题"
-
-#: src/splittracks.py:843
-msgid "Stop Preview"
-msgstr "停止试听"
-
-#: src/splittracks.py:844
-msgid "Stop audio preview (Esc)"
-msgstr "停止音频试听 (Esc)"
-
-#: src/splittracks.py:857 src/splittracks.py:907
-msgid "_Split Tracks..."
-msgstr "分割音轨(_S)..."
 
 #: src/splittracks.py:858
 msgid "Extract and tag MP3 tracks (Alt+S)"
@@ -213,7 +183,7 @@ msgstr ""
 
 #: src/splittracks.py:945
 msgid "Format example:"
-msgstr ""
+msgstr "格式示例："
 
 #: src/splittracks.py:965
 msgid "Select Working Folder"
@@ -315,11 +285,6 @@ msgstr "错误"
 #: src/splittracks.py:1268 src/splittracks.py:1333 src/splittracks.py:1349
 msgid "Preview Error"
 msgstr "试听错误"
-
-#: src/splittracks.py:1323 src/splittracks.py:1358
-#, fuzzy, python-brace-format
-msgid "Playing ({cur}/{tot}): {name}"
-msgstr "正在播放 ({cur}/{tot}秒)：{name}"
 
 #: src/splittracks.py:1420
 msgid "Select Root Output Folder"
@@ -473,22 +438,6 @@ msgstr "语言"
 msgid "System Default"
 msgstr "系统默认"
 
-#: src/splittracks.desktop.in:3
-#, fuzzy
-msgid "SplitTracks"
-msgstr "正在分割音轨"
-
-#: src/splittracks.desktop.in:4
-#, fuzzy
-msgid "Split MP4 mixes into tagged MP3 tracks"
-msgstr "将长混音媒体文件分割为带标签的 MP3 音轨"
-
-msgid "Stop"
-msgstr "停止"
-
-msgid "Play / Pause"
-msgstr "播放 / 暂停"
-
 msgid "Stop (Esc)"
 msgstr "停止 (Esc)"
 
@@ -507,29 +456,26 @@ msgstr "目录中的文件"
 msgid "Tracklist & ID3 Tags"
 msgstr "曲目列表与 ID3 标签"
 
-msgid "_Edit"
-msgstr ""
-
-msgid "Toggle track timing editor (F2)"
-msgstr ""
-
-msgid "Track start time (HH:MM:SS, +/- 1s)"
-msgstr ""
-
 msgid "Set Start from current player position ([)"
-msgstr ""
-
-msgid "Track end time (HH:MM:SS, +/- 1s)"
 msgstr ""
 
 msgid "Set End from current player position (])"
 msgstr ""
 
 msgid "Start:"
-msgstr ""
+msgstr "开始："
 
 msgid "End:"
-msgstr ""
+msgstr "结束："
 
-msgid "Toggle track timing editor and stop-at-end mode (F2)"
-msgstr "切换音轨时间编辑及播放结束暂停模式 (F2)"
+msgid "Track start time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
+msgstr "音轨开始时间 (HH:MM:SS, +/- 1秒, Enter 确认, Esc 取消)"
+
+msgid "Track end time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
+msgstr "音轨结束时间 (HH:MM:SS, +/- 1秒, Enter 确认, Esc 取消)"
+
+msgid "Continuous playback (on) / Pause at track end to check transition (off) (Alt+M)"
+msgstr "连续播放 (开) / 音轨结束时暂停以检查衔接 (关) (Alt+M)"
+
+msgid "_Split Tracks"
+msgstr "分割音轨 (_S)"

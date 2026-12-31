@@ -63,21 +63,10 @@ msgstr "Thoát ứng dụng (Ctrl+Q / Ctrl+W)"
 msgid "_About"
 msgstr "_Giới thiệu"
 
-#: src/splittracks.py:649
-msgid "About SplitTracks (Alt+A)"
-msgstr "Giới thiệu về SplitTracks (Alt+A)"
-
-#: src/splittracks.py:666
-msgid "Files in Directory:"
-msgstr "Tệp trong thư mục:"
-
 #: src/splittracks.py:680
 #, fuzzy
-msgid ""
-"Double-click or press Enter to play track via ffplay (Tab to switch lists)"
-msgstr ""
-"Nhấp đúp hoặc nhấn Enter để nghe thử 10 giây qua ffplay (Tab để chuyển danh "
-"sách)"
+msgid "Double-click or press Enter to play track via ffplay (Tab to switch lists)"
+msgstr "Nhấp đúp hoặc nhấn Enter để phát qua ffplay (Tab để chuyển danh sách)"
 
 #: src/splittracks.py:696
 msgid "Select / deselect all ready tracks"
@@ -107,10 +96,6 @@ msgstr "_Xóa"
 msgid "Delete the tracklist file for the selected media (Alt+C)"
 msgstr "Xóa tệp danh sách bài hát cho tệp đã chọn (Alt+C)"
 
-#: src/splittracks.py:754
-msgid "Tracklist & ID3 Tags:"
-msgstr "Danh sách bài hát & Thẻ ID3:"
-
 #: src/splittracks.py:761
 msgid "Ar_tist:"
 msgstr "_Nghệ sĩ:"
@@ -125,8 +110,7 @@ msgstr "A_lbum:"
 
 #: src/splittracks.py:777
 msgid "Album ID3 tag and output subfolder name (Alt+L, Esc to return to lists)"
-msgstr ""
-"Thẻ ID3 album và tên thư mục con đầu ra (Alt+L, Esc để quay lại danh sách)"
+msgstr "Thẻ ID3 Album và tên thư mục con xuất (Alt+L, Esc để quay lại danh sách)"
 
 #: src/splittracks.py:786
 msgid "Fade _In (sec):"
@@ -143,14 +127,6 @@ msgstr "Mờ _dần (giây):"
 #: src/splittracks.py:803
 msgid "Fade-out duration in seconds (Alt+U, digits or +/-, Esc to return)"
 msgstr "Thời lượng mờ dần tính bằng giây (Alt+U, số hoặc +/-, Esc để quay lại)"
-
-#: src/splittracks.py:819
-msgid ""
-"Double-click or press Enter to preview 10 sec via ffplay (Tab to switch "
-"lists)"
-msgstr ""
-"Nhấp đúp hoặc nhấn Enter để nghe thử 10 giây qua ffplay (Tab để chuyển danh "
-"sách)"
 
 #: src/splittracks.py:826
 msgid "#"
@@ -171,18 +147,6 @@ msgstr "Nghệ sĩ"
 #: src/splittracks.py:826
 msgid "Title"
 msgstr "Tiêu đề"
-
-#: src/splittracks.py:843
-msgid "Stop Preview"
-msgstr "Dừng nghe thử"
-
-#: src/splittracks.py:844
-msgid "Stop audio preview (Esc)"
-msgstr "Dừng nghe thử âm thanh (Esc)"
-
-#: src/splittracks.py:857 src/splittracks.py:907
-msgid "_Split Tracks..."
-msgstr "_Tách bài hát..."
 
 #: src/splittracks.py:858
 msgid "Extract and tag MP3 tracks (Alt+S)"
@@ -219,7 +183,7 @@ msgstr ""
 
 #: src/splittracks.py:945
 msgid "Format example:"
-msgstr ""
+msgstr "Ví dụ định dạng:"
 
 #: src/splittracks.py:965
 msgid "Select Working Folder"
@@ -322,11 +286,6 @@ msgstr "Lỗi"
 #: src/splittracks.py:1268 src/splittracks.py:1333 src/splittracks.py:1349
 msgid "Preview Error"
 msgstr "Lỗi nghe thử"
-
-#: src/splittracks.py:1323 src/splittracks.py:1358
-#, fuzzy, python-brace-format
-msgid "Playing ({cur}/{tot}): {name}"
-msgstr "Đang phát ({cur}/{tot}s): {name}"
 
 #: src/splittracks.py:1420
 msgid "Select Root Output Folder"
@@ -480,22 +439,6 @@ msgstr "Ngôn ngữ"
 msgid "System Default"
 msgstr "Mặc định hệ thống"
 
-#: src/splittracks.desktop.in:3
-#, fuzzy
-msgid "SplitTracks"
-msgstr "Đang tách bài hát"
-
-#: src/splittracks.desktop.in:4
-#, fuzzy
-msgid "Split MP4 mixes into tagged MP3 tracks"
-msgstr "Tách bản phối đa phương tiện thành các bài MP3 có gắn thẻ"
-
-msgid "Stop"
-msgstr "Dừng"
-
-msgid "Play / Pause"
-msgstr "Phát / Tạm dừng"
-
 msgid "Stop (Esc)"
 msgstr "Dừng (Esc)"
 
@@ -514,29 +457,26 @@ msgstr "Tệp trong thư mục"
 msgid "Tracklist & ID3 Tags"
 msgstr "Danh sách bài hát & thẻ ID3"
 
-msgid "_Edit"
-msgstr ""
-
-msgid "Toggle track timing editor (F2)"
-msgstr ""
-
-msgid "Track start time (HH:MM:SS, +/- 1s)"
-msgstr ""
-
 msgid "Set Start from current player position ([)"
-msgstr ""
-
-msgid "Track end time (HH:MM:SS, +/- 1s)"
 msgstr ""
 
 msgid "Set End from current player position (])"
 msgstr ""
 
 msgid "Start:"
-msgstr ""
+msgstr "Bắt đầu:"
 
 msgid "End:"
-msgstr ""
+msgstr "Kết thúc:"
 
-msgid "Toggle track timing editor and stop-at-end mode (F2)"
-msgstr "Bật/tắt chỉnh sửa thời gian và dừng ở cuối bài (F2)"
+msgid "Track start time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
+msgstr "Bắt đầu bài (HH:MM:SS, +/- 1s, Enter để áp dụng, Esc để hủy)"
+
+msgid "Track end time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
+msgstr "Kết thúc bài (HH:MM:SS, +/- 1s, Enter để áp dụng, Esc để hủy)"
+
+msgid "Continuous playback (on) / Pause at track end to check transition (off) (Alt+M)"
+msgstr "Phát liên tục (bật) / Tạm dừng cuối bài để kiểm tra chuyển đoạn (tắt) (Alt+M)"
+
+msgid "_Split Tracks"
+msgstr "_Tách bài"

@@ -63,21 +63,10 @@ msgstr "الخروج من التطبيق (Ctrl+Q / Ctrl+W)"
 msgid "_About"
 msgstr "_حول"
 
-#: src/splittracks.py:649
-msgid "About SplitTracks (Alt+A)"
-msgstr "حول SplitTracks (Alt+A)"
-
-#: src/splittracks.py:666
-msgid "Files in Directory:"
-msgstr "الملفات في المجلد:"
-
 #: src/splittracks.py:680
 #, fuzzy
-msgid ""
-"Double-click or press Enter to play track via ffplay (Tab to switch lists)"
-msgstr ""
-"انقر نقراً مزدوجاً أو اضغط Enter لمعاينة 10 ثوانٍ عبر ffplay (Tab للتبديل بين "
-"القوائم)"
+msgid "Double-click or press Enter to play track via ffplay (Tab to switch lists)"
+msgstr "انقر مرتين أو اضغط Enter للتشغيل عبر ffplay (Tab للتبديل بين القوائم)"
 
 #: src/splittracks.py:696
 msgid "Select / deselect all ready tracks"
@@ -107,10 +96,6 @@ msgstr "_مسح"
 msgid "Delete the tracklist file for the selected media (Alt+C)"
 msgstr "حذف ملف قائمة المقاطع للوسائط المحددة (Alt+C)"
 
-#: src/splittracks.py:754
-msgid "Tracklist & ID3 Tags:"
-msgstr "قائمة المقاطع ووسوم ID3:"
-
 #: src/splittracks.py:761
 msgid "Ar_tist:"
 msgstr "ال_فنان:"
@@ -125,8 +110,7 @@ msgstr "الأ_لبوم:"
 
 #: src/splittracks.py:777
 msgid "Album ID3 tag and output subfolder name (Alt+L, Esc to return to lists)"
-msgstr ""
-"وسم ID3 للألبوم واسم المجلد الفرعي للإخراج (Alt+L، وEsc للعودة إلى القوائم)"
+msgstr "وسم الألبوم ID3 واسم المجلد الفرعي للإخراج (Alt+L، Esc للعودة إلى القوائم)"
 
 #: src/splittracks.py:786
 msgid "Fade _In (sec):"
@@ -143,14 +127,6 @@ msgstr "تدرج ال_خروج (ثانية):"
 #: src/splittracks.py:803
 msgid "Fade-out duration in seconds (Alt+U, digits or +/-, Esc to return)"
 msgstr "مدة تدرج الخروج بالثواني (Alt+U، أرقام أو +/-، Esc للعودة)"
-
-#: src/splittracks.py:819
-msgid ""
-"Double-click or press Enter to preview 10 sec via ffplay (Tab to switch "
-"lists)"
-msgstr ""
-"انقر نقراً مزدوجاً أو اضغط Enter لمعاينة 10 ثوانٍ عبر ffplay (Tab للتبديل بين "
-"القوائم)"
 
 #: src/splittracks.py:826
 msgid "#"
@@ -171,18 +147,6 @@ msgstr "الفنان"
 #: src/splittracks.py:826
 msgid "Title"
 msgstr "العنوان"
-
-#: src/splittracks.py:843
-msgid "Stop Preview"
-msgstr "إيقاف المعاينة"
-
-#: src/splittracks.py:844
-msgid "Stop audio preview (Esc)"
-msgstr "إيقاف المعاينة الصوتية (Esc)"
-
-#: src/splittracks.py:857 src/splittracks.py:907
-msgid "_Split Tracks..."
-msgstr "_تقسيم المقاطع..."
 
 #: src/splittracks.py:858
 msgid "Extract and tag MP3 tracks (Alt+S)"
@@ -219,7 +183,7 @@ msgstr ""
 
 #: src/splittracks.py:945
 msgid "Format example:"
-msgstr ""
+msgstr "مثال على التنسيق:"
 
 #: src/splittracks.py:965
 msgid "Select Working Folder"
@@ -322,11 +286,6 @@ msgstr "خطأ"
 #: src/splittracks.py:1268 src/splittracks.py:1333 src/splittracks.py:1349
 msgid "Preview Error"
 msgstr "خطأ في المعاينة"
-
-#: src/splittracks.py:1323 src/splittracks.py:1358
-#, fuzzy, python-brace-format
-msgid "Playing ({cur}/{tot}): {name}"
-msgstr "جارٍ التشغيل ({cur}/{tot} ث): {name}"
 
 #: src/splittracks.py:1420
 msgid "Select Root Output Folder"
@@ -480,22 +439,6 @@ msgstr "اللغة"
 msgid "System Default"
 msgstr "افتراضي النظام"
 
-#: src/splittracks.desktop.in:3
-#, fuzzy
-msgid "SplitTracks"
-msgstr "تقسيم المقاطع الصوتية"
-
-#: src/splittracks.desktop.in:4
-#, fuzzy
-msgid "Split MP4 mixes into tagged MP3 tracks"
-msgstr "تقسيم ملفات الوسائط الطويلة إلى مقاطع MP3 موسومة"
-
-msgid "Stop"
-msgstr "إيقاف"
-
-msgid "Play / Pause"
-msgstr "تشغيل / إيقاف مؤقت"
-
 msgid "Stop (Esc)"
 msgstr "إيقاف (Esc)"
 
@@ -514,29 +457,26 @@ msgstr "الملفات في الدليل"
 msgid "Tracklist & ID3 Tags"
 msgstr "قائمة المسارات ووسوم ID3"
 
-msgid "_Edit"
-msgstr ""
-
-msgid "Toggle track timing editor (F2)"
-msgstr ""
-
-msgid "Track start time (HH:MM:SS, +/- 1s)"
-msgstr ""
-
 msgid "Set Start from current player position ([)"
-msgstr ""
-
-msgid "Track end time (HH:MM:SS, +/- 1s)"
 msgstr ""
 
 msgid "Set End from current player position (])"
 msgstr ""
 
 msgid "Start:"
-msgstr ""
+msgstr "البداية:"
 
 msgid "End:"
-msgstr ""
+msgstr "النهاية:"
 
-msgid "Toggle track timing editor and stop-at-end mode (F2)"
-msgstr "تبديل محرر التوقيت ووضع التوقف عند نهاية المسار (F2)"
+msgid "Track start time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
+msgstr "بداية المسار (HH:MM:SS، +/- 1ث، Enter للتطبيق، Esc للإلغاء)"
+
+msgid "Track end time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
+msgstr "نهاية المسار (HH:MM:SS، +/- 1ث، Enter للتطبيق، Esc للإلغاء)"
+
+msgid "Continuous playback (on) / Pause at track end to check transition (off) (Alt+M)"
+msgstr "تشغيل مستمر (تشغيل) / إيقاف مؤقت عند نهاية المسار لفحص الانتقال (إيقاف) (Alt+M)"
+
+msgid "_Split Tracks"
+msgstr "_تقسيم المسارات"

@@ -243,6 +243,58 @@ def parse_args() -> dict[str, dict[str, str]]:
     )
     sys.exit(1)
 
+def prune_unused_po_blocks(content: str, valid_msgids: set[str]) -> str:
+    """Remove msgid/msgstr blocks whose msgid is no longer present in src/*.py."""
+    lines = content.splitlines(keepends=True)
+    out_lines: list[str] = []
+
+    block_lines: list[str] = []
+    cur_id: list[str] = []
+    state = None
+
+    def flush_block():
+        nonlocal block_lines, cur_id, state
+        if not block_lines:
+            return
+        if state is not None:
+            msgid = "".join(cur_id)
+            if msgid == "" or msgid in valid_msgids:
+                out_lines.extend(block_lines)
+        else:
+            out_lines.extend(block_lines)
+        block_lines = []
+        cur_id = []
+        state = None
+
+    for line in lines:
+        stripped = line.strip()
+        if not stripped:
+            flush_block()
+            if not out_lines or out_lines[-1].strip() != "":
+                out_lines.append(line)
+        elif stripped.startswith("#"):
+            if state is not None:
+                flush_block()
+            block_lines.append(line)
+        elif stripped.startswith("msgid "):
+            if state is not None:
+                flush_block()
+            block_lines.append(line)
+            cur_id = [ast.literal_eval(stripped[6:].strip())]
+            state = "id"
+        elif stripped.startswith("msgstr "):
+            block_lines.append(line)
+            state = "str"
+        elif stripped.startswith('"') and state in ("id", "str"):
+            block_lines.append(line)
+            if state == "id":
+                cur_id.append(ast.literal_eval(stripped))
+        else:
+            flush_block()
+            out_lines.append(line)
+
+    flush_block()
+    return "".join(out_lines)
 
 def main():
     batch = parse_args()
@@ -265,6 +317,12 @@ def main():
 
         # 1. Clean up any duplicate msgid blocks first
         content = remove_duplicate_po_blocks(content)
+
+        # Clean up duplicate and unused msgid blocks
+        content = remove_duplicate_po_blocks(content)
+        content = prune_unused_po_blocks(content, set(extracted_ids))
+        entries = parse_po_entries(content)
+
         entries = parse_po_entries(content)
 
         # 2. Append only genuinely missing msgids from src/*.py
@@ -293,6 +351,7 @@ def main():
         mo_path = os.path.splitext(po_path)[0] + ".mo"
         compile_po_to_mo(po_path, mo_path)
         print(f"[MO] Compiled {mo_path}")
+
 
 
 if __name__ == "__main__":

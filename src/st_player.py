@@ -25,6 +25,7 @@ class PlayerMixin:
         self._preview_paused = False
         self._preview_seeking = False
         self._preview_label = ""
+        self._auto_next = True
 
     def _build_player_bar(self) -> Gtk.Box:
         self.preview_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
@@ -51,6 +52,26 @@ class PlayerMixin:
         self.btn_stop_preview.set_tooltip_text(_("Stop (Esc)"))
         self.btn_stop_preview.connect("clicked", lambda _btn: self.stop_preview())
         self.preview_box.pack_start(self.btn_stop_preview, False, False, 0)
+
+        # Кнопка режима: непрерывное воспроизведение / остановка в конце трека
+        self.btn_auto_next = Gtk.ToggleButton()
+        self.btn_auto_next.set_can_focus(False)
+        self.btn_auto_next.set_active(True)
+        self.btn_auto_next.set_image(
+            Gtk.Image.new_from_icon_name(
+                "media-playlist-consecutive-symbolic", Gtk.IconSize.BUTTON
+            )
+        )
+        self.btn_auto_next.set_tooltip_text(
+            _(
+                "Continuous playback (on) / Pause at track end to check transition (off) (Alt+M)"
+            )
+        )
+        self.btn_auto_next.connect(
+            "toggled",
+            lambda btn: setattr(self, "_auto_next", btn.get_active()),
+        )
+        self.preview_box.pack_start(self.btn_auto_next, False, False, 0)
 
         # Название играющего трека
         self.lbl_preview_title = Gtk.Label(xalign=0)
@@ -229,8 +250,12 @@ class PlayerMixin:
 
             # Если бегунок дошёл до конца трека:
             if self._preview_elapsed >= self._preview_total - 0.5:
-                if getattr(self, "_edit_mode", False):
-                    fade_out = int(self.spin_fade_out.get_value()) if hasattr(self, "spin_fade_out") else 0
+                if not self._auto_next:
+                    fade_out = (
+                        int(self.spin_fade_out.get_value())
+                        if hasattr(self, "spin_fade_out")
+                        else 0
+                    )
                     rewind_sec = float(fade_out) + 2.0 if fade_out > 0 else 5.0
                     self._preview_elapsed = max(0.0, self._preview_total - rewind_sec)
                 else:
@@ -249,6 +274,9 @@ class PlayerMixin:
             self.img_play_pause.set_from_icon_name(
                 "media-playback-start-symbolic", Gtk.IconSize.BUTTON
             )
+
+        if len(self.tracks_store) > 0:
+            self._focus_tracks_tree()
 
     def _on_scale_press(self, _widget, _event):
         self._preview_seeking = True
@@ -369,12 +397,17 @@ class PlayerMixin:
             return False
 
         ret = self.preview_proc.poll()
+        if ret is None and self._preview_elapsed + 0.25 >= self._preview_total:
+            self._terminate_proc_group(self.preview_proc)
+            self.preview_proc = None
+            ret = 0
+
         if ret is not None:
             proc = self.preview_proc
             self.preview_proc = None
             if ret > 0:
                 self.stop_preview()
-                err_text = proc.stderr.read().strip() if proc.stderr else ""
+                err_text = proc.stderr.read().strip() if proc and proc.stderr else ""
                 self.show_dialog(
                     Gtk.MessageType.ERROR,
                     _("Preview Error"),
@@ -383,8 +416,7 @@ class PlayerMixin:
                 return False
 
             # Нормальное завершение трека (ret == 0):
-            if getattr(self, "_edit_mode", False):
-                # В режиме Edit: оставляем бегунок в самом конце на паузе
+            if not self._auto_next:
                 self._preview_paused = True
                 self._preview_elapsed = self._preview_total
                 self.img_play_pause.set_from_icon_name(
@@ -392,7 +424,6 @@ class PlayerMixin:
                 )
                 self._update_preview_ui()
             else:
-                # В обычном режиме: переключаемся на следующий трек и запускаем его
                 if not self._advance_to_next_track_and_play():
                     self.stop_preview()
             return False

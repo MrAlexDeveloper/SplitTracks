@@ -193,15 +193,30 @@ def get_media_duration(media_path):
         return None
 
 
-def parse_tracks_file(tracks_path, default_artist):
-    """Parse .tracks file. Returns list of (start, end, artist, title)."""
+def parse_tracks_file(tracks_path, default_artist, default_album=""):
+    """Parse .tracks file. Returns (tracks_list, artist, album)."""
     result = []
+    saved_artist = default_artist
+    saved_album = default_album
+    lines = []
+
     with open(tracks_path, "r", encoding="utf-8") as f:
-        lines = [
-            line.strip()
-            for line in f
-            if line.strip() and not line.strip().startswith("#")
-        ]
+        for raw_line in f:
+            line = raw_line.strip()
+            if not line:
+                continue
+            if line.startswith("#"):
+                meta = line[1:].strip()
+                if meta.lower().startswith("artist:"):
+                    val = meta.split(":", 1)[1].strip()
+                    if val:
+                        saved_artist = val
+                elif meta.lower().startswith("album:"):
+                    val = meta.split(":", 1)[1].strip()
+                    if val:
+                        saved_album = val
+                continue
+            lines.append(line)
 
     # Skip first line if it specifies the source media filename
     if lines and is_supported_media(lines[0]):
@@ -216,10 +231,10 @@ def parse_tracks_file(tracks_path, default_artist):
         if " - " in rest_clean:
             t_artist, t_title = rest_clean.split(" - ", 1)
         else:
-            t_artist, t_title = default_artist, rest_clean
+            t_artist, t_title = saved_artist, rest_clean
         result.append((start, end, t_artist.strip(), t_title.strip()))
 
-    return result
+    return result, saved_artist, saved_album
 
 
 def generate_tracks_from_text(raw_text, media_path):
@@ -249,14 +264,17 @@ def generate_tracks_from_text(raw_text, media_path):
 
     stem = os.path.splitext(media_path)[0]
     target_file = f"{stem}.tracks"
+    def_artist, def_album = parse_filename_tags(os.path.basename(stem))
+
     with open(target_file, "w", encoding="utf-8") as out:
-        out.write(f"{os.path.basename(media_path)}\n\n")
+        out.write(f"{os.path.basename(media_path)}\n")
+        out.write(f"# artist: {def_artist}\n")
+        out.write(f"# album: {def_album}\n\n")
         for i, (start_s, title) in enumerate(found):
             end_s = found[i + 1][0] if i + 1 < len(found) else total_dur
             out.write(f"{format_hhmmss(start_s)} {format_hhmmss(end_s)} {title}\n")
 
     return len(found), duration_ok
-
 
 def extract_single_track(
     media_path,
@@ -367,25 +385,37 @@ def backup_tracks_file_once(
             except OSError:
                 pass
 
-
 def save_tracks_file(
-    tracks_path: str, media_path: str, default_artist: str, tracks: list
+    tracks_path: str,
+    media_path: str,
+    default_artist: str,
+    tracks: list,
+    album: str = "",
 ) -> None:
-    """Сохраняет список треков [(start, end, artist, title), ...] обратно в .tracks файл."""
+    """Сохраняет список треков и теги Artist/Album в .tracks файл."""
     if not tracks_path:
         return
     media_name = os.path.basename(media_path) if media_path else ""
+    art_header = (default_artist or "").strip()
+    alb_header = (album or "").strip()
+
     lines = []
     if media_name:
-        lines.append(f"{media_name}\n\n")
+        lines.append(f"{media_name}\n")
+    if art_header:
+        lines.append(f"# artist: {art_header}\n")
+    if alb_header:
+        lines.append(f"# album: {alb_header}\n")
+    lines.append("\n")
 
     for start, end, artist, title in tracks:
         art = (artist or "").strip()
         tit = (title or "").strip()
-        if art and art != (default_artist or "").strip():
+        if art and art != art_header:
             lines.append(f"{start} {end} {art} - {tit}\n")
         else:
             lines.append(f"{start} {end} {tit}\n")
 
     with open(tracks_path, "w", encoding="utf-8") as f:
         f.writelines(lines)
+

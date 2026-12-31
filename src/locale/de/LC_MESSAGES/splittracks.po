@@ -63,21 +63,10 @@ msgstr "Anwendung beenden (Strg+Q / Strg+W)"
 msgid "_About"
 msgstr "_Über"
 
-#: src/splittracks.py:649
-msgid "About SplitTracks (Alt+A)"
-msgstr "Über SplitTracks (Alt+A)"
-
-#: src/splittracks.py:666
-msgid "Files in Directory:"
-msgstr "Dateien im Verzeichnis:"
-
 #: src/splittracks.py:680
 #, fuzzy
-msgid ""
-"Double-click or press Enter to play track via ffplay (Tab to switch lists)"
-msgstr ""
-"Doppelklicken oder Eingabetaste drücken für 10-Sek.-Vorschau über ffplay "
-"(Tab wechselt Liste)"
+msgid "Double-click or press Enter to play track via ffplay (Tab to switch lists)"
+msgstr "Doppelklick oder Enter zum Abspielen über ffplay (Tab zum Wechseln der Liste)"
 
 #: src/splittracks.py:696
 msgid "Select / deselect all ready tracks"
@@ -107,10 +96,6 @@ msgstr "_Löschen"
 msgid "Delete the tracklist file for the selected media (Alt+C)"
 msgstr "Titellistendatei für das ausgewählte Medium löschen (Alt+C)"
 
-#: src/splittracks.py:754
-msgid "Tracklist & ID3 Tags:"
-msgstr "Titelliste & ID3-Tags:"
-
 #: src/splittracks.py:761
 msgid "Ar_tist:"
 msgstr "_Künstler:"
@@ -125,9 +110,7 @@ msgstr "A_lbum:"
 
 #: src/splittracks.py:777
 msgid "Album ID3 tag and output subfolder name (Alt+L, Esc to return to lists)"
-msgstr ""
-"ID3-Tag für Album und Name des Unterordners (Alt+L, Esc zur Rückkehr zu den "
-"Listen)"
+msgstr "Album-ID3-Tag und Name des Ausgabeunterordners (Alt+L, Esc zurück zu Listen)"
 
 #: src/splittracks.py:786
 msgid "Fade _In (sec):"
@@ -135,8 +118,7 @@ msgstr "Ein_blenden (Sek.):"
 
 #: src/splittracks.py:791
 msgid "Fade-in duration in seconds (Alt+I, digits or +/-, Esc to return)"
-msgstr ""
-"Einblenddauer in Sekunden (Alt+I, Ziffern oder +/-, Esc zum Zurückkehren)"
+msgstr "Einblenddauer in Sekunden (Alt+I, Ziffern oder +/-, Esc zum Zurückkehren)"
 
 #: src/splittracks.py:798
 msgid "Fade O_ut (sec):"
@@ -144,16 +126,7 @@ msgstr "A_usblenden (Sek.):"
 
 #: src/splittracks.py:803
 msgid "Fade-out duration in seconds (Alt+U, digits or +/-, Esc to return)"
-msgstr ""
-"Ausblenddauer in Sekunden (Alt+U, Ziffern oder +/-, Esc zum Zurückkehren)"
-
-#: src/splittracks.py:819
-msgid ""
-"Double-click or press Enter to preview 10 sec via ffplay (Tab to switch "
-"lists)"
-msgstr ""
-"Doppelklicken oder Eingabetaste drücken für 10-Sek.-Vorschau über ffplay "
-"(Tab wechselt Liste)"
+msgstr "Ausblenddauer in Sekunden (Alt+U, Ziffern oder +/-, Esc zum Zurückkehren)"
 
 #: src/splittracks.py:826
 msgid "#"
@@ -174,18 +147,6 @@ msgstr "Künstler"
 #: src/splittracks.py:826
 msgid "Title"
 msgstr "Titel"
-
-#: src/splittracks.py:843
-msgid "Stop Preview"
-msgstr "Vorschau stoppen"
-
-#: src/splittracks.py:844
-msgid "Stop audio preview (Esc)"
-msgstr "Audiovorschau stoppen (Esc)"
-
-#: src/splittracks.py:857 src/splittracks.py:907
-msgid "_Split Tracks..."
-msgstr "Titel _aufteilen..."
 
 #: src/splittracks.py:858
 msgid "Extract and tag MP3 tracks (Alt+S)"
@@ -222,7 +183,7 @@ msgstr ""
 
 #: src/splittracks.py:945
 msgid "Format example:"
-msgstr ""
+msgstr "Formatbeispiel:"
 
 #: src/splittracks.py:965
 msgid "Select Working Folder"
@@ -325,11 +286,6 @@ msgstr "Fehler"
 #: src/splittracks.py:1268 src/splittracks.py:1333 src/splittracks.py:1349
 msgid "Preview Error"
 msgstr "Vorschaufehler"
-
-#: src/splittracks.py:1323 src/splittracks.py:1358
-#, fuzzy, python-brace-format
-msgid "Playing ({cur}/{tot}): {name}"
-msgstr "Wiedergabe ({cur}/{tot}s): {name}"
 
 #: src/splittracks.py:1420
 msgid "Select Root Output Folder"
@@ -483,22 +439,6 @@ msgstr "Sprache"
 msgid "System Default"
 msgstr "Systemstandard"
 
-#: src/splittracks.desktop.in:3
-#, fuzzy
-msgid "SplitTracks"
-msgstr "Titel werden aufgeteilt"
-
-#: src/splittracks.desktop.in:4
-#, fuzzy
-msgid "Split MP4 mixes into tagged MP3 tracks"
-msgstr "Medien-Mixe in getaggte MP3-Titel aufteilen"
-
-msgid "Stop"
-msgstr "Stopp"
-
-msgid "Play / Pause"
-msgstr "Wiedergabe / Pause"
-
 msgid "Stop (Esc)"
 msgstr "Stopp (Esc)"
 
@@ -517,29 +457,26 @@ msgstr "Dateien im Verzeichnis"
 msgid "Tracklist & ID3 Tags"
 msgstr "Titelliste & ID3-Tags"
 
-msgid "_Edit"
-msgstr ""
-
-msgid "Toggle track timing editor (F2)"
-msgstr ""
-
-msgid "Track start time (HH:MM:SS, +/- 1s)"
-msgstr ""
-
 msgid "Set Start from current player position ([)"
-msgstr ""
-
-msgid "Track end time (HH:MM:SS, +/- 1s)"
 msgstr ""
 
 msgid "Set End from current player position (])"
 msgstr ""
 
 msgid "Start:"
-msgstr ""
+msgstr "Start:"
 
 msgid "End:"
-msgstr ""
+msgstr "Ende:"
 
-msgid "Toggle track timing editor and stop-at-end mode (F2)"
-msgstr "Titelzeit-Editor und Stopp-am-Ende-Modus umschalten (F2)"
+msgid "Track start time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
+msgstr "Startzeit (HH:MM:SS, +/- 1s, Enter zum Übernehmen, Esc zum Abbrechen)"
+
+msgid "Track end time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
+msgstr "Endzeit (HH:MM:SS, +/- 1s, Enter zum Übernehmen, Esc zum Abbrechen)"
+
+msgid "Continuous playback (on) / Pause at track end to check transition (off) (Alt+M)"
+msgstr "Fortlaufende Wiedergabe (ein) / Pause am Titelende zur Übergangsprüfung (aus) (Alt+M)"
+
+msgid "_Split Tracks"
+msgstr "Titel _aufteilen"
