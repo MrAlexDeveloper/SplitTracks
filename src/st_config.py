@@ -1,3 +1,5 @@
+# st_config.py
+
 import json
 import os
 from gi.repository import GLib
@@ -25,12 +27,17 @@ class ConfigManager:
         self.paned_pos = 360
         self.x = None
         self.y = None
-
+        self.guide_width = None
+        self.guide_height = None
         self.progress_width = 560
         self.progress_height = 160
-
         self.thumb_size = "normal"
         self.language = "system"
+        self.output_format = "mp3_v0"
+        self.embed_cover = True
+        self.preview_volume = 80
+        self.preview_muted = False
+        self.dark_theme = False
 
         self.load()
 
@@ -61,9 +68,23 @@ class ConfigManager:
                 self.thumb_size = data["thumb_size"]
             if isinstance(data.get("language"), str) and data["language"]:
                 self.language = data["language"]
+            if isinstance(data.get("output_format"), str) and data["output_format"]:
+                self.output_format = data["output_format"]
+            if "embed_cover" in data:
+                self.embed_cover = bool(data["embed_cover"])
             if "x" in data and "y" in data:
                 self.x = int(data["x"])
                 self.y = int(data["y"])
+            if "preview_volume" in data:
+                self.preview_volume = max(0, min(100, int(data["preview_volume"])))
+            if "preview_muted" in data:
+                self.preview_muted = bool(data["preview_muted"])
+            if "dark_theme" in data:
+                self.dark_theme = bool(data["dark_theme"])
+            if "guide_width" in data and "guide_height" in data:
+                self.guide_width = int(data["guide_width"])
+                self.guide_height = int(data["guide_height"])
+
         except Exception as e:
             print(f"[splittracks] Can't read config.json: {e}")
 
@@ -80,7 +101,15 @@ class ConfigManager:
             "progress_height": self.progress_height,
             "thumb_size": self.thumb_size,
             "language": self.language,
+            "output_format": self.output_format,
+            "embed_cover": self.embed_cover,
+            "preview_volume": self.preview_volume,
+            "preview_muted": self.preview_muted,
+            "dark_theme": self.dark_theme,
         }
+        if self.guide_width is not None and self.guide_height is not None:
+            data["guide_width"] = self.guide_width
+            data["guide_height"] = self.guide_height
         if self.x is not None and self.y is not None:
             data["x"] = self.x
             data["y"] = self.y

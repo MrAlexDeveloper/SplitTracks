@@ -11,66 +11,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/splittracks.py:148
-msgid "OK"
-msgstr "OK"
-
-#: src/splittracks.py:167
-msgid "Splitting Tracks"
-msgstr "Opdeler numre"
-
-#: src/splittracks.py:183
-msgid "Preparing..."
-msgstr "Forbereder..."
-
 #: src/splittracks.py:198 src/splittracks.py:1622
 msgid "_Cancel"
 msgstr "_Annuller"
-
-#: src/splittracks.py:236
-msgid "Cancelling after current track..."
-msgstr "Annullerer efter det aktuelle nummer..."
 
 #: src/splittracks.py:598
 msgid "Select F_older"
 msgstr "Vælg _mappe"
 
-#: src/splittracks.py:603
-msgid "Select working folder (Alt+O / Ctrl+O)"
-msgstr "Vælg arbejdsmappe (Alt+O / Ctrl+O)"
-
-#: src/splittracks.py:611
-msgid "Refresh file list (F5 / Alt+R / Ctrl+R)"
-msgstr "Opdater filliste (F5 / Alt+R / Ctrl+R)"
-
 #: src/splittracks.py:621
 msgid "No working folder selected"
 msgstr "Ingen arbejdsmappe valgt"
 
-#: src/splittracks.py:623
-msgid "Working folder path (press Enter to open)"
-msgstr "Sti til arbejdsmappe (tryk på Enter for at åbne)"
-
-#: src/splittracks.py:643
-msgid "Exit"
-msgstr "Afslut"
-
-#: src/splittracks.py:644
-msgid "Exit application (Ctrl+Q / Ctrl+W)"
-msgstr "Afslut programmet (Ctrl+Q / Ctrl+W)"
-
 #: src/splittracks.py:648
 msgid "_About"
 msgstr "_Om"
-
-#: src/splittracks.py:680
-#, fuzzy
-msgid "Double-click or press Enter to play track via ffplay (Tab to switch lists)"
-msgstr "Dobbeltklik eller tryk på Enter for at afspille via ffplay (Tab for at skifte liste)"
-
-#: src/splittracks.py:696
-msgid "Select / deselect all ready tracks"
-msgstr "Vælg / fravælg alle klar numre"
 
 #: src/splittracks.py:702
 msgid "Tracks"
@@ -84,49 +39,21 @@ msgstr "Medie"
 msgid "_New .tracks from Clipboard"
 msgstr "_Ny .tracks fra udklipsholder"
 
-#: src/splittracks.py:733
-msgid "Parse timestamps from copied YouTube description (Alt+N)"
-msgstr "Udtræk tidsstempler fra kopieret YouTube-beskrivelse (Alt+N)"
-
-#: src/splittracks.py:739
-msgid "_Clear"
-msgstr "_Ryd"
-
-#: src/splittracks.py:741
-msgid "Delete the tracklist file for the selected media (Alt+C)"
-msgstr "Slet sporlistefilen for det valgte medie (Alt+C)"
-
 #: src/splittracks.py:761
 msgid "Ar_tist:"
 msgstr "Kuns_tner:"
-
-#: src/splittracks.py:765
-msgid "Default Artist ID3 tag (Alt+T, Esc to return to lists)"
-msgstr "Standard kunstner-ID3-tag (Alt+T, Esc for at vende tilbage til lister)"
 
 #: src/splittracks.py:773
 msgid "A_lbum:"
 msgstr "A_lbum:"
 
-#: src/splittracks.py:777
-msgid "Album ID3 tag and output subfolder name (Alt+L, Esc to return to lists)"
-msgstr "Album-ID3-tag og undermappenavn til output (Alt+L, Esc for at vende tilbage)"
-
 #: src/splittracks.py:786
 msgid "Fade _In (sec):"
 msgstr "Fade _ind (sek):"
 
-#: src/splittracks.py:791
-msgid "Fade-in duration in seconds (Alt+I, digits or +/-, Esc to return)"
-msgstr "Fade-in-varighed i sekunder (Alt+I, cifre eller +/-, Esc for at vende tilbage)"
-
 #: src/splittracks.py:798
 msgid "Fade O_ut (sec):"
 msgstr "Fade _ud (sek):"
-
-#: src/splittracks.py:803
-msgid "Fade-out duration in seconds (Alt+U, digits or +/-, Esc to return)"
-msgstr "Fade-out-varighed i sekunder (Alt+U, cifre eller +/-, Esc for at vende tilbage)"
 
 #: src/splittracks.py:826
 msgid "#"
@@ -147,43 +74,6 @@ msgstr "Kunstner"
 #: src/splittracks.py:826
 msgid "Title"
 msgstr "Titel"
-
-#: src/splittracks.py:858
-msgid "Extract and tag MP3 tracks (Alt+S)"
-msgstr "Udtræk og tag MP3-numre (Alt+S)"
-
-#: src/splittracks.py:903
-#, python-brace-format
-msgid "_Split Selected ({count})..."
-msgstr "_Opdel valgte ({count})..."
-
-#: src/splittracks.py:917
-msgid "Built:"
-msgstr "Bygget:"
-
-#: src/splittracks.py:918
-#, fuzzy
-msgid "Split media mixes into tagged MP3 tracks"
-msgstr "Opdel mediemix i taggede MP3-numre"
-
-#: src/splittracks.py:937
-#, fuzzy
-msgid ""
-"Requires a matching '<media_name>.tracks' file next to the media file (or "
-"created from clipboard)."
-msgstr ""
-"Opdel mediemix i taggede MP3-numre.\n"
-"\n"
-"Kræver en tilhørende '<media_name>.tracks'-fil ved siden af mediefilen "
-"(eller oprettet fra udklipsholderen).\n"
-"\n"
-"Eksempel på format:\n"
-"00:00:00 00:05:12 Titel på nummer\n"
-"00:05:12 00:10:45 Kunstner - Titel på nummer"
-
-#: src/splittracks.py:945
-msgid "Format example:"
-msgstr "Formateksempel:"
 
 #: src/splittracks.py:965
 msgid "Select Working Folder"
@@ -283,10 +173,6 @@ msgstr "_Slet"
 msgid "Error"
 msgstr "Fejl"
 
-#: src/splittracks.py:1268 src/splittracks.py:1333 src/splittracks.py:1349
-msgid "Preview Error"
-msgstr "Fejl ved forhåndsvisning"
-
 #: src/splittracks.py:1420
 msgid "Select Root Output Folder"
 msgstr "Vælg rodmappe til output"
@@ -298,25 +184,6 @@ msgstr "Gem her"
 #: src/splittracks.py:1462
 msgid "Output Folders Already Exist"
 msgstr "Outputmapper findes allerede"
-
-#: src/splittracks.py:1464
-#, python-brace-format
-msgid ""
-"The following output directories already exist:\n"
-"\n"
-"{paths}\n"
-"\n"
-"Existing MP3 files inside may be overwritten.\n"
-"\n"
-"Continue?"
-msgstr ""
-"Følgende outputmapper findes allerede:\n"
-"\n"
-"{paths}\n"
-"\n"
-"Eksisterende MP3-filer indeni kan blive overskrevet.\n"
-"\n"
-"Fortsæt?"
 
 #: src/splittracks.py:1467
 msgid "_Continue"
@@ -419,10 +286,6 @@ msgstr "Stor"
 msgid "Huge"
 msgstr "Kæmpe"
 
-#: src/st_settings.py:27
-msgid "Settings (Alt+P)"
-msgstr "Indstillinger (Alt+P)"
-
 #: src/st_settings.py:31
 msgid "_Settings"
 msgstr "_Indstillinger"
@@ -439,44 +302,210 @@ msgstr "Sprog"
 msgid "System Default"
 msgstr "Systemstandard"
 
-msgid "Stop (Esc)"
-msgstr "Stop (Esc)"
-
-msgid "Play / Pause (Space)"
-msgstr "Afspil / Pause (Mellemrum)"
-
-msgid "Seek: drag slider, Left/Right (±5s), Ctrl+Home / Ctrl+End"
-msgstr "Spol: skyder, Venstre/Højre (±5s), Ctrl+Home / Ctrl+End"
-
-msgid "About SplitTracks (F1 / Alt+A)"
-msgstr "Om SplitTracks (F1 / Alt+A)"
-
 msgid "Files in Directory"
 msgstr "Filer i mappen"
 
 msgid "Tracklist & ID3 Tags"
 msgstr "Sporliste og ID3-tags"
 
-msgid "Set Start from current player position ([)"
+msgid "_Split Tracks"
+msgstr "_Opdel numre"
+
+msgid "E_xit"
+msgstr "_Afslut"
+
+msgid "_File"
+msgstr "_Filer"
+
+msgid "_Open folder"
+msgstr "_Åbn mappe"
+
+msgid "_Play"
+msgstr "_Afspil"
+
+msgid "Pa_use / Stop"
+msgstr "Pa_use / Stop"
+
+msgid "_Tracks"
+msgstr "_Numre"
+
+msgid "_Remove tracklist"
+msgstr "_Fjern sporliste"
+
+msgid "_Activate tracks time editing"
+msgstr "_Aktivér tidsredigering"
+
+msgid "_Help"
+msgstr "_Hjælp"
+
+msgid "Reload directory (F5)"
+msgstr "Genindlæs mappe (F5)"
+
+msgid "Split media mixes into tagged MP3 tracks"
 msgstr ""
 
-msgid "Set End from current player position (])"
+msgid "Requires a matching '<media_name>.tracks' file next to the media file (or created from clipboard)."
+msgstr ""
+
+msgid "Cancelling after current track..."
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Built:"
+msgstr ""
+
+msgid "Splitting Tracks"
+msgstr ""
+
+msgid "Preparing..."
+msgstr ""
+
+msgid "Format example:"
+msgstr ""
+
+msgid "_Edit"
 msgstr ""
 
 msgid "Start:"
-msgstr "Start:"
+msgstr ""
 
 msgid "End:"
-msgstr "Slut:"
+msgstr ""
 
-msgid "Track start time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
-msgstr "Starttid (TT:MM:SS, +/- 1s, Enter for at anvende, Esc for at annullere)"
+msgid "Preview Error"
+msgstr ""
 
-msgid "Track end time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
-msgstr "Sluttid (TT:MM:SS, +/- 1s, Enter for at anvende, Esc for at annullere)"
+msgid ""
+"The following output directories already exist:\n"
+"\n"
+"{paths}\n"
+"\n"
+"Existing audio files inside may be overwritten.\n"
+"\n"
+"Continue?"
+msgstr ""
 
-msgid "Continuous playback (on) / Pause at track end to check transition (off) (Alt+M)"
-msgstr "Kontinuerlig afspilning (til) / Pause ved sporslut for at tjekke overgang (fra) (Alt+M)"
+msgid "Unknown format"
+msgstr "Ukendt format"
 
-msgid "_Split Tracks"
-msgstr "_Opdel numre"
+msgid "Output _Format"
+msgstr "Output_format"
+
+msgid "Embed _Cover Art"
+msgstr "Indlejr _coverbillede"
+
+msgid "No media selected"
+msgstr "Ingen mediefil valgt"
+
+msgid "Cover Art"
+msgstr "Coverbillede"
+
+msgid "Target format:"
+msgstr "Målformat:"
+
+msgid "Analyzing media..."
+msgstr "Analyserer mediefil..."
+
+msgid "_Split Selected [{count}]"
+msgstr "_Opdel valgte [{count}]"
+
+msgid "_Volume"
+msgstr "_Lydstyrke"
+
+msgid "Volume _Up"
+msgstr "_Skru op"
+
+msgid "Volume _Down"
+msgstr "_Skru ned"
+
+msgid "_Mute"
+msgstr "_Lydløs"
+
+msgid "Mute"
+msgstr "Lydløs"
+
+msgid "On"
+msgstr "Til"
+
+msgid "Volume"
+msgstr "Lydstyrke"
+
+msgid "_Dark Theme"
+msgstr "_Mørkt tema"
+
+msgid "_Close"
+msgstr "_Luk"
+
+msgid "SplitTracks — User Guide"
+msgstr "SplitTracks — Brugervejledning"
+
+msgid "1. Overview & Preparing a Tracklist"
+msgstr "1. Oversigt og forberedelse af sporliste"
+
+msgid ""
+"SplitTracks splits long audio and video mixes into individual tagged audio tracks.\n"
+"• Select a working folder via File → Open folder (Ctrl+O) or paste a path into the top bar.\n"
+"• Copy a tracklist with timestamps from a video description and run Tracks → New .tracks from Clipboard.\n"
+"• Ready media files are marked with 'OK' in the left list."
+msgstr ""
+"SplitTracks opdeler lange lyd- og videomiks i enkelte taggede lydspor.\n"
+"• Vælg en arbejdsmappe via Filer → Åbn mappe (Ctrl+O) eller indsæt stien øverst.\n"
+"• Kopiér en sporliste med tidsstempler og vælg Numre → Ny .tracks fra udklipsholder.\n"
+"• Klar mediefiler er markeret med 'OK' i listen til venstre."
+
+msgid "2. Step-by-Step Track Boundary Editing"
+msgstr "2. Trin-for-trin redigering af sporgrænser"
+
+msgid ""
+"• Select a track in the right list and press Enter (or double-click) to start playback.\n"
+"• Press F2 (or click Edit) to enable track boundary editing.\n"
+"• Seek to the exact track start using Left / Right arrows (±5s) or the seek bar, then press '[' to capture the Start time.\n"
+"• Seek to the track end and press ']' to capture the End time.\n"
+"• You can also fine-tune Start / End manually using the '-' / '+' buttons or typing HH:MM:SS.\n"
+"• Every change is saved automatically to the .tracks file (a .bak backup is created once per session)."
+msgstr ""
+"• Vælg et nummer til højre og tryk Enter (eller dobbeltklik) for at afspille.\n"
+"• Tryk F2 (eller klik Rediger) for at aktivere redigering af sporgrænser.\n"
+"• Spol til starten med Venstre / Højre (±5s) eller skyderen, og tryk '[' for at gemme Start.\n"
+"• Spol til slutningen og tryk ']' for at gemme Slut.\n"
+"• Du kan også finjustere Start / Slut manuelt med '-' / '+' eller ved at indtaste TT:MM:SS.\n"
+"• Alle ændringer gemmes automatisk i .tracks-filen (der oprettes en .bak-sikkerhedskopi)."
+
+msgid "3. Tags, Output Format & Splitting"
+msgstr "3. Tags, outputformat og opdeling"
+
+msgid ""
+"• Fill in Artist, Album, and Fade In / Fade Out durations (saved automatically).\n"
+"• Choose the target codec via Tracks → Output Format (MP3 V0, MP3 320k, AAC, FLAC, or WAV) and toggle Embed Cover Art.\n"
+"• For batch processing, mark multiple 'OK' files in the left list using Space or checkboxes.\n"
+"• Press Alt+S (or click Split Tracks) and choose the destination folder."
+msgstr ""
+"• Udfyld Kunstner, Album samt Fade In / Fade Out (gemmes automatisk).\n"
+"• Vælg format under Numre → Outputformat (MP3 V0, MP3 320k, AAC, FLAC, WAV) og evt. Indlejr coverbillede.\n"
+"• Ved batch-behandling markeres flere 'OK'-filer til venstre med Mellemrum eller afkrydsningsfelter.\n"
+"• Tryk Alt+S (eller Opdel numre) og vælg destinationsmappen."
+
+msgid "4. Essential Keyboard Shortcuts"
+msgstr "4. Vigtige tastaturgenveje"
+
+msgid ""
+"• Tab / Shift+Tab — Switch focus between file list, tracklist, and ID3 fields\n"
+"• Enter — Open media in system player (left) or play selected track (right)\n"
+"• Space — Toggle batch selection (left) or Play / Pause track preview (right)\n"
+"• Esc — Stop preview and reset to track start, or return focus to lists\n"
+"• + / - / M — Adjust system master volume (±5%) and toggle Mute\n"
+"• F2 — Toggle Edit mode   |   [ / ] — Capture Start / End timestamp\n"
+"• Ctrl+O — Open folder   |   F5 / Ctrl+R — Reload   |   Ctrl+Alt+S — Settings"
+msgstr ""
+"• Tab / Shift+Tab — Skift fokus mellem filliste, sporliste og ID3-felter\n"
+"• Enter — Åbn medie i systemafspiller (venstre) eller afspil nummer (højre)\n"
+"• Space — Vælg til batch (venstre) eller Afspil / Pause (højre)\n"
+"• Esc — Stop afspilning og nulstil til start, eller vend tilbage til lister\n"
+"• + / - / M — Juster systemets masterlydstyrke (±5%) og slå Lydløs til/fra\n"
+"• F2 — Redigeringstilstand   |   [ / ] — Gem Start / Slut\n"
+"• Ctrl+O — Åbn mappe   |   F5 / Ctrl+R — Genindlæs   |   Ctrl+Alt+S — Indstillinger"
+
+msgid "_User Guide"
+msgstr "_Brugervejledning"

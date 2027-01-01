@@ -1,12 +1,11 @@
-import os
-import sys
+# st_settings.py
+
 import gi
 
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk
 
 from st_i18n import _, get_available_languages
-
 
 THUMB_MENU_ITEMS = [
     ("small", _("Small")),
@@ -16,85 +15,99 @@ THUMB_MENU_ITEMS = [
 ]
 
 
-class SettingsMenuButton(Gtk.MenuButton):
-    def __init__(self, config, on_thumb_size_changed_cb, on_restart_requested_cb):
-        super().__init__()
-        self.config = config
-        self.on_thumb_size_changed_cb = on_thumb_size_changed_cb
-        self.on_restart_requested_cb = on_restart_requested_cb
+def apply_gtk_theme(dark: bool) -> None:
+    """Enable or disable GTK dark theme preference on the fly."""
+    settings = Gtk.Settings.get_default()
+    if settings is not None:
+        settings.set_property("gtk-application-prefer-dark-theme", bool(dark))
 
-        self.set_relief(Gtk.ReliefStyle.NORMAL)
-        self.set_tooltip_text(_("Settings (Alt+P)"))
 
-        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
-        icon = Gtk.Image.new_from_icon_name(
-            "emblem-system-symbolic", Gtk.IconSize.BUTTON
+def build_settings_submenu(
+    config, on_thumb_size_changed_cb, on_restart_requested_cb
+) -> Gtk.Menu:
+    """Build the Settings submenu (Language, Media Icon Size, Dark Theme)."""
+    menu = Gtk.Menu()
+
+    # 1. Language submenu
+    lang_label = _("Language")
+    if lang_label != "Language":
+        lang_label = f"{lang_label} (Language)"
+    lang_item = Gtk.MenuItem(label=lang_label)
+    lang_sub = Gtk.Menu()
+    group_lang = None
+
+    for lang_code, lang_title in get_available_languages():
+        display_title = _("System Default") if lang_code == "system" else lang_title
+        r_item = Gtk.RadioMenuItem.new_with_label(group_lang, display_title)
+        if group_lang is None:
+            group_lang = r_item.get_group()
+        r_item.set_active(config.language == lang_code)
+        r_item.connect(
+            "toggled",
+            _on_lang_toggled,
+            config,
+            lang_code,
+            on_restart_requested_cb,
         )
-        lbl = Gtk.Label.new_with_mnemonic(_("_Settings"))
-        box.pack_start(icon, False, False, 0)
-        box.pack_start(lbl, False, False, 0)
-        self.add(box)
+        lang_sub.append(r_item)
 
-        self._build_menu()
+    lang_item.set_submenu(lang_sub)
+    menu.append(lang_item)
 
-    def _build_menu(self):
-        menu = Gtk.Menu()
+    # 2. Media Icon Size submenu
+    size_item = Gtk.MenuItem(label=_("Media Icon Size"))
+    size_sub = Gtk.Menu()
+    group_size = None
 
-        # 1. Подменю размера миниатюр медиафайлов
-        size_item = Gtk.MenuItem(label=_("Media Icon Size"))
-        size_sub = Gtk.Menu()
-        group_size = None
+    for size_id, title in THUMB_MENU_ITEMS:
+        r_item = Gtk.RadioMenuItem.new_with_label(group_size, title)
+        if group_size is None:
+            group_size = r_item.get_group()
+        r_item.set_active(config.thumb_size == size_id)
+        r_item.connect(
+            "toggled",
+            _on_size_toggled,
+            config,
+            size_id,
+            on_thumb_size_changed_cb,
+        )
+        size_sub.append(r_item)
 
-        for size_id, title in THUMB_MENU_ITEMS:
-            r_item = Gtk.RadioMenuItem.new_with_label(group_size, title)
-            if group_size is None:
-                group_size = r_item.get_group()
-            r_item.set_active(self.config.thumb_size == size_id)
-            r_item.connect("toggled", self._on_size_toggled, size_id)
-            size_sub.append(r_item)
+    size_item.set_submenu(size_sub)
+    menu.append(size_item)
 
-        size_item.set_submenu(size_sub)
-        menu.append(size_item)
+    menu.append(Gtk.SeparatorMenuItem())
 
-        # 2. Подменю выбора языка
-        lang_label = _("Language")
-        if lang_label != "Language":
-            lang_label = f"{lang_label} (Language)"
-        lang_item = Gtk.MenuItem(label=lang_label)
-        lang_sub = Gtk.Menu()
-        group_lang = None
+    # 3. Dark Theme toggle
+    dark_item = Gtk.CheckMenuItem.new_with_mnemonic(_("_Dark Theme"))
+    dark_item.set_active(getattr(config, "dark_theme", False))
+    dark_item.connect("toggled", _on_dark_theme_toggled, config)
+    menu.append(dark_item)
 
-        for lang_code, lang_title in get_available_languages():
-            display_title = _("System Default") if lang_code == "system" else lang_title
-            r_item = Gtk.RadioMenuItem.new_with_label(group_lang, display_title)
-            if group_lang is None:
-                group_lang = r_item.get_group()
-            r_item.set_active(self.config.language == lang_code)
-            r_item.connect("toggled", self._on_lang_toggled, lang_code)
-            lang_sub.append(r_item)
+    menu.show_all()
+    return menu
 
-        lang_item.set_submenu(lang_sub)
-        menu.append(lang_item)
 
-        menu.show_all()
-        self.set_popup(menu)
+def _on_size_toggled(radio_item, config, size_id, callback):
+    if not radio_item.get_active() or config.thumb_size == size_id:
+        return
+    config.thumb_size = size_id
+    config.save()
+    if callable(callback):
+        callback()
 
-    def _on_size_toggled(self, radio_item, size_id):
-        if not radio_item.get_active():
-            return
-        if self.config.thumb_size == size_id:
-            return
-        self.config.thumb_size = size_id
-        self.config.save()
-        if callable(self.on_thumb_size_changed_cb):
-            self.on_thumb_size_changed_cb()
 
-    def _on_lang_toggled(self, radio_item, lang_code):
-        if not radio_item.get_active():
-            return
-        if self.config.language == lang_code:
-            return
-        self.config.language = lang_code
-        self.config.save()
-        if callable(self.on_restart_requested_cb):
-            self.on_restart_requested_cb()
+def _on_lang_toggled(radio_item, config, lang_code, callback):
+    if not radio_item.get_active() or config.language == lang_code:
+        return
+    config.language = lang_code
+    config.save()
+    if callable(callback):
+        callback()
+
+
+def _on_dark_theme_toggled(check_item, config):
+    is_dark = check_item.get_active()
+    config.dark_theme = is_dark
+    config.save()
+    apply_gtk_theme(is_dark)

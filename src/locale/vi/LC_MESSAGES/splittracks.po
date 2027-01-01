@@ -11,66 +11,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/splittracks.py:148
-msgid "OK"
-msgstr "OK"
-
-#: src/splittracks.py:167
-msgid "Splitting Tracks"
-msgstr "Đang tách bài hát"
-
-#: src/splittracks.py:183
-msgid "Preparing..."
-msgstr "Đang chuẩn bị..."
-
 #: src/splittracks.py:198 src/splittracks.py:1622
 msgid "_Cancel"
 msgstr "_Hủy"
 
-#: src/splittracks.py:236
-msgid "Cancelling after current track..."
-msgstr "Đang hủy sau bài hát hiện tại..."
-
 #: src/splittracks.py:598
 msgid "Select F_older"
-msgstr "Chọn thư _mục"
-
-#: src/splittracks.py:603
-msgid "Select working folder (Alt+O / Ctrl+O)"
-msgstr "Chọn thư mục làm việc (Alt+O / Ctrl+O)"
-
-#: src/splittracks.py:611
-msgid "Refresh file list (F5 / Alt+R / Ctrl+R)"
-msgstr "Làm mới danh sách tệp (F5 / Alt+R / Ctrl+R)"
+msgstr "Chọn thư mục (_O)"
 
 #: src/splittracks.py:621
 msgid "No working folder selected"
 msgstr "Chưa chọn thư mục làm việc"
 
-#: src/splittracks.py:623
-msgid "Working folder path (press Enter to open)"
-msgstr "Đường dẫn thư mục làm việc (nhấn Enter để mở)"
-
-#: src/splittracks.py:643
-msgid "Exit"
-msgstr "Thoát"
-
-#: src/splittracks.py:644
-msgid "Exit application (Ctrl+Q / Ctrl+W)"
-msgstr "Thoát ứng dụng (Ctrl+Q / Ctrl+W)"
-
 #: src/splittracks.py:648
 msgid "_About"
-msgstr "_Giới thiệu"
-
-#: src/splittracks.py:680
-#, fuzzy
-msgid "Double-click or press Enter to play track via ffplay (Tab to switch lists)"
-msgstr "Nhấp đúp hoặc nhấn Enter để phát qua ffplay (Tab để chuyển danh sách)"
-
-#: src/splittracks.py:696
-msgid "Select / deselect all ready tracks"
-msgstr "Chọn / bỏ chọn tất cả bài hát sẵn sàng"
+msgstr "Giới thiệu (_A)"
 
 #: src/splittracks.py:702
 msgid "Tracks"
@@ -82,51 +37,23 @@ msgstr "Đa phương tiện"
 
 #: src/splittracks.py:731
 msgid "_New .tracks from Clipboard"
-msgstr "Tạo .tracks _mới từ khay nhớ tạm"
-
-#: src/splittracks.py:733
-msgid "Parse timestamps from copied YouTube description (Alt+N)"
-msgstr "Trích xuất mốc thời gian từ mô tả YouTube đã sao chép (Alt+N)"
-
-#: src/splittracks.py:739
-msgid "_Clear"
-msgstr "_Xóa"
-
-#: src/splittracks.py:741
-msgid "Delete the tracklist file for the selected media (Alt+C)"
-msgstr "Xóa tệp danh sách bài hát cho tệp đã chọn (Alt+C)"
+msgstr "Tạo .tracks từ khay nhớ tạm (_N)"
 
 #: src/splittracks.py:761
 msgid "Ar_tist:"
-msgstr "_Nghệ sĩ:"
-
-#: src/splittracks.py:765
-msgid "Default Artist ID3 tag (Alt+T, Esc to return to lists)"
-msgstr "Thẻ ID3 nghệ sĩ mặc định (Alt+T, Esc để quay lại danh sách)"
+msgstr "Nghệ sĩ (_R):"
 
 #: src/splittracks.py:773
 msgid "A_lbum:"
-msgstr "A_lbum:"
-
-#: src/splittracks.py:777
-msgid "Album ID3 tag and output subfolder name (Alt+L, Esc to return to lists)"
-msgstr "Thẻ ID3 Album và tên thư mục con xuất (Alt+L, Esc để quay lại danh sách)"
+msgstr "Album (_L):"
 
 #: src/splittracks.py:786
 msgid "Fade _In (sec):"
-msgstr "Rõ _dần (giây):"
-
-#: src/splittracks.py:791
-msgid "Fade-in duration in seconds (Alt+I, digits or +/-, Esc to return)"
-msgstr "Thời lượng rõ dần tính bằng giây (Alt+I, số hoặc +/-, Esc để quay lại)"
+msgstr "Rõ dần (_I) (giây):"
 
 #: src/splittracks.py:798
 msgid "Fade O_ut (sec):"
-msgstr "Mờ _dần (giây):"
-
-#: src/splittracks.py:803
-msgid "Fade-out duration in seconds (Alt+U, digits or +/-, Esc to return)"
-msgstr "Thời lượng mờ dần tính bằng giây (Alt+U, số hoặc +/-, Esc để quay lại)"
+msgstr "Mờ dần (_U) (giây):"
 
 #: src/splittracks.py:826
 msgid "#"
@@ -147,43 +74,6 @@ msgstr "Nghệ sĩ"
 #: src/splittracks.py:826
 msgid "Title"
 msgstr "Tiêu đề"
-
-#: src/splittracks.py:858
-msgid "Extract and tag MP3 tracks (Alt+S)"
-msgstr "Trích xuất và gắn thẻ các bài MP3 (Alt+S)"
-
-#: src/splittracks.py:903
-#, python-brace-format
-msgid "_Split Selected ({count})..."
-msgstr "_Tách mục đã chọn ({count})..."
-
-#: src/splittracks.py:917
-msgid "Built:"
-msgstr "Ngày tạo:"
-
-#: src/splittracks.py:918
-#, fuzzy
-msgid "Split media mixes into tagged MP3 tracks"
-msgstr "Tách bản phối đa phương tiện thành các bài MP3 có gắn thẻ"
-
-#: src/splittracks.py:937
-#, fuzzy
-msgid ""
-"Requires a matching '<media_name>.tracks' file next to the media file (or "
-"created from clipboard)."
-msgstr ""
-"Tách bản phối đa phương tiện thành các bài MP3 có gắn thẻ.\n"
-"\n"
-"Yêu cầu tệp '<media_name>.tracks' tương ứng nằm cạnh tệp đa phương tiện "
-"(hoặc tạo từ khay nhớ tạm).\n"
-"\n"
-"Ví dụ định dạng:\n"
-"00:00:00 00:05:12 Tên bài hát\n"
-"00:05:12 00:10:45 Nghệ sĩ - Tên bài hát"
-
-#: src/splittracks.py:945
-msgid "Format example:"
-msgstr "Ví dụ định dạng:"
 
 #: src/splittracks.py:965
 msgid "Select Working Folder"
@@ -283,10 +173,6 @@ msgstr "_Xóa"
 msgid "Error"
 msgstr "Lỗi"
 
-#: src/splittracks.py:1268 src/splittracks.py:1333 src/splittracks.py:1349
-msgid "Preview Error"
-msgstr "Lỗi nghe thử"
-
 #: src/splittracks.py:1420
 msgid "Select Root Output Folder"
 msgstr "Chọn thư mục đầu ra gốc"
@@ -298,25 +184,6 @@ msgstr "Lưu tại đây"
 #: src/splittracks.py:1462
 msgid "Output Folders Already Exist"
 msgstr "Thư mục đầu ra đã tồn tại"
-
-#: src/splittracks.py:1464
-#, python-brace-format
-msgid ""
-"The following output directories already exist:\n"
-"\n"
-"{paths}\n"
-"\n"
-"Existing MP3 files inside may be overwritten.\n"
-"\n"
-"Continue?"
-msgstr ""
-"Các thư mục đầu ra sau đây đã tồn tại:\n"
-"\n"
-"{paths}\n"
-"\n"
-"Các tệp MP3 hiện có bên trong có thể bị ghi đè.\n"
-"\n"
-"Tiếp tục?"
 
 #: src/splittracks.py:1467
 msgid "_Continue"
@@ -419,13 +286,9 @@ msgstr "Lớn"
 msgid "Huge"
 msgstr "Rất lớn"
 
-#: src/st_settings.py:27
-msgid "Settings (Alt+P)"
-msgstr "Cài đặt (Alt+P)"
-
 #: src/st_settings.py:31
 msgid "_Settings"
-msgstr "_Cài đặt"
+msgstr "Cài đặt (_S)"
 
 #: src/st_settings.py:42
 msgid "Media Icon Size"
@@ -439,44 +302,210 @@ msgstr "Ngôn ngữ"
 msgid "System Default"
 msgstr "Mặc định hệ thống"
 
-msgid "Stop (Esc)"
-msgstr "Dừng (Esc)"
-
-msgid "Play / Pause (Space)"
-msgstr "Phát / Tạm dừng (Phím cách)"
-
-msgid "Seek: drag slider, Left/Right (±5s), Ctrl+Home / Ctrl+End"
-msgstr "Tua: thanh trượt, Trái/Phải (±5 giây), Ctrl+Home / Ctrl+End"
-
-msgid "About SplitTracks (F1 / Alt+A)"
-msgstr "Giới thiệu về SplitTracks (F1 / Alt+A)"
-
 msgid "Files in Directory"
 msgstr "Tệp trong thư mục"
 
 msgid "Tracklist & ID3 Tags"
 msgstr "Danh sách bài hát & thẻ ID3"
 
-msgid "Set Start from current player position ([)"
+msgid "_Split Tracks"
+msgstr "Tách các bản nhạc (_S)"
+
+msgid "E_xit"
+msgstr "Thoát (_X)"
+
+msgid "_File"
+msgstr "Tệp (_F)"
+
+msgid "_Open folder"
+msgstr "Mở thư mục (_O)"
+
+msgid "_Play"
+msgstr "Phát (_P)"
+
+msgid "Pa_use / Stop"
+msgstr "Tạm dừng / Dừng (_U)"
+
+msgid "_Tracks"
+msgstr "Bản nhạc (_T)"
+
+msgid "_Remove tracklist"
+msgstr "Xóa danh sách bài (_R)"
+
+msgid "_Activate tracks time editing"
+msgstr "Kích hoạt chỉnh sửa thời gian (_A)"
+
+msgid "_Help"
+msgstr "Trợ giúp (_H)"
+
+msgid "Reload directory (F5)"
+msgstr "Tải lại thư mục (F5)"
+
+msgid "Split media mixes into tagged MP3 tracks"
 msgstr ""
 
-msgid "Set End from current player position (])"
+msgid "Requires a matching '<media_name>.tracks' file next to the media file (or created from clipboard)."
 msgstr ""
+
+msgid "Cancelling after current track..."
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Built:"
+msgstr ""
+
+msgid "Splitting Tracks"
+msgstr ""
+
+msgid "Preparing..."
+msgstr ""
+
+msgid "Format example:"
+msgstr ""
+
+msgid "_Edit"
+msgstr "Chỉnh sửa (_E)"
 
 msgid "Start:"
-msgstr "Bắt đầu:"
+msgstr ""
 
 msgid "End:"
-msgstr "Kết thúc:"
+msgstr ""
 
-msgid "Track start time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
-msgstr "Bắt đầu bài (HH:MM:SS, +/- 1s, Enter để áp dụng, Esc để hủy)"
+msgid "Preview Error"
+msgstr ""
 
-msgid "Track end time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
-msgstr "Kết thúc bài (HH:MM:SS, +/- 1s, Enter để áp dụng, Esc để hủy)"
+msgid ""
+"The following output directories already exist:\n"
+"\n"
+"{paths}\n"
+"\n"
+"Existing audio files inside may be overwritten.\n"
+"\n"
+"Continue?"
+msgstr ""
 
-msgid "Continuous playback (on) / Pause at track end to check transition (off) (Alt+M)"
-msgstr "Phát liên tục (bật) / Tạm dừng cuối bài để kiểm tra chuyển đoạn (tắt) (Alt+M)"
+msgid "Unknown format"
+msgstr "Định dạng không xác định"
 
-msgid "_Split Tracks"
-msgstr "_Tách bài"
+msgid "Output _Format"
+msgstr "Định dạng xuất (_F)"
+
+msgid "Embed _Cover Art"
+msgstr "Nhúng ảnh bìa (_C)"
+
+msgid "No media selected"
+msgstr "Chưa chọn tệp đa phương tiện"
+
+msgid "Cover Art"
+msgstr "Ảnh bìa"
+
+msgid "Target format:"
+msgstr "Định dạng đích:"
+
+msgid "Analyzing media..."
+msgstr "Đang phân tích tệp..."
+
+msgid "_Split Selected [{count}]"
+msgstr "Tách mục đã chọn [{count}] (_S)"
+
+msgid "_Volume"
+msgstr "Âm lượng (_V)"
+
+msgid "Volume _Up"
+msgstr "Tăng âm lượng (_U)"
+
+msgid "Volume _Down"
+msgstr "Giảm âm lượng (_D)"
+
+msgid "_Mute"
+msgstr "Tắt tiếng (_M)"
+
+msgid "Mute"
+msgstr "Tắt tiếng"
+
+msgid "On"
+msgstr "Bật"
+
+msgid "Volume"
+msgstr "Âm lượng"
+
+msgid "_Dark Theme"
+msgstr "Giao diện tối (_D)"
+
+msgid "_Close"
+msgstr "Đóng (_C)"
+
+msgid "SplitTracks — User Guide"
+msgstr "SplitTracks — Hướng dẫn sử dụng"
+
+msgid "1. Overview & Preparing a Tracklist"
+msgstr "1. Tổng quan & Chuẩn bị danh sách bài"
+
+msgid ""
+"SplitTracks splits long audio and video mixes into individual tagged audio tracks.\n"
+"• Select a working folder via File → Open folder (Ctrl+O) or paste a path into the top bar.\n"
+"• Copy a tracklist with timestamps from a video description and run Tracks → New .tracks from Clipboard.\n"
+"• Ready media files are marked with 'OK' in the left list."
+msgstr ""
+"SplitTracks tách các bản phối âm thanh và video dài thành từng bản nhạc riêng lẻ có gắn thẻ.\n"
+"• Chọn thư mục làm việc qua Tệp → Mở thư mục (Ctrl+O) hoặc dán đường dẫn vào thanh trên cùng.\n"
+"• Sao chép danh sách bài kèm mốc thời gian và chọn Bản nhạc → Tạo .tracks từ khay nhớ tạm.\n"
+"• Các tệp sẵn sàng được đánh dấu 'OK' ở danh sách bên trái."
+
+msgid "2. Step-by-Step Track Boundary Editing"
+msgstr "2. Chỉnh sửa ranh giới bài hát từng bước"
+
+msgid ""
+"• Select a track in the right list and press Enter (or double-click) to start playback.\n"
+"• Press F2 (or click Edit) to enable track boundary editing.\n"
+"• Seek to the exact track start using Left / Right arrows (±5s) or the seek bar, then press '[' to capture the Start time.\n"
+"• Seek to the track end and press ']' to capture the End time.\n"
+"• You can also fine-tune Start / End manually using the '-' / '+' buttons or typing HH:MM:SS.\n"
+"• Every change is saved automatically to the .tracks file (a .bak backup is created once per session)."
+msgstr ""
+"• Chọn bài hát ở danh sách bên phải và nhấn Enter (hoặc nhấp đúp) để phát.\n"
+"• Nhấn F2 (hoặc nhấp Chỉnh sửa) để bật chỉnh sửa ranh giới bài hát.\n"
+"• Tua đến đầu bài bằng mũi tên Trái / Phải (±5s) hoặc thanh trượt, rồi nhấn '[' để lấy mốc Bắt đầu.\n"
+"• Tua đến cuối bài và nhấn ']' để lấy mốc Kết thúc.\n"
+"• Bạn cũng có thể chỉnh thủ công bằng nút '-' / '+' hoặc nhập HH:MM:SS.\n"
+"• Mọi thay đổi được tự động lưu vào tệp .tracks (tạo bản sao lưu .bak mỗi phiên)."
+
+msgid "3. Tags, Output Format & Splitting"
+msgstr "3. Thẻ ID3, định dạng xuất & Tách bài"
+
+msgid ""
+"• Fill in Artist, Album, and Fade In / Fade Out durations (saved automatically).\n"
+"• Choose the target codec via Tracks → Output Format (MP3 V0, MP3 320k, AAC, FLAC, or WAV) and toggle Embed Cover Art.\n"
+"• For batch processing, mark multiple 'OK' files in the left list using Space or checkboxes.\n"
+"• Press Alt+S (or click Split Tracks) and choose the destination folder."
+msgstr ""
+"• Điền Nghệ sĩ, Album và thời lượng Rõ dần / Mờ dần (tự động lưu).\n"
+"• Chọn định dạng qua Bản nhạc → Định dạng xuất (MP3 V0, MP3 320k, AAC, FLAC, WAV) và Nhúng ảnh bìa.\n"
+"• Để tách hàng loạt, đánh dấu nhiều tệp 'OK' ở danh sách trái bằng phím Space hoặc hộp kiểm.\n"
+"• Nhấn Alt+S (hoặc Tách các bản nhạc) và chọn thư mục lưu."
+
+msgid "4. Essential Keyboard Shortcuts"
+msgstr "4. Phím tắt cơ bản"
+
+msgid ""
+"• Tab / Shift+Tab — Switch focus between file list, tracklist, and ID3 fields\n"
+"• Enter — Open media in system player (left) or play selected track (right)\n"
+"• Space — Toggle batch selection (left) or Play / Pause track preview (right)\n"
+"• Esc — Stop preview and reset to track start, or return focus to lists\n"
+"• + / - / M — Adjust system master volume (±5%) and toggle Mute\n"
+"• F2 — Toggle Edit mode   |   [ / ] — Capture Start / End timestamp\n"
+"• Ctrl+O — Open folder   |   F5 / Ctrl+R — Reload   |   Ctrl+Alt+S — Settings"
+msgstr ""
+"• Tab / Shift+Tab — Chuyển tiêu điểm giữa danh sách tệp, danh sách bài và các trường ID3\n"
+"• Enter — Mở tệp bằng trình phát hệ thống (trái) hoặc phát bài đã chọn (phải)\n"
+"• Space — Đánh dấu tách hàng loạt (trái) hoặc Phát / Tạm dừng nghe thử (phải)\n"
+"• Esc — Dừng nghe thử và về đầu bài, hoặc đưa tiêu điểm về danh sách\n"
+"• + / - / M — Điều chỉnh âm lượng chính hệ thống (±5%) và Tắt tiếng\n"
+"• F2 — Bật/tắt chế độ Chỉnh sửa   |   [ / ] — Lấy mốc Bắt đầu / Kết thúc\n"
+"• Ctrl+O — Mở thư mục   |   F5 / Ctrl+R — Tải lại   |   Ctrl+Alt+S — Cài đặt"
+
+msgid "_User Guide"
+msgstr "Hướng dẫn sử dụng (_U)"

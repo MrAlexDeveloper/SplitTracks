@@ -1,0 +1,22 @@
+python3 scripts/set_i18n.py '{
+  "_Edit": {
+    "de": "_Bearbeiten",
+    "es": "_Editar",
+    "it": "_Modifica",
+    "da": "_Rediger",
+    "zh_CN": "编辑 (_E)",
+    "ar": "_تعديل",
+    "vi": "_Sửa"
+  }
+}'
+
+python3 -c '
+import glob, sys
+sys.path.insert(0, "scripts")
+from set_i18n import parse_po_entries
+for p in sorted(glob.glob("src/locale/*/LC_MESSAGES/*.po")):
+    for k, (_, _, v) in parse_po_entries(open(p, encoding="utf-8").read()).items():
+        if k and not v:
+            print(f"{p}: {k!r}")
+'
+

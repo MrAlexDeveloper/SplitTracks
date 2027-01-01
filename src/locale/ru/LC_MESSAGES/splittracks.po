@@ -11,65 +11,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/splittracks.py:148
-msgid "OK"
-msgstr "ОК"
-
-#: src/splittracks.py:167
-msgid "Splitting Tracks"
-msgstr "Разделение треков"
-
-#: src/splittracks.py:183
-msgid "Preparing..."
-msgstr "Подготовка..."
-
 #: src/splittracks.py:198 src/splittracks.py:1622
 msgid "_Cancel"
 msgstr "_Отмена"
-
-#: src/splittracks.py:236
-msgid "Cancelling after current track..."
-msgstr "Отмена после завершения текущего трека..."
 
 #: src/splittracks.py:598
 msgid "Select F_older"
 msgstr "Выбрать _папку"
 
-#: src/splittracks.py:603
-msgid "Select working folder (Alt+O / Ctrl+O)"
-msgstr "Выбрать рабочую папку (Alt+O / Ctrl+O)"
-
-#: src/splittracks.py:611
-msgid "Refresh file list (F5 / Alt+R / Ctrl+R)"
-msgstr "Обновить список файлов (F5 / Alt+R / Ctrl+R)"
-
 #: src/splittracks.py:621
 msgid "No working folder selected"
 msgstr "Рабочая папка не выбрана"
 
-#: src/splittracks.py:623
-msgid "Working folder path (press Enter to open)"
-msgstr "Путь к рабочей папке (нажмите Enter для перехода)"
-
-#: src/splittracks.py:643
-msgid "Exit"
-msgstr "Выход"
-
-#: src/splittracks.py:644
-msgid "Exit application (Ctrl+Q / Ctrl+W)"
-msgstr "Выйти из приложения (Ctrl+Q / Ctrl+W)"
-
 #: src/splittracks.py:648
 msgid "_About"
 msgstr "_О программе"
-
-#: src/splittracks.py:680
-msgid "Double-click or press Enter to play track via ffplay (Tab to switch lists)"
-msgstr "Двойной клик или Enter для воспроизведения через ffplay (Tab — сменить список)"
-
-#: src/splittracks.py:696
-msgid "Select / deselect all ready tracks"
-msgstr "Выбрать / снять выделение со всех готовых файлов"
 
 #: src/splittracks.py:702
 msgid "Tracks"
@@ -83,49 +39,21 @@ msgstr "Медиафайл"
 msgid "_New .tracks from Clipboard"
 msgstr "_Создать .tracks из буфера"
 
-#: src/splittracks.py:733
-msgid "Parse timestamps from copied YouTube description (Alt+N)"
-msgstr "Извлечь таймкоды из скопированного описания YouTube (Alt+N)"
-
-#: src/splittracks.py:739
-msgid "_Clear"
-msgstr "О_чистить"
-
-#: src/splittracks.py:741
-msgid "Delete the tracklist file for the selected media (Alt+C)"
-msgstr "Удалить файл списка треков для выбранного медиафайла (Alt+C)"
-
 #: src/splittracks.py:761
 msgid "Ar_tist:"
 msgstr "_Исполнитель:"
-
-#: src/splittracks.py:765
-msgid "Default Artist ID3 tag (Alt+T, Esc to return to lists)"
-msgstr "ID3-тег исполнителя по умолчанию (Alt+T, Esc — вернуться к спискам)"
 
 #: src/splittracks.py:773
 msgid "A_lbum:"
 msgstr "А_льбом:"
 
-#: src/splittracks.py:777
-msgid "Album ID3 tag and output subfolder name (Alt+L, Esc to return to lists)"
-msgstr "ID3-тег альбома и имя выходной подпапки (Alt+L, Esc — вернуться к спискам)"
-
 #: src/splittracks.py:786
 msgid "Fade _In (sec):"
 msgstr "_Нарастание (сек):"
 
-#: src/splittracks.py:791
-msgid "Fade-in duration in seconds (Alt+I, digits or +/-, Esc to return)"
-msgstr "Длительность нарастания в секундах (Alt+I, цифры или +/-, Esc — вернуться)"
-
 #: src/splittracks.py:798
 msgid "Fade O_ut (sec):"
 msgstr "_Затухание (сек):"
-
-#: src/splittracks.py:803
-msgid "Fade-out duration in seconds (Alt+U, digits or +/-, Esc to return)"
-msgstr "Длительность затухания в секундах (Alt+U, цифры или +/-, Esc — вернуться)"
 
 #: src/splittracks.py:826
 msgid "#"
@@ -146,35 +74,6 @@ msgstr "Исполнитель"
 #: src/splittracks.py:826
 msgid "Title"
 msgstr "Название"
-
-#: src/splittracks.py:858
-msgid "Extract and tag MP3 tracks (Alt+S)"
-msgstr "Извлечь MP3-треки и записать ID3-теги (Alt+S)"
-
-#: src/splittracks.py:903
-#, python-brace-format
-msgid "_Split Selected ({count})..."
-msgstr "_Разделить выбранные ({count})..."
-
-#: src/splittracks.py:917
-msgid "Built:"
-msgstr "Сборка:"
-
-#: src/splittracks.py:918
-msgid "Split media mixes into tagged MP3 tracks"
-msgstr "Нарезка длинных медиамиксов на отдельные MP3-треки с ID3-тегами"
-
-#: src/splittracks.py:937
-msgid ""
-"Requires a matching '<media_name>.tracks' file next to the media file (or "
-"created from clipboard)."
-msgstr ""
-"Для работы требуется одноимённый файл '<имя_медиафайла>.tracks' рядом с "
-"медиафайлом (можно создать из буфера обмена)."
-
-#: src/splittracks.py:945
-msgid "Format example:"
-msgstr "Пример формата:"
 
 #: src/splittracks.py:965
 msgid "Select Working Folder"
@@ -274,10 +173,6 @@ msgstr "_Удалить"
 msgid "Error"
 msgstr "Ошибка"
 
-#: src/splittracks.py:1268 src/splittracks.py:1333 src/splittracks.py:1349
-msgid "Preview Error"
-msgstr "Ошибка прослушивания"
-
 #: src/splittracks.py:1420
 msgid "Select Root Output Folder"
 msgstr "Выберите корневую папку для сохранения"
@@ -289,25 +184,6 @@ msgstr "Сохранить сюда"
 #: src/splittracks.py:1462
 msgid "Output Folders Already Exist"
 msgstr "Выходные папки уже существуют"
-
-#: src/splittracks.py:1464
-#, python-brace-format
-msgid ""
-"The following output directories already exist:\n"
-"\n"
-"{paths}\n"
-"\n"
-"Existing MP3 files inside may be overwritten.\n"
-"\n"
-"Continue?"
-msgstr ""
-"Следующие выходные каталоги уже существуют:\n"
-"\n"
-"{paths}\n"
-"\n"
-"Существующие MP3-файлы внутри могут быть перезаписаны.\n"
-"\n"
-"Продолжить?"
 
 #: src/splittracks.py:1467
 msgid "_Continue"
@@ -410,10 +286,6 @@ msgstr "Большой"
 msgid "Huge"
 msgstr "Огромный"
 
-#: src/st_settings.py:27
-msgid "Settings (Alt+P)"
-msgstr "Настройки (Alt+P)"
-
 #: src/st_settings.py:31
 msgid "_Settings"
 msgstr "_Настройки"
@@ -430,44 +302,210 @@ msgstr "Язык"
 msgid "System Default"
 msgstr "По умолчанию (системный)"
 
-msgid "Stop (Esc)"
-msgstr "Стоп (Esc)"
-
-msgid "Play / Pause (Space)"
-msgstr "Воспроизведение / Пауза (Пробел)"
-
-msgid "Seek: drag slider, Left/Right (±5s), Ctrl+Home / Ctrl+End"
-msgstr "Перемотка: ползунок, Влево/Вправо (±5с), Ctrl+Home / Ctrl+End"
-
-msgid "About SplitTracks (F1 / Alt+A)"
-msgstr "О программе SplitTracks (F1 / Alt+A)"
-
 msgid "Files in Directory"
 msgstr "Файлы в каталоге"
 
 msgid "Tracklist & ID3 Tags"
 msgstr "Список треков и ID3-теги"
 
-msgid "Set Start from current player position ([)"
+msgid "_Split Tracks"
+msgstr "_Разделить треки"
+
+msgid "E_xit"
+msgstr "Вы_ход"
+
+msgid "_File"
+msgstr "_Файл"
+
+msgid "_Open folder"
+msgstr "_Открыть папку"
+
+msgid "_Play"
+msgstr "_Воспроизвести"
+
+msgid "Pa_use / Stop"
+msgstr "Па_уза / Стоп"
+
+msgid "_Tracks"
+msgstr "_Треки"
+
+msgid "_Remove tracklist"
+msgstr "_Удалить треклист"
+
+msgid "_Activate tracks time editing"
+msgstr "_Редактирование времени треков"
+
+msgid "_Help"
+msgstr "_Справка"
+
+msgid "Reload directory (F5)"
+msgstr "Обновить папку (F5)"
+
+msgid "Split media mixes into tagged MP3 tracks"
 msgstr ""
 
-msgid "Set End from current player position (])"
+msgid "Requires a matching '<media_name>.tracks' file next to the media file (or created from clipboard)."
+msgstr ""
+
+msgid "Cancelling after current track..."
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Built:"
+msgstr ""
+
+msgid "Splitting Tracks"
+msgstr ""
+
+msgid "Preparing..."
+msgstr ""
+
+msgid "Format example:"
+msgstr ""
+
+msgid "_Edit"
 msgstr ""
 
 msgid "Start:"
-msgstr "Начало:"
+msgstr ""
 
 msgid "End:"
-msgstr "Конец:"
+msgstr ""
 
-msgid "Track start time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
-msgstr "Начало трека (ЧЧ:ММ:СС, +/- 1с, Enter — применить, Esc — отмена)"
+msgid "Preview Error"
+msgstr ""
 
-msgid "Track end time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
-msgstr "Конец трека (ЧЧ:ММ:СС, +/- 1с, Enter — применить, Esc — отмена)"
+msgid ""
+"The following output directories already exist:\n"
+"\n"
+"{paths}\n"
+"\n"
+"Existing audio files inside may be overwritten.\n"
+"\n"
+"Continue?"
+msgstr ""
 
-msgid "Continuous playback (on) / Pause at track end to check transition (off) (Alt+M)"
-msgstr "Непрерывное воспроизведение (вкл) / Пауза в конце трека для проверки стыка (выкл) (Alt+M)"
+msgid "Unknown format"
+msgstr "Неизвестный формат"
 
-msgid "_Split Tracks"
-msgstr "_Разделить треки"
+msgid "Output _Format"
+msgstr "_Формат вывода"
+
+msgid "Embed _Cover Art"
+msgstr "Встраивать _обложку"
+
+msgid "No media selected"
+msgstr "Медиафайл не выбран"
+
+msgid "Cover Art"
+msgstr "Обложка"
+
+msgid "Target format:"
+msgstr "Формат вывода:"
+
+msgid "Analyzing media..."
+msgstr "Анализ медиафайла..."
+
+msgid "_Split Selected [{count}]"
+msgstr "Ра_зделить выбранные [{count}]"
+
+msgid "_Volume"
+msgstr "_Громкость"
+
+msgid "Volume _Up"
+msgstr "_Увеличить громкость"
+
+msgid "Volume _Down"
+msgstr "У_меньшить громкость"
+
+msgid "_Mute"
+msgstr "_Без звука"
+
+msgid "Mute"
+msgstr "Без звука"
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Volume"
+msgstr "Громкость"
+
+msgid "_Dark Theme"
+msgstr "_Тёмная тема"
+
+msgid "_Close"
+msgstr "_Закрыть"
+
+msgid "SplitTracks — User Guide"
+msgstr "SplitTracks — Руководство пользователя"
+
+msgid "1. Overview & Preparing a Tracklist"
+msgstr "1. Назначение и подготовка треклиста"
+
+msgid ""
+"SplitTracks splits long audio and video mixes into individual tagged audio tracks.\n"
+"• Select a working folder via File → Open folder (Ctrl+O) or paste a path into the top bar.\n"
+"• Copy a tracklist with timestamps from a video description and run Tracks → New .tracks from Clipboard.\n"
+"• Ready media files are marked with 'OK' in the left list."
+msgstr ""
+"SplitTracks разделяет длинные аудио- и видеомиксы на отдельные треки с ID3-тегами.\n"
+"• Выберите рабочую папку через Файл → Открыть папку (Ctrl+O) или вставьте путь в верхнюю строку.\n"
+"• Скопируйте треклист с таймкодами из описания видео и выберите Треки → Создать .tracks из буфера.\n"
+"• Готовые к нарезке медиафайлы отмечены статусом «OK» в левом списке."
+
+msgid "2. Step-by-Step Track Boundary Editing"
+msgstr "2. Пошаговое редактирование границ треков"
+
+msgid ""
+"• Select a track in the right list and press Enter (or double-click) to start playback.\n"
+"• Press F2 (or click Edit) to enable track boundary editing.\n"
+"• Seek to the exact track start using Left / Right arrows (±5s) or the seek bar, then press '[' to capture the Start time.\n"
+"• Seek to the track end and press ']' to capture the End time.\n"
+"• You can also fine-tune Start / End manually using the '-' / '+' buttons or typing HH:MM:SS.\n"
+"• Every change is saved automatically to the .tracks file (a .bak backup is created once per session)."
+msgstr ""
+"• Выберите трек в правом списке и нажмите Enter (или двойной клик), чтобы запустить воспроизведение.\n"
+"• Нажмите F2 (или кнопку Редактировать), чтобы включить редактирование границ.\n"
+"• Перемотайте к началу трека стрелками Влево / Вправо (±5 с) или ползунком и нажмите «[», чтобы зафиксировать Начало.\n"
+"• Перемотайте к концу трека и нажмите «]», чтобы зафиксировать Конец.\n"
+"• Вы также можете подстроить Начало / Конец вручную кнопками «-» / «+» или вводом ЧЧ:ММ:СС.\n"
+"• Все изменения автоматически сохраняются в файл .tracks (один раз за сессию создаётся резервная копия .bak)."
+
+msgid "3. Tags, Output Format & Splitting"
+msgstr "3. Теги, формат вывода и нарезка"
+
+msgid ""
+"• Fill in Artist, Album, and Fade In / Fade Out durations (saved automatically).\n"
+"• Choose the target codec via Tracks → Output Format (MP3 V0, MP3 320k, AAC, FLAC, or WAV) and toggle Embed Cover Art.\n"
+"• For batch processing, mark multiple 'OK' files in the left list using Space or checkboxes.\n"
+"• Press Alt+S (or click Split Tracks) and choose the destination folder."
+msgstr ""
+"• Заполните поля Исполнитель, Альбом и длительность Нарастания / Затухания (сохраняются автоматически).\n"
+"• Выберите целевой кодек в меню Треки → Формат вывода (MP3 V0, MP3 320k, AAC, FLAC или WAV) и при необходимости встраивание обложки.\n"
+"• Для пакетной нарезки отметьте несколько файлов «OK» в левом списке клавишей Space или галочками.\n"
+"• Нажмите Alt+S (или кнопку Разделить треки) и выберите папку для сохранения."
+
+msgid "4. Essential Keyboard Shortcuts"
+msgstr "4. Основные горячие клавиши"
+
+msgid ""
+"• Tab / Shift+Tab — Switch focus between file list, tracklist, and ID3 fields\n"
+"• Enter — Open media in system player (left) or play selected track (right)\n"
+"• Space — Toggle batch selection (left) or Play / Pause track preview (right)\n"
+"• Esc — Stop preview and reset to track start, or return focus to lists\n"
+"• + / - / M — Adjust system master volume (±5%) and toggle Mute\n"
+"• F2 — Toggle Edit mode   |   [ / ] — Capture Start / End timestamp\n"
+"• Ctrl+O — Open folder   |   F5 / Ctrl+R — Reload   |   Ctrl+Alt+S — Settings"
+msgstr ""
+"• Tab / Shift+Tab — переключение фокуса между списком файлов, треклистом и полями ID3\n"
+"• Enter — открыть медиафайл в системном плеере (слева) или запустить трек (справа)\n"
+"• Space — отметить файл для пакетной нарезки (слева) или Пауза / Пуск трека (справа)\n"
+"• Esc — остановить прослушивание и сбросить в начало трека, либо вернуть фокус в список\n"
+"• + / - / M — регулировка системной мастер-громкости (±5%) и Без звука (Mute)\n"
+"• F2 — режим редактирования   |   [ / ] — захват Начала / Конца трека\n"
+"• Ctrl+O — открыть папку   |   F5 / Ctrl+R — обновить   |   Ctrl+Alt+S — настройки"
+
+msgid "_User Guide"
+msgstr "_Руководство пользователя"

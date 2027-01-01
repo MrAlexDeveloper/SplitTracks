@@ -11,66 +11,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/splittracks.py:148
-msgid "OK"
-msgstr "Aceptar"
-
-#: src/splittracks.py:167
-msgid "Splitting Tracks"
-msgstr "Dividiendo pistas"
-
-#: src/splittracks.py:183
-msgid "Preparing..."
-msgstr "Preparando..."
-
 #: src/splittracks.py:198 src/splittracks.py:1622
 msgid "_Cancel"
 msgstr "_Cancelar"
-
-#: src/splittracks.py:236
-msgid "Cancelling after current track..."
-msgstr "Cancelando después de la pista actual..."
 
 #: src/splittracks.py:598
 msgid "Select F_older"
 msgstr "Seleccionar _carpeta"
 
-#: src/splittracks.py:603
-msgid "Select working folder (Alt+O / Ctrl+O)"
-msgstr "Seleccionar carpeta de trabajo (Alt+O / Ctrl+O)"
-
-#: src/splittracks.py:611
-msgid "Refresh file list (F5 / Alt+R / Ctrl+R)"
-msgstr "Actualizar lista de archivos (F5 / Alt+R / Ctrl+R)"
-
 #: src/splittracks.py:621
 msgid "No working folder selected"
 msgstr "No se ha seleccionado ninguna carpeta de trabajo"
 
-#: src/splittracks.py:623
-msgid "Working folder path (press Enter to open)"
-msgstr "Ruta de la carpeta de trabajo (presione Enter para abrir)"
-
-#: src/splittracks.py:643
-msgid "Exit"
-msgstr "Salir"
-
-#: src/splittracks.py:644
-msgid "Exit application (Ctrl+Q / Ctrl+W)"
-msgstr "Salir de la aplicación (Ctrl+Q / Ctrl+W)"
-
 #: src/splittracks.py:648
 msgid "_About"
 msgstr "_Acerca de"
-
-#: src/splittracks.py:680
-#, fuzzy
-msgid "Double-click or press Enter to play track via ffplay (Tab to switch lists)"
-msgstr "Doble clic o Enter para reproducir con ffplay (Tab para cambiar de lista)"
-
-#: src/splittracks.py:696
-msgid "Select / deselect all ready tracks"
-msgstr "Seleccionar / deseleccionar todas las pistas listas"
 
 #: src/splittracks.py:702
 msgid "Tracks"
@@ -84,49 +39,21 @@ msgstr "Multimedia"
 msgid "_New .tracks from Clipboard"
 msgstr "_Nuevo .tracks desde el portapapeles"
 
-#: src/splittracks.py:733
-msgid "Parse timestamps from copied YouTube description (Alt+N)"
-msgstr "Extraer marcas de tiempo de la descripción copiada de YouTube (Alt+N)"
-
-#: src/splittracks.py:739
-msgid "_Clear"
-msgstr "_Borrar"
-
-#: src/splittracks.py:741
-msgid "Delete the tracklist file for the selected media (Alt+C)"
-msgstr "Eliminar el archivo de lista de pistas del medio seleccionado (Alt+C)"
-
 #: src/splittracks.py:761
 msgid "Ar_tist:"
 msgstr "Ar_tista:"
-
-#: src/splittracks.py:765
-msgid "Default Artist ID3 tag (Alt+T, Esc to return to lists)"
-msgstr "Etiqueta ID3 de artista predeterminada (Alt+T, Esc para volver a las listas)"
 
 #: src/splittracks.py:773
 msgid "A_lbum:"
 msgstr "Á_lbum:"
 
-#: src/splittracks.py:777
-msgid "Album ID3 tag and output subfolder name (Alt+L, Esc to return to lists)"
-msgstr "Etiqueta ID3 de álbum y subcarpeta de salida (Alt+L, Esc para volver a listas)"
-
 #: src/splittracks.py:786
 msgid "Fade _In (sec):"
 msgstr "Fundido de _entrada (seg):"
 
-#: src/splittracks.py:791
-msgid "Fade-in duration in seconds (Alt+I, digits or +/-, Esc to return)"
-msgstr "Duración de aparición en segundos (Alt+I, dígitos o +/-, Esc para volver)"
-
 #: src/splittracks.py:798
 msgid "Fade O_ut (sec):"
 msgstr "Fundido de _salida (seg):"
-
-#: src/splittracks.py:803
-msgid "Fade-out duration in seconds (Alt+U, digits or +/-, Esc to return)"
-msgstr "Duración de desvanecimiento en segundos (Alt+U, dígitos o +/-, Esc para volver)"
 
 #: src/splittracks.py:826
 msgid "#"
@@ -147,43 +74,6 @@ msgstr "Artista"
 #: src/splittracks.py:826
 msgid "Title"
 msgstr "Título"
-
-#: src/splittracks.py:858
-msgid "Extract and tag MP3 tracks (Alt+S)"
-msgstr "Extraer y etiquetar pistas MP3 (Alt+S)"
-
-#: src/splittracks.py:903
-#, python-brace-format
-msgid "_Split Selected ({count})..."
-msgstr "_Dividir seleccionadas ({count})..."
-
-#: src/splittracks.py:917
-msgid "Built:"
-msgstr "Compilado:"
-
-#: src/splittracks.py:918
-#, fuzzy
-msgid "Split media mixes into tagged MP3 tracks"
-msgstr "Dividir mezclas multimedia en pistas MP3 etiquetadas"
-
-#: src/splittracks.py:937
-#, fuzzy
-msgid ""
-"Requires a matching '<media_name>.tracks' file next to the media file (or "
-"created from clipboard)."
-msgstr ""
-"Dividir mezclas multimedia en pistas MP3 etiquetadas.\n"
-"\n"
-"Requiere un archivo coincidente '<media_name>.tracks' junto al archivo "
-"multimedia (o creado desde el portapapeles).\n"
-"\n"
-"Ejemplo de formato:\n"
-"00:00:00 00:05:12 Título de la pista\n"
-"00:05:12 00:10:45 Artista - Título de la pista"
-
-#: src/splittracks.py:945
-msgid "Format example:"
-msgstr "Ejemplo de formato:"
 
 #: src/splittracks.py:965
 msgid "Select Working Folder"
@@ -283,10 +173,6 @@ msgstr "_Eliminar"
 msgid "Error"
 msgstr "Error"
 
-#: src/splittracks.py:1268 src/splittracks.py:1333 src/splittracks.py:1349
-msgid "Preview Error"
-msgstr "Error de vista previa"
-
 #: src/splittracks.py:1420
 msgid "Select Root Output Folder"
 msgstr "Seleccionar carpeta raíz de salida"
@@ -298,25 +184,6 @@ msgstr "Guardar aquí"
 #: src/splittracks.py:1462
 msgid "Output Folders Already Exist"
 msgstr "Las carpetas de salida ya existen"
-
-#: src/splittracks.py:1464
-#, python-brace-format
-msgid ""
-"The following output directories already exist:\n"
-"\n"
-"{paths}\n"
-"\n"
-"Existing MP3 files inside may be overwritten.\n"
-"\n"
-"Continue?"
-msgstr ""
-"Los siguientes directorios de salida ya existen:\n"
-"\n"
-"{paths}\n"
-"\n"
-"Los archivos MP3 existentes en su interior pueden sobrescribirse.\n"
-"\n"
-"¿Continuar?"
 
 #: src/splittracks.py:1467
 msgid "_Continue"
@@ -419,10 +286,6 @@ msgstr "Grande"
 msgid "Huge"
 msgstr "Enorme"
 
-#: src/st_settings.py:27
-msgid "Settings (Alt+P)"
-msgstr "Configuración (Alt+P)"
-
 #: src/st_settings.py:31
 msgid "_Settings"
 msgstr "_Configuración"
@@ -439,44 +302,210 @@ msgstr "Idioma"
 msgid "System Default"
 msgstr "Predeterminado del sistema"
 
-msgid "Stop (Esc)"
-msgstr "Detener (Esc)"
-
-msgid "Play / Pause (Space)"
-msgstr "Reproducir / Pausa (Espacio)"
-
-msgid "Seek: drag slider, Left/Right (±5s), Ctrl+Home / Ctrl+End"
-msgstr "Buscar: deslizador, Izquierda/Derecha (±5s), Ctrl+Inicio / Ctrl+Fin"
-
-msgid "About SplitTracks (F1 / Alt+A)"
-msgstr "Acerca de SplitTracks (F1 / Alt+A)"
-
 msgid "Files in Directory"
 msgstr "Archivos en el directorio"
 
 msgid "Tracklist & ID3 Tags"
 msgstr "Lista de pistas y etiquetas ID3"
 
-msgid "Set Start from current player position ([)"
+msgid "_Split Tracks"
+msgstr "_Dividir pistas"
+
+msgid "E_xit"
+msgstr "_Salir"
+
+msgid "_File"
+msgstr "_Archivo"
+
+msgid "_Open folder"
+msgstr "_Abrir carpeta"
+
+msgid "_Play"
+msgstr "_Reproducir"
+
+msgid "Pa_use / Stop"
+msgstr "Pa_usa / Detener"
+
+msgid "_Tracks"
+msgstr "_Pistas"
+
+msgid "_Remove tracklist"
+msgstr "_Eliminar lista de pistas"
+
+msgid "_Activate tracks time editing"
+msgstr "_Activar edición de tiempos"
+
+msgid "_Help"
+msgstr "A_yuda"
+
+msgid "Reload directory (F5)"
+msgstr "Recargar directorio (F5)"
+
+msgid "Split media mixes into tagged MP3 tracks"
 msgstr ""
 
-msgid "Set End from current player position (])"
+msgid "Requires a matching '<media_name>.tracks' file next to the media file (or created from clipboard)."
+msgstr ""
+
+msgid "Cancelling after current track..."
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Built:"
+msgstr ""
+
+msgid "Splitting Tracks"
+msgstr ""
+
+msgid "Preparing..."
+msgstr ""
+
+msgid "Format example:"
+msgstr ""
+
+msgid "_Edit"
 msgstr ""
 
 msgid "Start:"
-msgstr "Inicio:"
+msgstr ""
 
 msgid "End:"
-msgstr "Fin:"
+msgstr ""
 
-msgid "Track start time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
-msgstr "Inicio de pista (HH:MM:SS, +/- 1s, Enter para aplicar, Esc para cancelar)"
+msgid "Preview Error"
+msgstr ""
 
-msgid "Track end time (HH:MM:SS, +/- 1s, Enter to apply, Esc to cancel)"
-msgstr "Fin de pista (HH:MM:SS, +/- 1s, Enter para aplicar, Esc para cancelar)"
+msgid ""
+"The following output directories already exist:\n"
+"\n"
+"{paths}\n"
+"\n"
+"Existing audio files inside may be overwritten.\n"
+"\n"
+"Continue?"
+msgstr ""
 
-msgid "Continuous playback (on) / Pause at track end to check transition (off) (Alt+M)"
-msgstr "Reproducción continua (on) / Pausa al final de pista para revisar corte (off) (Alt+M)"
+msgid "Unknown format"
+msgstr "Formato desconocido"
 
-msgid "_Split Tracks"
-msgstr "_Dividir pistas"
+msgid "Output _Format"
+msgstr "_Formato de salida"
+
+msgid "Embed _Cover Art"
+msgstr "Incrustar _caratula"
+
+msgid "No media selected"
+msgstr "Ningún archivo seleccionado"
+
+msgid "Cover Art"
+msgstr "Carátula"
+
+msgid "Target format:"
+msgstr "Formato de destino:"
+
+msgid "Analyzing media..."
+msgstr "Analizando archivo..."
+
+msgid "_Split Selected [{count}]"
+msgstr "_Dividir seleccionados [{count}]"
+
+msgid "_Volume"
+msgstr "_Volumen"
+
+msgid "Volume _Up"
+msgstr "_Subir volumen"
+
+msgid "Volume _Down"
+msgstr "_Bajar volumen"
+
+msgid "_Mute"
+msgstr "_Silenciar"
+
+msgid "Mute"
+msgstr "Silencio"
+
+msgid "On"
+msgstr "Activado"
+
+msgid "Volume"
+msgstr "Volumen"
+
+msgid "_Dark Theme"
+msgstr "Tema _oscuro"
+
+msgid "_Close"
+msgstr "_Cerrar"
+
+msgid "SplitTracks — User Guide"
+msgstr "SplitTracks — Guía del usuario"
+
+msgid "1. Overview & Preparing a Tracklist"
+msgstr "1. Descripción general y preparación"
+
+msgid ""
+"SplitTracks splits long audio and video mixes into individual tagged audio tracks.\n"
+"• Select a working folder via File → Open folder (Ctrl+O) or paste a path into the top bar.\n"
+"• Copy a tracklist with timestamps from a video description and run Tracks → New .tracks from Clipboard.\n"
+"• Ready media files are marked with 'OK' in the left list."
+msgstr ""
+"SplitTracks divide mezclas largas de audio y video en pistas individuales etiquetadas.\n"
+"• Seleccione una carpeta mediante Archivo → Abrir carpeta (Ctrl+O) o pegue la ruta arriba.\n"
+"• Copie la lista de pistas con tiempos y ejecute Pistas → Nueva .tracks desde portapapeles.\n"
+"• Los archivos listos se marcan con «OK» en la lista izquierda."
+
+msgid "2. Step-by-Step Track Boundary Editing"
+msgstr "2. Edición paso a paso de los límites de pista"
+
+msgid ""
+"• Select a track in the right list and press Enter (or double-click) to start playback.\n"
+"• Press F2 (or click Edit) to enable track boundary editing.\n"
+"• Seek to the exact track start using Left / Right arrows (±5s) or the seek bar, then press '[' to capture the Start time.\n"
+"• Seek to the track end and press ']' to capture the End time.\n"
+"• You can also fine-tune Start / End manually using the '-' / '+' buttons or typing HH:MM:SS.\n"
+"• Every change is saved automatically to the .tracks file (a .bak backup is created once per session)."
+msgstr ""
+"• Seleccione una pista a la derecha y pulse Enter (o doble clic) para reproducirla.\n"
+"• Pulse F2 (o Editar) para activar la edición de límites de pista.\n"
+"• Avance o retroceda con Izquierda / Derecha (±5s) hasta el inicio y pulse «[» para capturar el Inicio.\n"
+"• Vaya al final de la pista y pulse «]» para capturar el Fin.\n"
+"• También puede ajustar Inicio / Fin manualmente con «-» / «+» o escribiendo HH:MM:SS.\n"
+"• Cada cambio se guarda automáticamente en .tracks (se crea una copia .bak por sesión)."
+
+msgid "3. Tags, Output Format & Splitting"
+msgstr "3. Etiquetas, formato de salida y división"
+
+msgid ""
+"• Fill in Artist, Album, and Fade In / Fade Out durations (saved automatically).\n"
+"• Choose the target codec via Tracks → Output Format (MP3 V0, MP3 320k, AAC, FLAC, or WAV) and toggle Embed Cover Art.\n"
+"• For batch processing, mark multiple 'OK' files in the left list using Space or checkboxes.\n"
+"• Press Alt+S (or click Split Tracks) and choose the destination folder."
+msgstr ""
+"• Complete Artista, Álbum y tiempos de Fundido de entrada / salida (se guardan automáticamente).\n"
+"• Elija el códec en Pistas → Formato de salida (MP3 V0, MP3 320k, AAC, FLAC o WAV) e incrustación de carátula.\n"
+"• Para lotes, marque varios archivos «OK» a la izquierda con Espacio o las casillas.\n"
+"• Pulse Alt+S (o Dividir pistas) y seleccione la carpeta de destino."
+
+msgid "4. Essential Keyboard Shortcuts"
+msgstr "4. Atajos de teclado principales"
+
+msgid ""
+"• Tab / Shift+Tab — Switch focus between file list, tracklist, and ID3 fields\n"
+"• Enter — Open media in system player (left) or play selected track (right)\n"
+"• Space — Toggle batch selection (left) or Play / Pause track preview (right)\n"
+"• Esc — Stop preview and reset to track start, or return focus to lists\n"
+"• + / - / M — Adjust system master volume (±5%) and toggle Mute\n"
+"• F2 — Toggle Edit mode   |   [ / ] — Capture Start / End timestamp\n"
+"• Ctrl+O — Open folder   |   F5 / Ctrl+R — Reload   |   Ctrl+Alt+S — Settings"
+msgstr ""
+"• Tab / Shift+Tab — cambiar el foco entre lista de archivos, pistas y campos ID3\n"
+"• Enter — abrir archivo en el reproductor del sistema (izquierda) o reproducir pista (derecha)\n"
+"• Space — marcar archivo para lote (izquierda) o Reproducir / Pausar pista (derecha)\n"
+"• Esc — detener vista previa y volver al inicio, o devolver el foco a las listas\n"
+"• + / - / M — ajustar volumen maestro del sistema (±5%) y Silenciar\n"
+"• F2 — modo Edición   |   [ / ] — capturar Inicio / Fin\n"
+"• Ctrl+O — abrir carpeta   |   F5 / Ctrl+R — recargar   |   Ctrl+Alt+S — configuración"
+
+msgid "_User Guide"
+msgstr "_Guía del usuario"

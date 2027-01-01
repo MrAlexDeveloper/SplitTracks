@@ -1,3 +1,5 @@
+# st_i18n.py
+
 import gettext
 import json
 import locale

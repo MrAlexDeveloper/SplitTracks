@@ -1,7 +1,13 @@
+# st_core.py
+
 import hashlib
 import os
 import re
 import subprocess
+import datetime
+import glob
+import shutil
+
 from gi.repository import GLib
 
 SUPPORTED_MEDIA_EXTS = {
@@ -276,86 +282,6 @@ def generate_tracks_from_text(raw_text, media_path):
 
     return len(found), duration_ok
 
-def extract_single_track(
-    media_path,
-    out_dir,
-    track_num,
-    total_tracks,
-    start,
-    end,
-    artist,
-    album,
-    title,
-    fade_in,
-    fade_out,
-):
-    dur = to_seconds(end) - to_seconds(start)
-    if dur <= 0:
-        return False, f"Invalid duration for track #{track_num}: {start} -> {end}"
-
-    fade_out_start = max(0, dur - fade_out)
-
-    safe_artist = sanitize_filename(artist)
-    safe_title = sanitize_filename(title)
-    raw_fname = (
-        f"{track_num:02d}. {safe_artist} - {safe_title}"
-        if safe_artist
-        else f"{track_num:02d}. {safe_title}"
-    )
-    safe_fname = sanitize_filename(raw_fname)
-
-    af_chain = (
-        f"afade=t=in:st=0:d={fade_in},afade=t=out:st={fade_out_start}:d={fade_out}"
-    )
-
-    cmd = [
-        "ffmpeg",
-        "-hide_banner",
-        "-loglevel",
-        "error",
-        "-y",
-        "-ss",
-        start,
-        "-to",
-        end,
-        "-i",
-        media_path,
-        "-vn",
-        "-af",
-        af_chain,
-        "-c:a",
-        "libmp3lame",
-        "-q:a",
-        "0",
-        "-id3v2_version",
-        "3",
-        "-metadata",
-        f"artist={artist}",
-        "-metadata",
-        f"album={album}",
-        "-metadata",
-        f"title={title}",
-        "-metadata",
-        f"track={track_num}/{total_tracks}",
-        os.path.join(out_dir, f"{safe_fname}.mp3"),
-    ]
-
-    try:
-        res = subprocess.run(cmd, capture_output=True, text=True, check=False)
-        if res.returncode == 0:
-            return True, ""
-        err_msg = res.stderr.strip() or f"ffmpeg exited with code {res.returncode}"
-        return False, err_msg
-    except FileNotFoundError:
-        return False, "ffmpeg binary not found"
-    except OSError as e:
-        return False, str(e)
-
-
-import datetime
-import glob
-import shutil
-
 
 def backup_tracks_file_once(
     tracks_path: str, backed_up_set: set, max_backups: int = 5
@@ -384,6 +310,7 @@ def backup_tracks_file_once(
                 os.unlink(old_bak)
             except OSError:
                 pass
+
 
 def save_tracks_file(
     tracks_path: str,
@@ -418,4 +345,3 @@ def save_tracks_file(
 
     with open(tracks_path, "w", encoding="utf-8") as f:
         f.writelines(lines)
-
